@@ -21,7 +21,7 @@ RUN dotnet publish src/Fieldkey.Web.Host/Fieldkey.Web.Host.csproj -c Release --n
  && dotnet publish src/Fieldkey.Worker/Fieldkey.Worker.csproj -c Release --no-restore -o /out/worker \
       -p:SourceRevisionId=$SOURCE_REVISION -p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.14-noble-chiseled AS web
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble-chiseled AS web
 WORKDIR /app
 COPY --from=build /out/web ./
 ENV ASPNETCORE_HTTP_PORTS=8080 \
