@@ -1,0 +1,16 @@
+# Every path needs the owner's review. The stricter lines name the paths where a mistake leaks data, breaks the
+# supply chain or ships an unsigned/forged bundle; they stay listed so adding a second owner later keeps them tight.
+*                               @jthorare
+
+/.github/                       @jthorare
+/Directory.Packages.props       @jthorare
+/nuget.config                   @jthorare
+/**/packages.lock.json          @jthorare
+/global.json                    @jthorare
+/Dockerfile                     @jthorare
+/deploy/                        @jthorare
+/db/migrations/                 @jthorare
+/fixtures/                      @jthorare
+/.env.example                   @jthorare
+/.gitleaks.toml                 @jthorare
+/.githooks/                     @jthorare

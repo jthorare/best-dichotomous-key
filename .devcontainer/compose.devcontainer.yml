@@ -1,0 +1,13 @@
+# Adds the dev container to the repo's docker-compose.yml (Postgres comes from there).
+services:
+  dev:
+    image: mcr.microsoft.com/devcontainers/dotnet:10.0-noble
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/fieldkey:cached
+      - nuget:/home/vscode/.nuget/packages
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  nuget:

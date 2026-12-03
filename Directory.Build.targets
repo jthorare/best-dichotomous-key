@@ -1,0 +1,39 @@
+<Project>
+  <!-- Evaluated after the project body, so properties a .csproj sets (FkAotCompatible, TargetFramework) are seen. -->
+
+  <!-- Libraries turn on the trim and AOT analyzers (reflection-free JSON, no assembly scanning). Opt-out:
+       FkAotCompatible=false in the .csproj with a comment saying why. -->
+  <PropertyGroup Condition="'$(FkIsLibraryProject)' == 'true' and '$(FkAotCompatible)' != 'false' and '$(TargetFramework)' != '' and $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <!-- Hosts have no tracked public API: CA1515 keeps their types internal, and the web SDK generates a public
+       `partial class Program` for WebApplicationFactory, which RS0016 would otherwise reject. -->
+  <PropertyGroup Condition="'$(FkIsHostProject)' == 'true'">
+    <NoWarn>$(NoWarn);RS0016;RS0017;RS0036;RS0037</NoWarn>
+  </PropertyGroup>
+
+  <!-- Placement (FK0002): the test policy is tests/.editorconfig, so *.Tests and *.Testing projects must live under
+       tests/, and nothing else may: a library under tests/ would silently lose RS0016, CS1591 and CA2007. -->
+  <PropertyGroup>
+    <_FkRelDir>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\','/'))</_FkRelDir>
+    <_FkUnderTests Condition="$(_FkRelDir.StartsWith('tests/'))">true</_FkUnderTests>
+  </PropertyGroup>
+  <Target Name="FkCheckPlacement"
+          BeforeTargets="_GenerateRestoreGraphProjectEntry;Restore;BeforeBuild"
+          Condition="('$(FkIsTestProject)' == 'true' and '$(_FkUnderTests)' != 'true') or ('$(FkIsTestProject)' != 'true' and '$(_FkUnderTests)' == 'true')">
+    <Error Condition="'$(FkIsTestProject)' == 'true'" Code="FK0002"
+           Text="$(MSBuildProjectName) is a test project (*.Tests or *.Testing) but sits at $(_FkRelDir). Move it under tests/, where tests/.editorconfig applies the test-project policy." />
+    <Error Condition="'$(FkIsTestProject)' != 'true'" Code="FK0002"
+           Text="$(MSBuildProjectName) sits at $(_FkRelDir) but is not a *.Tests or *.Testing project. Move it out of tests/." />
+  </Target>
+
+  <!-- CI lock-file guard: locked restore only fails on drift; with no lock file at all it quietly writes one.
+       This makes a missing packages.lock.json an error in CI. -->
+  <Target Name="FkRequireLockFile"
+          BeforeTargets="_GenerateRestoreGraphProjectEntry;Restore"
+          Condition="'$(CI)' == 'true' and '$(RestorePackagesWithLockFile)' == 'true' and !Exists('$(MSBuildProjectDirectory)/packages.lock.json')">
+    <Error Code="FK0001"
+           Text="$(MSBuildProjectName) has no packages.lock.json. Run `dotnet restore` locally (CI unset) and commit the packages.lock.json next to $(MSBuildProjectFile)." />
+  </Target>
+</Project>

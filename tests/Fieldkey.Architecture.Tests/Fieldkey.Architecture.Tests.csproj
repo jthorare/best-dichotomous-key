@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Layer rules over every production assembly (ArchUnitNET). Integration lane: they load every assembly. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Fieldkey.Architecture.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="TngTech.ArchUnitNET" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Every production project. A new project adds a line here and in Packages.cs (ARCH-REG-001 checks the .slnx). -->
+    <ProjectReference Include="../../src/Fieldkey.Kernel/Fieldkey.Kernel.csproj" />
+    <ProjectReference Include="../../src/Fieldkey.Kernel.Data/Fieldkey.Kernel.Data.csproj" />
+    <ProjectReference Include="../../src/Fieldkey.Keying/Fieldkey.Keying.Core/Fieldkey.Keying.Core.csproj" />
+    <ProjectReference Include="../../src/Fieldkey.Keying/Fieldkey.Keying.Features/Fieldkey.Keying.Features.csproj" />
+    <ProjectReference Include="../../src/Fieldkey.Keying/Fieldkey.Keying.Infrastructure/Fieldkey.Keying.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Fieldkey.Web.Host/Fieldkey.Web.Host.csproj" />
+    <ProjectReference Include="../../src/Fieldkey.Worker/Fieldkey.Worker.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

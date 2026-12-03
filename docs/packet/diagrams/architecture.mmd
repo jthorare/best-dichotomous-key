@@ -1,0 +1,20 @@
+flowchart TB
+  open["Open-licensed data: SEINet / Symbiota, USDA PLANTS, FNA vol 10, PhytoKeys"] --> imp["Import worker: per-value license, no localities"]
+  pd["PD floras (fallback)"] --> assign["Trait worker: JEV typed values + Claude quotes"]
+  imp --> pg[(Postgres 17 on OVH VPS: matrix, keys, flags, reports, job queue)]
+  assign --> pg
+  tax["Taxonomy import: WCVP, presence"] --> pg
+  pg --> gen["Worker host: generate, word, machine checks, held-out photo batch"]
+  gen --> pg
+  teams["Blazor team console (team only): /team, InteractiveServer"] --> pg
+  pg --> build["Bundle worker: machine-passed keys + national fallback, no KMS Sign"]
+  build --> stage[("R2 staging prefix: built bundles, not served")]
+  stage --> signer["Signer host: region lock, re-hash, AWS KMS Ed25519"]
+  signer --> cdn[("R2 public prefix + Cloudflare CDN: every region, signed manifest")]
+  cdn --> ios["iOS app: verifies signed entry, keys offline"]
+  pg --> backup[("Backblaze B2: WAL + nightly dumps")]
+  ios --> ident["BioCLIP on phone (Core ML)"]
+  build --> emb["Region taxon embeddings, in each bundle"]
+  emb --> ident
+  ios --> api["JSON API: regions + manifest, keyer reports"]
+  api --> pg

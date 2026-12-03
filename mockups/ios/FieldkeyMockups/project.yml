@@ -1,0 +1,32 @@
+name: FieldkeyMockups
+options:
+  bundleIdPrefix: org.fieldkey.mockups
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  FieldkeyMockups:
+    type: application
+    platform: iOS
+    sources:
+      - path: FieldkeyMockups
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.fieldkey.mockups
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Fieldkey Mockups
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+schemes:
+  FieldkeyMockups:
+    build:
+      targets:
+        FieldkeyMockups: all
+    run:
+      config: Debug
+      commandLineArguments:
+        "-screen 03-couplet": false

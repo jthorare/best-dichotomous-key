@@ -1,0 +1,15 @@
+**/bin
+**/obj
+artifacts
+TestResults
+.git
+.env
+.env.*
+docs
+mockups
+planning
+.impeccable
+.serena
+apps
+**/*.md
+!src/**/OFL.md

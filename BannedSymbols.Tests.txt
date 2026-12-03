@@ -1,0 +1,8 @@
+P:System.DateTime.Now;Take a FakeTimeProvider
+P:System.DateTime.UtcNow;Take a FakeTimeProvider
+P:System.DateTime.Today;Take a FakeTimeProvider
+P:System.DateTimeOffset.Now;Take a FakeTimeProvider
+P:System.DateTimeOffset.UtcNow;Take a FakeTimeProvider
+M:System.Guid.NewGuid;Use a fake IIdGenerator
+M:System.Threading.Thread.Sleep(System.Int32);Wait on a signal
+M:System.Threading.Thread.Sleep(System.TimeSpan);Wait on a signal

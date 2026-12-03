@@ -1,0 +1,31 @@
+{
+  // Web side only: the iOS app (apps/ios, later) needs Xcode on macOS and can't build in a Linux container.
+  // The SDK image tag matches global.json; Postgres comes from the repo's docker-compose.yml.
+  "name": "Fieldkey (web)",
+  "dockerComposeFile": ["../docker-compose.yml", "compose.devcontainer.yml"],
+  "service": "dev",
+  "runServices": ["dev", "postgres"],
+  "workspaceFolder": "/workspaces/fieldkey",
+  "shutdownAction": "stopCompose",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+  },
+  "forwardPorts": [5080, 5432],
+  "portsAttributes": {
+    "5080": { "label": "Fieldkey web" },
+    "5432": { "label": "Postgres" }
+  },
+  "containerEnv": {
+    "FIELDKEY_DB_CONNECTION": "Host=postgres;Port=5432;Database=fieldkey;Username=fieldkey;Password=fieldkey",
+    "FIELDKEY_TEST_ADMIN_DB": "Host=postgres;Port=5432;Database=postgres;Username=fieldkey;Password=fieldkey",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_NOLOGO": "1"
+  },
+  "postCreateCommand": "git config core.hooksPath .githooks && dotnet restore Fieldkey.slnx && dotnet build Fieldkey.slnx",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-dotnettools.csdevkit", "EditorConfig.EditorConfig"]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# scripts/test-heavy — run the heavy lane (browsers, containers, anything slow) by hand. Never in CI.
+# Plain Postgres-backed tests are the db lane instead (scripts/test-db; CI's `db` job).
+# Starts the compose Postgres (scripts/dev-up --db-only), then runs every Lane=heavy test, with the local SDK when it
+# matches global.json, else in the SDK container on the compose network. No heavy test yet = exit 0 (code 8 ignored).
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+scripts/dev-up --db-only
+want="$(sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p' global.json | head -1)"
+if command -v dotnet >/dev/null && [ "$(dotnet --version 2>/dev/null)" = "$want" ]; then
+  dotnet test --solution Fieldkey.slnx -c Release --filter-trait "Lane=heavy" --ignore-exit-code 8
+else
+  DOTNET_DOCKER_ARGS="--network fieldkey_default -e FIELDKEY_TEST_ADMIN_DB=Host=postgres;Port=5432;Database=postgres;Username=fieldkey;Password=fieldkey" \
+    scripts/dotnet-docker test --solution Fieldkey.slnx -c Release --filter-trait "Lane=heavy" --ignore-exit-code 8
+fi

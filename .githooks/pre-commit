@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Tracked pre-commit hook (enable once per clone: `git config core.hooksPath .githooks`; scripts/dev-up does it).
+#   1. secret scrub: gitleaks on the staged changes (or a fallback pattern scan when gitleaks isn't installed)
+#   2. no file over 750 KB (images and region bundles go to object storage, not git)
+#   3. dotnet format --verify-no-changes when C#/Razor/MSBuild files are staged (local SDK, else scripts/dotnet-docker)
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+staged="$(git diff --cached --name-only --diff-filter=ACMR)"
+[ -n "$staged" ] || exit 0
+
+# 1. secrets
+if command -v gitleaks >/dev/null; then
+  if ! gitleaks git --staged --config .gitleaks.toml --redact --no-banner >/dev/null; then
+    echo "pre-commit: gitleaks found a secret in the staged changes (details: gitleaks git --staged -v)" >&2
+    exit 1
+  fi
+else
+  added="$(git diff --cached -U0 | grep -E '^\+' | grep -vE '^\+\+\+' || true)"
+  if printf '%s\n' "$added" | grep -qE 'BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|xox[baprs]-[A-Za-z0-9-]{10,}'; then
+    echo "pre-commit: a staged change looks like a secret (install gitleaks for a precise report)" >&2
+    exit 1
+  fi
+  if printf '%s\n' "$added" | grep -iE 'password=[^;[:space:]]{6,}' | grep -viqE 'password=fieldkey'; then
+    echo "pre-commit: a staged change holds a non-dev password" >&2
+    exit 1
+  fi
+fi
+
+# 2. large files
+while IFS= read -r f; do
+  [ -f "$f" ] || continue
+  size=$(wc -c < "$f")
+  if [ "$size" -gt 768000 ]; then
+    echo "pre-commit: $f is $((size / 1024)) KB (> 750 KB); keep large binaries out of git" >&2
+    exit 1
+  fi
+done <<< "$staged"
+
+# 3. format
+if grep -qE '\.(cs|razor|csproj|props|targets|editorconfig)$' <<< "$staged"; then
+  want="$(sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p' global.json | head -1)"
+  if command -v dotnet >/dev/null && [ "$(dotnet --version 2>/dev/null)" = "$want" ]; then
+    dotnet format Fieldkey.slnx --verify-no-changes -v q
+  elif command -v docker >/dev/null && docker info >/dev/null 2>&1; then
+    scripts/dotnet-docker format Fieldkey.slnx --verify-no-changes -v q
+  else
+    echo "pre-commit: no .NET $want SDK and no Docker; skipping dotnet format (CI still checks it)" >&2
+  fi
+fi

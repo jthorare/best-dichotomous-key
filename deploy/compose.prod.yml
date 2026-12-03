@@ -1,0 +1,123 @@
+# Production on one OVH VPS (research: hosting.md, "Deploy shape"). Caddy terminates TLS behind Cloudflare and
+# proxies to the web app; Postgres stays on the internal network; bundles and images never pass through here (R2).
+#
+#   cd /srv/fieldkey && docker compose -f compose.prod.yml --env-file .env up -d
+#
+# .env lives only on the VPS (chmod 600); every variable is documented in the repo's .env.example.
+# Rollback: set FIELDKEY_IMAGE_TAG to the previous sha and run the same command (deploy/README.md).
+name: fieldkey
+
+# One Postgres role per service (db/roles/0001_service_roles.sql), none superuser: migrate connects as fieldkey_owner
+# (owns the schema), app as fieldkey_web, worker as fieldkey_worker, each with its own password from .env.
+# POSTGRES_USER/POSTGRES_PASSWORD is the bootstrap superuser: only db-roles (and backups) use it.
+x-app-env: &app-env
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "20m", max-file: "5" }
+
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      FIELDKEY_DOMAIN: ${FIELDKEY_DOMAIN:?set FIELDKEY_DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [app]
+    logging: *logging
+
+  postgres:
+    image: postgres:17.11-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fieldkey}
+      POSTGRES_USER: ${POSTGRES_USER:-fieldkey}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    shm_size: 256m
+    logging: *logging
+
+  # One shot, every deploy: creates/updates the service roles (idempotent), then migrate runs as fieldkey_owner.
+  db-roles:
+    image: postgres:17.11-alpine
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${POSTGRES_DB:-fieldkey}
+      PGUSER: ${POSTGRES_USER:-fieldkey}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      FIELDKEY_DB_OWNER_PASSWORD: ${FIELDKEY_DB_OWNER_PASSWORD:?set FIELDKEY_DB_OWNER_PASSWORD in .env}
+      FIELDKEY_DB_WEB_PASSWORD: ${FIELDKEY_DB_WEB_PASSWORD:?set FIELDKEY_DB_WEB_PASSWORD in .env}
+      FIELDKEY_DB_WORKER_PASSWORD: ${FIELDKEY_DB_WORKER_PASSWORD:?set FIELDKEY_DB_WORKER_PASSWORD in .env}
+    volumes:
+      - ./db/roles:/db/roles:ro
+    command:
+      - sh
+      - -c
+      - >-
+        for f in /db/roles/*.sql; do psql -q -v ON_ERROR_STOP=1
+        -v owner_password="$$FIELDKEY_DB_OWNER_PASSWORD" -v web_password="$$FIELDKEY_DB_WEB_PASSWORD"
+        -v worker_password="$$FIELDKEY_DB_WORKER_PASSWORD" -f "$$f" || exit 1; done
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+    logging: *logging
+
+  migrate:
+    image: ${FIELDKEY_WORKER_IMAGE:-ghcr.io/jthorare/fieldkey-worker}:${FIELDKEY_IMAGE_TAG:?set FIELDKEY_IMAGE_TAG in .env}
+    command: ["migrate", "db/migrations"]
+    environment:
+      <<: *app-env
+      FIELDKEY_DB_CONNECTION: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-fieldkey};Username=fieldkey_owner;Password=${FIELDKEY_DB_OWNER_PASSWORD:?set FIELDKEY_DB_OWNER_PASSWORD in .env}"
+    depends_on:
+      db-roles: { condition: service_completed_successfully }
+    restart: "no"
+    logging: *logging
+
+  app:
+    image: ${FIELDKEY_WEB_IMAGE:-ghcr.io/jthorare/fieldkey-web}:${FIELDKEY_IMAGE_TAG:?set FIELDKEY_IMAGE_TAG in .env}
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      FIELDKEY_DB_CONNECTION: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-fieldkey};Username=fieldkey_web;Password=${FIELDKEY_DB_WEB_PASSWORD:?set FIELDKEY_DB_WEB_PASSWORD in .env}"
+      ASPNETCORE_ENVIRONMENT: Production
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    deploy:
+      resources:
+        limits: { memory: 1g }
+    logging: *logging
+
+  worker:
+    image: ${FIELDKEY_WORKER_IMAGE:-ghcr.io/jthorare/fieldkey-worker}:${FIELDKEY_IMAGE_TAG:?set FIELDKEY_IMAGE_TAG in .env}
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      FIELDKEY_DB_CONNECTION: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-fieldkey};Username=fieldkey_worker;Password=${FIELDKEY_DB_WORKER_PASSWORD:?set FIELDKEY_DB_WORKER_PASSWORD in .env}"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    deploy:
+      resources:
+        limits: { memory: 2g }
+    logging: *logging
+
+  # The signer (AWS KMS Ed25519, only service holding AWS credentials) is added with the bundle-signing feature:
+  # its own image, AWS_* + FIELDKEY_SIGNING_* env from .env, no published ports, reachable only by the worker.
+  # If it ever needs Postgres, it gets its own role in db/roles (a new numbered file), never a shared one.
+
+volumes:
+  pgdata:
+  caddy-data:
+  caddy-config:

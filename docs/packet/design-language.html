@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldkey Design Language</title>
+<meta name="description" content="Fieldkey design language v4, Quiet fern: calm, spacious, in the family of native-plant and conservation products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&display=swap">
+<script>(function(){var g=null;try{g=new URLSearchParams(location.search).get("green");if(!/^[abc]$/.test(g||""))g=localStorage.getItem("fk-green");}catch(e){}document.documentElement.setAttribute("data-green",/^[abc]$/.test(g||"")?g:"a");})();</script>
+<style>
+/* ---------- Tokens (mirror design-tokens.json, v4 "Quiet fern") ---------- */
+:root {
+  color-scheme: light;
+  --bg: #F9FAF4; --surface: #FEFEFB; --sunken: #F1F4EC;
+  --text: #212923; --muted: #494F47; --subtle: #696E65;
+  --border: #E0E2DB; --border-strong: #83887F;
+  --on-primary: #F9FBF4;
+  --accent: #F8EBC2; --on-accent: #593C08;
+  /* candidate greens: fill / hover / tint / ink */
+  --a-primary: #315E3E; --a-hover: #235031; --a-tint: #E1F4E5; --a-ink: #1F4A2D;
+  --b-primary: #1E5F4E; --b-hover: #095141; --b-tint: #DCF4EC; --b-ink: #044B3B;
+  --c-primary: #475A2D; --c-hover: #3A4C1F; --c-tint: #E8F2DE; --c-ink: #35471B;
+  /* status (icon + word + color) */
+  --native-fg: #15592B; --native-bg: #DFF3E2;
+  --nonnative-fg: #6B480C; --nonnative-bg: #F8ECD3;
+  --invasive-fg: #901E1C; --invasive-bg: #FFE6E3;
+  --protected-fg: #1B488A; --protected-bg: #E2EEFE;
+  --shadow: 0 1px 2px rgb(33 41 35 / .04), 0 8px 24px rgb(33 41 35 / .06);
+  --sheet-shadow: 0 -8px 32px rgb(33 41 35 / .12);
+  --scrim: rgb(20 24 21 / .2);
+
+  --sans: "Atkinson Hyperlegible Next", -apple-system, "SF Pro Text", system-ui, sans-serif;
+  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
+  --out-quint: cubic-bezier(.22, 1, .36, 1);
+  --out-expo: cubic-bezier(.16, 1, .3, 1);
+  --out-quart: cubic-bezier(.25, 1, .5, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #141815; --surface: #1B211C; --sunken: #0F130F;
+    --text: #EAECE6; --muted: #BBBFB7; --subtle: #969A92;
+    --border: #2F3530; --border-strong: #6D746C;
+    --on-primary: #111A12;
+    --accent: #493B1C; --on-accent: #F4E4B8;
+    --a-primary: #9ACCA6; --a-hover: #ACDCB8; --a-tint: #203325; --a-ink: #A4DAB1;
+    --b-primary: #8BCEB8; --b-hover: #9FDDC8; --b-tint: #1A342C; --b-ink: #93DCC5;
+    --c-primary: #B0C794; --c-hover: #C0D7A6; --c-tint: #29311E; --c-ink: #BBD59D;
+    --native-fg: #95DFA4; --native-bg: #1A2E1E;
+    --nonnative-fg: #EBC989; --nonnative-bg: #342611;
+    --invasive-fg: #FFA89C; --invasive-bg: #3E1E1C;
+    --protected-fg: #A8CEFF; --protected-bg: #192941;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3);
+    --sheet-shadow: 0 -8px 32px rgb(0 0 0 / .45);
+    --scrim: rgb(0 0 0 / .5);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141815; --surface: #1B211C; --sunken: #0F130F;
+  --text: #EAECE6; --muted: #BBBFB7; --subtle: #969A92;
+  --border: #2F3530; --border-strong: #6D746C;
+  --on-primary: #111A12;
+  --accent: #493B1C; --on-accent: #F4E4B8;
+  --a-primary: #9ACCA6; --a-hover: #ACDCB8; --a-tint: #203325; --a-ink: #A4DAB1;
+  --b-primary: #8BCEB8; --b-hover: #9FDDC8; --b-tint: #1A342C; --b-ink: #93DCC5;
+  --c-primary: #B0C794; --c-hover: #C0D7A6; --c-tint: #29311E; --c-ink: #BBD59D;
+  --native-fg: #95DFA4; --native-bg: #1A2E1E;
+  --nonnative-fg: #EBC989; --nonnative-bg: #342611;
+  --invasive-fg: #FFA89C; --invasive-bg: #3E1E1C;
+  --protected-fg: #A8CEFF; --protected-bg: #192941;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3);
+  --sheet-shadow: 0 -8px 32px rgb(0 0 0 / .45);
+  --scrim: rgb(0 0 0 / .5);
+}
+/* page-wide green: <html data-green="a|b|c">; .g-* pins one element (the 3-up strip) to its own green */
+:root, :root[data-green="a"], .g-a { --primary: var(--a-primary); --primary-hover: var(--a-hover); --tint: var(--a-tint); --ink: var(--a-ink); }
+:root[data-green="b"], .g-b { --primary: var(--b-primary); --primary-hover: var(--b-hover); --tint: var(--b-tint); --ink: var(--b-ink); }
+:root[data-green="c"], .g-c { --primary: var(--c-primary); --primary-hover: var(--c-hover); --tint: var(--c-tint); --ink: var(--c-ink); }
+
+/* ---------- Page ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 18px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3, p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+
+.serif { font-family: var(--serif); font-weight: 450; letter-spacing: -0.01em; }
+.muted { color: var(--muted); }
+.subtle { color: var(--subtle); }
+.caption { font-size: 15px; line-height: 1.5; }
+.eyebrow { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+
+header.top { position: sticky; top: 0; z-index: 20; padding: 10px 0; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.tools { display: flex; align-items: center; gap: 10px; }
+.gsw { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: var(--sunken); border: 1px solid var(--border); }
+.gsw button { min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: transparent; cursor: pointer; font-size: 15px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: background-color 160ms var(--out-quint), color 160ms var(--out-quint); }
+.gsw button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-weight: 600; }
+.gsw .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.gsw small { font-size: 13px; font-weight: 600; color: var(--ink); }
+.tools-label { font-size: 15px; color: var(--muted); }
+@media (max-width: 600px) {
+  header.top .brand, .tools-label { display: none; }
+  header.top .wrap { justify-content: center; }
+  .tools { width: 100%; gap: 8px; }
+  .gsw { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gsw button { min-height: 44px; padding: 0 6px; gap: 0 5px; font-size: 14px; flex-wrap: wrap; justify-content: center; align-content: center; line-height: 1.15; }
+  .gsw small { flex-basis: 100%; text-align: center; font-size: 12px; }
+  .gsw .dot { width: 8px; height: 8px; }
+  .gsw button { font-size: 13px; }
+  header.top .iconbtn { width: 44px; height: 44px; flex: none; }
+}
+/* 3-up strip: same phone couplet, each pinned to its own green */
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 32px; }
+@media (max-width: 600px) { .strip { gap: 8px; } }
+.strip .col { background: none; border: 0; padding: 0; cursor: pointer; text-align: center; display: grid; gap: 10px; justify-items: center; }
+.strip .col { min-width: 0; }
+.strip .mini { display: block; width: 100%; min-width: 0; overflow: hidden; }
+.strip .col b { font-family: var(--serif); font-weight: 500; font-size: 20px; }
+@media (max-width: 600px) { .strip .col b { font-size: 15px; } }
+.strip .col[aria-pressed="true"] b { text-decoration: underline 2px var(--primary); text-underline-offset: 6px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+.brand svg { width: 22px; height: 22px; color: var(--ink); }
+.iconbtn { width: 48px; height: 48px; display: inline-grid; place-items: center; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--surface); cursor: pointer; transition: transform 140ms var(--out-quint), background-color 160ms var(--out-quint); }
+.iconbtn svg { width: 20px; height: 20px; }
+
+.intro { padding-top: 56px; padding-bottom: 24px; }
+.intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.015em; max-width: 18ch; }
+.intro p { margin-top: 20px; max-width: 60ch; color: var(--muted); }
+
+section.block { padding: 88px 0; }
+section.block + section.block { border-top: 1px solid var(--border); }
+.shead { max-width: 62ch; margin-bottom: 40px; }
+.shead h2 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.2; letter-spacing: -0.01em; }
+.shead p { margin-top: 12px; color: var(--muted); }
+@media (max-width: 600px) { section.block { padding: 64px 0; } .shead h2 { font-size: 28px; } }
+
+/* ---------- Green picker ---------- */
+.picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 900px) { .picker { grid-template-columns: 1fr; } }
+.cand { position: relative; text-align: left; cursor: pointer; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 24px; display: grid; gap: 18px; box-shadow: var(--shadow); transition: border-color 160ms var(--out-quint), transform 140ms var(--out-quint); }
+.cand.on { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), var(--shadow); }
+.cand .name { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pick { border: 0; background: none; padding: 0; min-height: 48px; cursor: pointer; text-align: left; }
+.cand .name b { font-family: var(--serif); font-weight: 500; font-size: 24px; }
+.rec { font-size: 15px; font-weight: 600; color: var(--ink); background: var(--tint); padding: 4px 12px; border-radius: var(--r-pill); white-space: nowrap; }
+.sw { display: flex; gap: 8px; }
+.sw span { flex: 1; height: 44px; border-radius: var(--r-md); border: 1px solid var(--border); }
+.cand dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 15px; }
+.cand dt { color: var(--muted); }
+.cand dd { margin: 0; font-variant-numeric: tabular-nums; }
+.cand .why { font-size: 16px; color: var(--muted); line-height: 1.55; }
+
+/* fit wrapper for scaled frames */
+.fit { overflow: hidden; margin: 0 auto; }
+.fit > .frame { transform-origin: top left; }
+
+/* ---------- Hero couplet ---------- */
+.hero-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 64px; }
+@media (max-width: 1000px) { .hero-stage { grid-template-columns: minmax(0, 1fr); } }
+.stage-note { margin-top: 16px; text-align: center; }
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--sunken); border: 1px solid var(--border); }
+.seg button { min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: transparent; cursor: pointer; font-size: 16px; color: var(--muted); transition: background-color 160ms var(--out-quint), color 160ms var(--out-quint); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-weight: 600; }
+.seg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+
+.phone { width: 375px; height: 812px; border-radius: 48px; background: var(--bg); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; position: relative; }
+.phone .status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 28px; font-size: 15px; font-weight: 600; }
+.desk { width: 1080px; height: 830px; border-radius: var(--r-xl); background: var(--bg); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; position: relative; }
+.desk .chrome { height: 40px; border-bottom: 1px solid var(--border); background: var(--sunken); display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+.desk .chrome i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+
+/* ---------- Couplet component ---------- */
+.cq { container-type: inline-size; height: 100%; }
+.couplet { height: 100%; display: flex; flex-direction: column; color: var(--text); }
+.c-top { display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 8px; height: 48px; }
+.back { min-height: 48px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; color: var(--ink); font-size: 17px; cursor: pointer; border-radius: var(--r-md); }
+.back svg { width: 18px; height: 18px; }
+.offline { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--muted); padding-right: 8px; }
+.offline svg { width: 18px; height: 18px; }
+.crumbs { display: none; }
+.c-head { padding: 4px 20px 0; }
+.c-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.c-meta .count { font-size: 15px; color: var(--muted); }
+.plainbtn { min-height: 48px; display: inline-flex; align-items: center; gap: 10px; border: 0; background: none; cursor: pointer; font-size: 15px; color: var(--muted); padding: 0; }
+.plainbtn .track { width: 36px; height: 22px; border-radius: var(--r-pill); background: var(--border); position: relative; transition: background-color 160ms var(--out-quint); }
+.plainbtn .knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / .2); transition: transform 160ms var(--out-quint); }
+.plainbtn[aria-checked="true"] .track { background: var(--primary); }
+.plainbtn[aria-checked="true"] .knob { transform: translateX(14px); }
+.c-title { font-family: var(--serif); font-weight: 450; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; margin-top: 2px; }
+.c-ask { font-size: 17px; line-height: 1.5; color: var(--muted); margin-top: 6px; }
+
+.leads { padding: 20px 16px 0; display: grid; gap: 12px; }
+.lead { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px 16px 14px; display: grid; gap: 12px; }
+.lead .figure { display: none; }
+.lead-text { font-size: 18px; line-height: 1.5; }
+.lead-plain { display: none; font-size: 17px; line-height: 1.5; color: var(--muted); }
+.couplet[data-plain="on"] .lead-plain { display: block; }
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; font-weight: 600; text-decoration: underline dotted 2px; text-underline-offset: 4px; text-decoration-color: var(--ink); }
+.lead-act { display: flex; align-items: center; gap: 14px; }
+.lead-act .spp { font-size: 15px; color: var(--muted); }
+.thumb { margin-left: auto; width: 72px; height: 64px; border-radius: var(--r-md); background: var(--tint); border: 0; padding: 2px; color: var(--ink); cursor: zoom-in; flex: none; }
+.thumb svg { width: 100%; height: 100%; }
+.photo-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; line-height: 1; color: var(--on-accent); background: var(--accent); padding: 6px 10px; border-radius: var(--r-pill); margin-bottom: 8px; }
+.photo-chip svg { width: 16px; height: 16px; }
+
+.btn { min-height: 48px; padding: 0 22px; border-radius: var(--r-pill); border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: transform 140ms var(--out-quint), background-color 160ms var(--out-quint); }
+.btn svg { width: 18px; height: 18px; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--border-strong); }
+.btn-quiet { background: transparent; color: var(--ink); font-weight: 500; padding: 0 14px; }
+.press:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-quiet:hover, .btn-secondary:hover, .back:hover { background: var(--tint); }
+  .cand:hover { border-color: var(--border-strong); }
+}
+
+.quietbar { margin-top: auto; display: flex; justify-content: center; gap: 8px; padding: 8px 16px 34px; border-top: 1px solid var(--border); background: var(--bg); }
+.quietbar .btn-quiet { color: var(--muted); }
+.phone .quietbar { position: absolute; left: 0; right: 0; bottom: 0; }
+
+/* Regular layout: container >= 600px */
+@container (min-width: 600px) {
+  .c-top { height: auto; padding: 32px 56px 0; }
+  .back { display: none; }
+  .crumbs { display: flex; gap: 10px; font-size: 16px; color: var(--muted); }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs i { color: var(--text); }
+  .c-head { padding: 28px 56px 0; }
+  .c-title { font-size: 32px; }
+  .c-ask { font-size: 18px; margin-top: 8px; }
+  .leads { grid-template-columns: 1fr 1fr; gap: 28px; padding: 32px 56px 0; }
+  .lead { padding: 20px 24px 22px; gap: 16px; border-radius: var(--r-xl); align-content: start; }
+  .lead .figure { display: grid; place-items: center; height: 190px; border-radius: var(--r-lg); background: var(--tint); color: var(--ink); padding: 16px; }
+  .lead .figure svg { height: 100%; }
+  .lead-text { font-size: 19px; line-height: 1.6; max-width: 62ch; }
+  .thumb { display: none; }
+  .quietbar { margin-top: 0; border-top: 0; justify-content: flex-start; padding: 20px 44px 32px; background: transparent; }
+}
+
+/* ---------- Before / after ---------- */
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start; }
+@media (max-width: 760px) { .ba { grid-template-columns: 1fr; } }
+.ba figure { margin: 0; }
+.ba img { width: 100%; max-width: 330px; margin: 0 auto; border-radius: 32px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.ba figcaption { margin-top: 20px; max-width: 330px; margin-inline: auto; }
+.ba h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin-bottom: 6px; }
+.cuts { margin: 48px auto 0; max-width: 760px; padding: 0; list-style: none; display: grid; gap: 14px; }
+.cuts li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; color: var(--muted); }
+.cuts li b { color: var(--text); font-weight: 600; }
+.cuts svg { width: 20px; height: 20px; margin-top: 4px; color: var(--ink); }
+
+/* ---------- Color ---------- */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.swatch { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+.swatch .chip { height: 88px; display: flex; align-items: flex-end; padding: 12px 14px; font-size: 15px; font-weight: 600; }
+.swatch .info { padding: 12px 14px 14px; font-size: 15px; line-height: 1.5; }
+.swatch .info b { font-weight: 600; }
+.swatch .info span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+
+/* ---------- Type ---------- */
+.typerow { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--border); align-items: baseline; }
+.typerow:first-child { padding-top: 0; }
+@media (max-width: 700px) { .typerow { grid-template-columns: 1fr; gap: 8px; } }
+.typerow .spec { font-size: 15px; color: var(--muted); }
+
+/* ---------- Components ---------- */
+.comp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 800px) { .comp { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 28px; }
+.card h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin-bottom: 6px; }
+.card > p { color: var(--muted); font-size: 16px; line-height: 1.55; margin-bottom: 22px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.status { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); font-size: 16px; font-weight: 600; }
+.status svg { width: 18px; height: 18px; }
+.s-native { color: var(--native-fg); background: var(--native-bg); }
+.s-non { color: var(--nonnative-fg); background: var(--nonnative-bg); }
+.s-inv { color: var(--invasive-fg); background: var(--invasive-bg); }
+.s-pro { color: var(--protected-fg); background: var(--protected-bg); }
+.like { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); font-size: 16px; }
+.like svg { width: 16px; height: 16px; }
+.like-l { background: var(--tint); color: var(--ink); font-weight: 600; }
+.like-p { border: 1.5px dashed var(--border-strong); color: var(--text); }
+.sheetdemo { position: relative; height: 330px; border-radius: var(--r-xl); background: var(--sunken); overflow: hidden; }
+.sheetdemo .scrim { position: absolute; inset: 0; background: var(--scrim); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 24px 24px 0 0; padding: 12px 24px 24px; box-shadow: var(--sheet-shadow); }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--border); margin: 0 auto 12px; }
+.sheet .sh { display: flex; justify-content: space-between; align-items: center; }
+.sheet .sh b { font-family: var(--serif); font-weight: 500; font-size: 22px; }
+.sheet p { font-size: 17px; margin-top: 4px; }
+.sheet .diag { margin-top: 14px; height: 92px; border-radius: var(--r-md); background: var(--tint); color: var(--ink); padding: 10px; }
+.sheet .diag svg { height: 100%; margin: 0 auto; }
+.banner { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r-lg); background: var(--sunken); }
+.banner svg { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--muted); }
+.banner p { font-size: 16px; line-height: 1.5; }
+
+/* ---------- Motion ---------- */
+.motion { display: grid; gap: 0; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1.4fr) 110px minmax(0, 2fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--border); font-size: 16px; }
+.mrow:first-child { padding-top: 0; color: var(--muted); font-size: 15px; }
+.mrow span:nth-child(2) { font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .mrow { grid-template-columns: 1fr 80px; } .mrow span:nth-child(3) { grid-column: 1 / -1; color: var(--muted); } }
+
+footer.foot { padding: 56px 0 72px; border-top: 1px solid var(--border); }
+footer.foot p + p { margin-top: 6px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 120ms !important; transition-property: opacity, color, background-color, border-color !important; }
+  .press:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 20 20"><path d="M4 16.5C3.5 8.5 8.5 3.5 16.5 3.5 16.5 11.5 12 16.5 4 16.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 16.5 11.5 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrive" viewBox="0 0 20 20"><circle cx="12.5" cy="12.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 2.5 12 12M7 12h5V7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 20 20"><path d="M10 2.8 18.2 17H1.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.05" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 20 20"><path d="M10 2 16.8 4.6V9.8C16.8 13.9 14 16.7 10 18 6 16.7 3.2 13.9 3.2 9.8V4.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m7 10 2.1 2.1L13.2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-full" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="currentColor"/></symbol>
+    <symbol id="i-half" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 4.2a5.8 5.8 0 0 0 0 11.6Z" fill="currentColor"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 20 20"><path d="M2.5 7.2c0-.9.7-1.6 1.6-1.6h2.3L7.8 3.6h4.4l1.4 2h2.3c.9 0 1.6.7 1.6 1.6v7.6c0 .9-.7 1.6-1.6 1.6H4.1c-.9 0-1.6-.7-1.6-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="11" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.5 3.5 20.5 20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5 7 7 0 1 0 16.5 12.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <!-- Figure: corymbiform array (flat-topped) -->
+    <symbol id="fig-corymb" viewBox="0 0 240 150">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M120 146V78"/>
+        <path d="M120 78C112 62 88 52 62 40M120 78C116 62 104 50 90 38M120 78V36M120 78C124 62 136 50 150 38M120 78C128 62 152 52 178 40"/>
+        <path d="M62 40C56 36 50 34 44 34M62 40C62 36 64 33 68 31M90 38C86 34 82 32 78 31M150 38C154 34 158 32 162 31M178 40C184 36 190 34 196 34M178 40C178 36 176 33 172 31M120 36C116 33 112 32 106 31M120 36C124 33 128 32 134 31"/>
+        <path d="M120 112C104 104 88 104 70 110 88 116 104 116 120 112ZM120 96C136 88 152 88 170 94 152 100 136 100 120 96Z"/>
+        <path d="M120 112 82 110M120 96 158 94" stroke-width="0.9"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="44" cy="33" r="3.4"/><circle cx="68" cy="30" r="3.4"/><circle cx="78" cy="30" r="3.4"/><circle cx="106" cy="30" r="3.4"/>
+        <circle cx="120" cy="29" r="3.4"/><circle cx="134" cy="30" r="3.4"/><circle cx="162" cy="30" r="3.4"/><circle cx="172" cy="30" r="3.4"/><circle cx="196" cy="33" r="3.4"/>
+      </g>
+      <path d="M36 22H204" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>
+    </symbol>
+    <!-- Figure: paniculiform array with secund, arching branches -->
+    <symbol id="fig-panicle" viewBox="0 0 240 150">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M120 146C120 110 119 70 121 12"/>
+        <path d="M120 92C134 80 154 76 176 84M120 92C106 80 86 76 64 84M120 72C132 62 150 58 168 64M120 72C108 62 90 58 72 64M121 52C131 44 145 41 158 46M121 52C111 44 97 41 84 46M121 32C128 27 137 26 145 29M121 32C114 27 105 26 97 29"/>
+        <path d="M120 130C104 122 88 122 70 128 88 134 104 134 120 130ZM120 116C136 108 152 108 170 114 152 120 136 120 120 116Z"/>
+        <path d="M120 130 82 128M120 116 158 114" stroke-width="0.9"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="134" cy="79" r="2.6"/><circle cx="145" cy="76" r="2.6"/><circle cx="156" cy="75" r="2.6"/><circle cx="167" cy="77" r="2.6"/>
+        <circle cx="106" cy="79" r="2.6"/><circle cx="95" cy="76" r="2.6"/><circle cx="84" cy="75" r="2.6"/><circle cx="73" cy="77" r="2.6"/>
+        <circle cx="132" cy="59" r="2.4"/><circle cx="142" cy="56" r="2.4"/><circle cx="152" cy="56" r="2.4"/><circle cx="161" cy="58" r="2.4"/>
+        <circle cx="108" cy="59" r="2.4"/><circle cx="98" cy="56" r="2.4"/><circle cx="88" cy="56" r="2.4"/><circle cx="79" cy="58" r="2.4"/>
+        <circle cx="131" cy="40" r="2.2"/><circle cx="140" cy="38" r="2.2"/><circle cx="149" cy="39" r="2.2"/>
+        <circle cx="111" cy="40" r="2.2"/><circle cx="102" cy="38" r="2.2"/><circle cx="93" cy="39" r="2.2"/>
+        <circle cx="129" cy="23" r="2"/><circle cx="137" cy="23" r="2"/><circle cx="113" cy="23" r="2"/><circle cx="105" cy="23" r="2"/><circle cx="121" cy="9" r="2"/>
+      </g>
+    </symbol>
+    <!-- Figure: corymb diagram for glossary -->
+    <symbol id="fig-corymb-diagram" viewBox="0 0 240 110">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <path d="M120 106V26"/>
+        <path d="M120 86C96 74 64 50 52 26M120 70C104 60 86 44 82 26M120 54C114 46 108 36 106 26M120 54C126 46 132 36 134 26M120 70C136 60 154 44 158 26M120 86C144 74 176 50 188 26"/>
+        <path d="M36 18H204" stroke-dasharray="3 4" opacity=".55" stroke-width="1"/>
+      </g>
+      <g fill="currentColor"><circle cx="52" cy="24" r="4"/><circle cx="82" cy="24" r="4"/><circle cx="106" cy="24" r="4"/><circle cx="120" cy="23" r="4"/><circle cx="134" cy="24" r="4"/><circle cx="158" cy="24" r="4"/><circle cx="188" cy="24" r="4"/></g>
+    </symbol>
+
+    <symbol id="i-expand" viewBox="0 0 20 20"><path d="M11.5 3.5h5v5M8.5 16.5h-5v-5M16.5 3.5 11 9M3.5 16.5 9 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-question" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.7 7.6a2.4 2.4 0 1 1 3.4 2.2c-.7.3-1.1.9-1.1 1.6v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.4" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.8 15.2 15.2 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+
+    <symbol id="i-chev" viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Fieldkey</div>
+    <div class="tools">
+      <span class="tools-label" id="gsw-label">Green</span>
+      <div class="gsw" role="group" aria-labelledby="gsw-label">
+        <button type="button" data-g="a" aria-pressed="true"><span class="dot" style="background:var(--a-primary)"></span>A · Fern<small>chosen</small></button>
+        <button type="button" data-g="b" aria-pressed="false"><span class="dot" style="background:var(--b-primary)"></span>B · Eucalyptus</button>
+        <button type="button" data-g="c" aria-pressed="false"><span class="dot" style="background:var(--c-primary)"></span>C · Moss</button>
+      </div>
+      <button class="iconbtn press" id="themeToggle" type="button" aria-label="Switch to dark theme"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap intro">
+  <p class="eyebrow">Design language v4 · Quiet fern</p>
+  <h1>A calm place to look closely at a plant.</h1>
+  <p>Soft paper, one muted fern green, lots of room. Fieldkey should sit comfortably next to Native Plant Trust, iNaturalist, Xerces and the National Park Service, and feel like it belongs in that family. The owner picks the green below; everything else on this page follows from it.</p>
+</div>
+
+<section class="block" aria-labelledby="h-pick" style="padding-top:48px">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="h-pick">The green: A Fern, chosen</h2>
+      <p>The owner picked A. B and C stay here as the record of the comparison: the same couplet in each, and the switcher at the top re-colors the whole page. Every button label clears 7:1.</p>
+    </div>
+    <div class="strip" id="strip">
+      <button class="col g-a" type="button" data-g="a" aria-pressed="true"><b>A · Fern</b><span class="mini" data-mini></span></button>
+      <button class="col g-b" type="button" data-g="b" aria-pressed="false"><b>B · Eucalyptus</b><span class="mini" data-mini></span></button>
+      <button class="col g-c" type="button" data-g="c" aria-pressed="false"><b>C · Moss</b><span class="mini" data-mini></span></button>
+    </div>
+    <div class="picker" id="picker">
+      <div class="cand g-a on" data-g="a">
+        <span class="name"><button class="pick" type="button" data-g="a" aria-pressed="true"><b>A · Fern</b></button><span class="rec">Chosen</span></span>
+        <span class="sw" aria-hidden="true"><span style="background:var(--a-primary)"></span><span style="background:var(--a-tint)"></span><span style="background:var(--a-ink)"></span></span>
+        <dl><dt>Fill</dt><dd>#315E3E · oklch(0.44 0.072 152)</dd><dt>Label</dt><dd data-label-cr="a">7.2:1 light · 9.8:1 dark</dd></dl>
+        <span class="why">A true leaf green with the brightness pulled down. Sits between the teal of Native Plant Trust and the sage of NPS without copying either.</span>
+      </div>
+      <div class="cand g-b" data-g="b">
+        <span class="name"><button class="pick" type="button" data-g="b" aria-pressed="false"><b>B · Eucalyptus</b></button></span>
+        <span class="sw" aria-hidden="true"><span style="background:var(--b-primary)"></span><span style="background:var(--b-tint)"></span><span style="background:var(--b-ink)"></span></span>
+        <dl><dt>Fill</dt><dd>#1E5F4E · oklch(0.44 0.072 172)</dd><dt>Label</dt><dd data-label-cr="b">7.2:1 light · 9.8:1 dark</dd></dl>
+        <span class="why">Cooler, a little blue-grey. The most restful of the three, but closest to Native Plant Trust's teal.</span>
+      </div>
+      <div class="cand g-c" data-g="c">
+        <span class="name"><button class="pick" type="button" data-g="c" aria-pressed="false"><b>C · Moss</b></button></span>
+        <span class="sw" aria-hidden="true"><span style="background:var(--c-primary)"></span><span style="background:var(--c-tint)"></span><span style="background:var(--c-ink)"></span></span>
+        <dl><dt>Fill</dt><dd>#475A2D · oklch(0.44 0.072 128)</dd><dt>Label</dt><dd data-label-cr="c">7.3:1 light · 9.7:1 dark</dd></dl>
+        <span class="why">Warmer and earthier, close to the Wildflower Center's olive. Lovely on paper, a bit heavy next to yellow composites.</span>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div>
+        <div class="fit" data-fit><div class="frame phone" id="heroPhone"><div class="status"><span>12:04</span><span>1 bar</span></div><div class="slot" style="height:calc(100% - 44px)"></div></div></div>
+        <p class="caption muted stage-note" id="fitNote">Phone, 375 × 812, default text size.</p>
+      </div>
+      <div>
+        <h3 class="serif" style="font-size:26px;margin-bottom:10px">The couplet, quiet</h3>
+        <p class="muted" style="max-width:52ch">One question, two answers, one green button each. The key wording is the loudest thing on screen; the path, the count and the way out are there, but they whisper.</p>
+        <ul class="cuts" style="margin:28px 0 0;max-width:none">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Both leads and both Choose buttons</b> fit above the bar on a 375 × 812 phone.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Picture beside the words.</b> A small drawing on a soft green plate; tap to enlarge.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Plain words</b> is a small switch, off by default; the original wording always shows.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>"I can't tell" and "Neither fits"</b> stay pinned, as text buttons.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:72px">
+      <div class="fit" data-fit><div class="frame desk" id="heroDesk"><div class="chrome"><i></i><i></i><i></i></div><div class="slot" style="height:calc(100% - 40px)"></div></div></div>
+      <p class="caption muted stage-note">Desktop, 1080 wide. Same component; past 600px the leads sit side by side with a large drawing each.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-ba">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="h-ba">v3 → v4</h2>
+      <p>The owner's note on v3: wrong green, too busy, should feel relaxing and spacious and sit with the rest of the field. Same couplet, same phone.</p>
+    </div>
+    <div class="ba">
+      <figure><img src="shots/v3-couplet-390.png" alt="v3 couplet on a phone: lime green header band and buttons, mono data labels, measuring-board grid behind thumbnails, dense chips."><figcaption><h3>v3 · Field kit, green</h3><p class="muted caption">Lime #75D96B fills, a green band, mono labels on every line, grid behind the drawings, ruled sections, outlined pinned buttons.</p></figcaption></figure>
+      <figure><img src="shots/v4-couplet-390.png" alt="v4 couplet on a phone: soft paper, two rounded lead cards with one fern-green Choose button each, small drawings on pale green plates."><figcaption><h3>v4 · Quiet fern</h3><p class="muted caption">Fern #315E3E, used only for the one action per lead. Paper, two soft cards, a serif title, and room to breathe.</p></figcaption></figure>
+    </div>
+    <ul class="cuts">
+      <li><svg aria-hidden="true"><use href="#i-close"/></svg><span><b>Lime fills and the green header band</b> are gone. Green now marks the action, nothing else.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-close"/></svg><span><b>Mono data labels</b> ("4 of 11 · 19 spp left · Northeast", "→ 5 · 3 spp", big 4a / 4b numerals) become one quiet "Couplet 4 of 11" and a "3 species" note.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-close"/></svg><span><b>Measuring-board grid, scale bars, enlarge corners</b> and the ink rules between leads are gone. Drawings sit on a plain soft-green plate.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-close"/></svg><span><b>Path flags and tape shapes</b> become a single back link on phone and a quiet breadcrumb on desktop.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-close"/></svg><span><b>Square 2-4px corners</b> become 12-24px; buttons are pills. Atkinson Mono is dropped; Literata takes the titles.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-color">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="h-color">Color</h2>
+      <p>Warm paper, soft ink, one green. Numbers are WCAG contrast against the page in light and dark.</p>
+    </div>
+    <div class="swatches" id="swatches"></div>
+    <p class="caption subtle" style="margin-top:20px">Text subtle is the one labelled exception (≥ 4.5:1, captions ≥ 15px only). Lead and body text are ≥ 7:1 everywhere.</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-type">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="h-type">Type</h2>
+      <p>Atkinson Hyperlegible Next for everything you read and tap: built so look-alike letters never blur together, which is what glare does. Literata, a calm book serif, for titles only. Both SIL OFL, on Google Fonts, bundled on iOS.</p>
+    </div>
+    <div>
+      <div class="typerow"><span class="spec">Display · Literata 36 / 1.15</span><span class="serif" style="font-size:36px;line-height:1.15"><i>Solidago rugosa</i></span></div>
+      <div class="typerow"><span class="spec">Title · Literata 24 phone, 32 desktop</span><span class="serif" style="font-size:28px;line-height:1.25">Inflorescence shape</span></div>
+      <div class="typerow"><span class="spec">Lead · Atkinson Next 18 / 1.5 phone, 19 / 1.6 desktop</span><span style="font-size:19px;line-height:1.6;max-width:62ch">Inflorescence flat-topped; heads in corymbiform arrays; leaves firm, scabrous, the cauline sessile and somewhat clasping.</span></div>
+      <div class="typerow"><span class="spec">Button · Atkinson Next 17 semibold</span><span style="font-size:17px;font-weight:600">Choose 4a</span></div>
+      <div class="typerow"><span class="spec">Caption · Atkinson Next 15</span><span class="caption muted">Couplet 4 of 11 · 3 species</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-comp">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="h-comp">Components</h2>
+      <p>Few of them, all soft. Status and likelihood always carry an icon and a word, never color alone.</p>
+    </div>
+    <div class="comp">
+      <div class="card"><h3>Buttons</h3><p>One filled button per lead or screen. Everything else is outlined or plain text. All 48pt tall.</p>
+        <div class="row"><button class="btn btn-primary press" type="button">Choose 4a</button><button class="btn btn-secondary press" type="button">Save to list</button><button class="btn btn-quiet press" type="button">Neither fits</button></div></div>
+      <div class="card"><h3>Status</h3><p>Soft wash, icon, word. Reads in grayscale.</p>
+        <div class="row"><span class="status s-native"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Native</span><span class="status s-non"><svg aria-hidden="true"><use href="#i-arrive"/></svg>Non-native</span><span class="status s-inv"><svg aria-hidden="true"><use href="#i-warn"/></svg>Invasive</span><span class="status s-pro"><svg aria-hidden="true"><use href="#i-shield"/></svg>Protected in VT</span></div></div>
+      <div class="card"><h3>Photo help</h3><p>Honest words, never a bare percentage. The goldenrod chip only ever means "From your photo".</p>
+        <div class="row"><span class="like like-l"><svg aria-hidden="true"><use href="#i-full"/></svg>Likely</span><span class="like like-p"><svg aria-hidden="true"><use href="#i-half"/></svg>Possible</span><span class="photo-chip" style="margin:0"><svg aria-hidden="true"><use href="#i-camera"/></svg>From your photo</span></div></div>
+      <div class="card"><h3>Offline</h3><p>Said once, plainly, then out of the way.</p>
+        <div class="banner"><svg aria-hidden="true"><use href="#i-offline"/></svg><p>You're offline. The Northeast key is saved on this phone, updated 3 days ago.</p></div></div>
+      <div class="card" style="grid-column:1 / -1"><h3>Glossary sheet</h3><p>Tap a dotted term. On phone a sheet rises from the bottom with a visible Close; on desktop the definition opens in place under the paragraph.</p>
+        <div class="sheetdemo"><div class="scrim"></div><div class="sheet" role="dialog" aria-label="Glossary: corymbiform"><div class="grab"></div><div class="sh"><b>corymbiform</b><button class="iconbtn press" type="button" aria-label="Close glossary"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><p>Flat-topped or slightly domed. The lower stalks are longer, so all the heads sit at about one height.</p><div class="diag"><svg viewBox="0 0 240 110" role="img" aria-label="Diagram of a corymb"><use href="#fig-corymb-diagram"/></svg></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-motion">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="h-motion">Motion</h2>
+      <p>Soft and short. Nothing bounces, nothing loops. Every movement answers "what changed?" and is done within 200ms. With Reduce Motion on, nothing moves: colors and opacity fade at 120ms.</p>
+    </div>
+    <div class="motion">
+      <div class="mrow"><span>Moment</span><span>Time</span><span>What happens</span></div>
+      <div class="mrow"><span>Press</span><span>140ms</span><span>Scale to 0.98, ease-out. Hover only on a mouse, so a gloved tap never sticks.</span></div>
+      <div class="mrow"><span>Switch, chip</span><span>160ms</span><span>Fill and knob glide, ease-out.</span></div>
+      <div class="mrow"><span>Choose a lead</span><span>200ms</span><span>The other lead fades to 40%, the next couplet fades in from 6px below.</span></div>
+      <div class="mrow"><span>Sheet</span><span>200 / 160ms</span><span>Rises with out-expo, leaves faster with out-quart; the scrim fades.</span></div>
+      <div class="mrow"><span>Keyboard focus</span><span>0ms</span><span>The ring appears at once. Keyboard moves never animate.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="caption muted"><a href="../../design-tokens.json">design-tokens.json</a> · <a href="../../DESIGN.md">DESIGN.md</a> · <a href="../../.impeccable.md">.impeccable.md</a> · <a href="research-industry-taste.md">Industry study</a></p>
+    <p class="caption subtle">Fieldkey · design language v4 · Quiet fern</p>
+  </div>
+</footer>
+
+<template id="coupletTpl">
+  <div class="cq"><div class="couplet" data-plain="off">
+    <div class="c-top">
+      <button class="back" type="button"><svg aria-hidden="true"><use href="#i-chev"/></svg><i>Solidago</i></button>
+      <nav class="crumbs" aria-label="Path"><a href="#">Group 7</a><span aria-hidden="true">›</span><a href="#">Asteraceae</a><span aria-hidden="true">›</span><i>Solidago</i></nav>
+      <span class="offline"><svg aria-hidden="true"><use href="#i-offline"/></svg>Offline</span>
+    </div>
+    <div class="c-head">
+      <div class="c-meta"><span class="count">Couplet 4 of 11</span><button class="plainbtn" type="button" role="switch" aria-checked="false">Plain words<span class="track"><span class="knob"></span></span></button></div>
+      <h2 class="c-title" tabindex="-1">Inflorescence shape</h2>
+      <p class="c-ask">Look at the whole cluster from the side.</p>
+    </div>
+    <div class="leads">
+      <article class="lead" aria-label="Lead 4a">
+        <div class="figure"><svg viewBox="0 0 240 150" role="img" aria-label="Line drawing: a stem branching into a flat-topped cluster, all flower heads at about the same height."><use href="#fig-corymb"/></svg></div>
+        <p class="lead-text">Inflorescence flat-topped; heads in <button class="term" type="button">corymbiform</button> arrays; leaves firm, scabrous, the cauline sessile and somewhat clasping.</p>
+        <p class="lead-plain">Flower heads form a flat or slightly domed top, like a table.</p>
+        <div class="lead-act"><button class="btn btn-primary press choose" type="button">Choose 4a</button><span class="spp">3 species</span><button class="thumb press" type="button" aria-label="Enlarge drawing for 4a"><svg viewBox="28 14 184 136" aria-hidden="true"><use href="#fig-corymb"/></svg></button></div>
+      </article>
+      <article class="lead" aria-label="Lead 4b">
+        <div class="figure"><svg viewBox="0 0 240 150" role="img" aria-label="Line drawing: a tall stem with arching side branches, small flower heads along the upper side of each branch."><use href="#fig-panicle"/></svg></div>
+        <p class="lead-text"><span class="photo-chip"><svg aria-hidden="true"><use href="#i-camera"/></svg>From your photo</span><br>Inflorescence elongate, paniculiform, the branches arching and <button class="term" type="button">secund</button>; leaves thinner, not clasping.</p>
+        <p class="lead-plain">A tall plume; side branches curve out with heads along their upper side.</p>
+        <div class="lead-act"><button class="btn btn-primary press choose" type="button">Choose 4b</button><span class="spp">16 species</span><button class="thumb press" type="button" aria-label="Enlarge drawing for 4b"><svg viewBox="40 2 160 148" aria-hidden="true"><use href="#fig-panicle"/></svg></button></div>
+      </article>
+    </div>
+    <div class="quietbar">
+      <button class="btn btn-quiet press" type="button">I can't tell</button>
+      <button class="btn btn-quiet press" type="button">Neither fits</button>
+    </div>
+  </div></div>
+</template>
+
+<script>
+(function () {
+  var tpl = document.getElementById("coupletTpl");
+  function mount(slot) { slot.appendChild(tpl.content.cloneNode(true)); }
+  mount(document.querySelector("#heroPhone .slot"));
+  mount(document.querySelector("#heroDesk .slot"));
+  document.querySelectorAll("[data-mini]").forEach(function (m) {
+    m.innerHTML = '<span class="fit" data-fit style="display:block"><span class="frame phone" style="display:block"><span class="status" style="display:flex"><span>12:04</span><span>1 bar</span></span><span class="slot" style="display:block;height:calc(100% - 44px)"></span></span></span>';
+    mount(m.querySelector(".slot"));
+    m.querySelectorAll("button, a, [tabindex]").forEach(function (b) { b.setAttribute("tabindex", "-1"); });
+    m.setAttribute("aria-hidden", "true");
+  });
+
+  /* scale frames to fit their column */
+  function fitAll() {
+    document.querySelectorAll("[data-fit]").forEach(function (w) {
+      var f = w.firstElementChild, fw = f.offsetWidth, fh = f.offsetHeight;
+      var avail = w.parentElement.clientWidth;
+      var max = w.closest("[data-mini]") ? 0.62 : 1;
+      var s = Math.min(max, avail / fw);
+      f.style.transform = s < 1 ? "scale(" + s + ")" : "";
+      w.style.width = Math.floor(fw * s) + "px"; w.style.height = Math.floor(fh * s) + "px";
+    });
+  }
+  fitAll(); window.addEventListener("resize", fitAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitAll(); measure(); });
+
+  /* both leads fit? measured in the unscaled 375 x 812 frame */
+  function measure() {
+    var p = document.getElementById("heroPhone"), s = p.style.transform; p.style.transform = "";
+    var bar = p.querySelector(".quietbar").getBoundingClientRect().top;
+    var btn = p.querySelectorAll(".choose")[1].getBoundingClientRect().bottom;
+    var lead = p.querySelectorAll(".lead")[1].getBoundingClientRect().bottom;
+    p.style.transform = s;
+    var note = document.getElementById("fitNote");
+    note.textContent = "Phone, 375 × 812, default text size. Lead 4b and its Choose button end " + Math.round(bar - lead) + "pt above the pinned bar.";
+    document.documentElement.setAttribute("data-fit-gap", Math.round(bar - lead));
+  }
+  measure();
+
+  /* green: one attribute on <html> drives every green-derived custom property */
+  var root = document.documentElement;
+  var NAMES = { a: "Fern", b: "Eucalyptus", c: "Moss" };
+  function setGreen(g, save) {
+    root.setAttribute("data-green", g);
+    if (save) { try { localStorage.setItem("fk-green", g); } catch (e) {} }
+    document.querySelectorAll(".gsw button, #strip .col, #picker .pick").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.g === g)); });
+    document.querySelectorAll("#picker .cand").forEach(function (c) { c.classList.toggle("on", c.dataset.g === g); });
+    renderSwatches();
+  }
+  document.querySelectorAll(".gsw button, #strip .col, #picker .cand").forEach(function (b) { b.addEventListener("click", function () { setGreen(b.dataset.g, true); }); });
+
+  /* plain words switches */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest(".plainbtn"); if (!t) return;
+    var on = t.getAttribute("aria-checked") !== "true";
+    t.setAttribute("aria-checked", String(on));
+    t.closest(".couplet").setAttribute("data-plain", on ? "on" : "off");
+  });
+
+  /* swatches: hexes read from the CSS in both themes, WCAG contrast computed here */
+  function lum(h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { var c = parseInt(h.substr(i, 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }).reduce(function (a, c, i) { return a + c * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function cr(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function f(n) { return n.toFixed(1); }
+  function readBoth(vars) {
+    var keep = root.getAttribute("data-theme"), out = {};
+    ["light", "dark"].forEach(function (t) {
+      root.setAttribute("data-theme", t);
+      var cs = getComputedStyle(root), o = {};
+      vars.forEach(function (v) { o[v] = cs.getPropertyValue(v).trim().toUpperCase(); });
+      out[t] = o;
+    });
+    if (keep) root.setAttribute("data-theme", keep); else root.removeAttribute("data-theme");
+    return out;
+  }
+  function renderSwatches() {
+    var g = root.getAttribute("data-green") || "a", N = NAMES[g] + " " + g.toUpperCase();
+    var V = ["--bg", "--surface", "--sunken", "--text", "--muted", "--subtle", "--on-primary", "--primary", "--primary-hover", "--tint", "--ink", "--accent", "--on-accent", "--border", "--border-strong",
+      "--a-primary", "--b-primary", "--c-primary"];
+    var C = readBoth(V);
+    function both(fn, suffix) { return f(fn(C.light)) + (suffix || "") + " · " + f(fn(C.dark)) + (suffix || ""); }
+    var sw = [
+      ["Page", "--bg", "text " + both(function (c) { return cr(c["--text"], c["--bg"]); })],
+      ["Surface (cards)", "--surface", "text " + both(function (c) { return cr(c["--text"], c["--surface"]); })],
+      ["Sunken", "--sunken", "text " + both(function (c) { return cr(c["--text"], c["--sunken"]); })],
+      ["Text", "--text", both(function (c) { return cr(c["--text"], c["--bg"]); }, ":1")],
+      ["Text muted", "--muted", both(function (c) { return cr(c["--muted"], c["--bg"]); }, ":1")],
+      ["Text subtle", "--subtle", both(function (c) { return cr(c["--subtle"], c["--bg"]); }, ":1") + " (labelled)"],
+      [N + " (button fill)", "--primary", "label " + both(function (c) { return cr(c["--on-primary"], c["--primary"]); }, ":1")],
+      [N + " hover", "--primary-hover", "label " + both(function (c) { return cr(c["--on-primary"], c["--primary-hover"]); }, ":1")],
+      [N + " tint (plates)", "--tint", "ink on it " + both(function (c) { return cr(c["--ink"], c["--tint"]); })],
+      [N + " ink (links, icons)", "--ink", both(function (c) { return cr(c["--ink"], c["--bg"]); }, ":1")],
+      ["Goldenrod (photo chip)", "--accent", "its text " + both(function (c) { return cr(c["--on-accent"], c["--accent"]); })],
+      ["Border (decorative)", "--border", both(function (c) { return cr(c["--border"], c["--bg"]); }) + " decorative"],
+      ["Border strong (controls)", "--border-strong", both(function (c) { return cr(c["--border-strong"], c["--bg"]); }, ":1")]
+    ];
+    var html = "";
+    sw.forEach(function (s) {
+      var dark = /^(--text|--muted|--subtle|--primary|--primary-hover|--ink|--border-strong)$/.test(s[1]);
+      html += '<div class="swatch"><div class="chip" style="background:var(' + s[1] + ');color:' + (dark ? "var(--bg)" : "var(--text)") + '">' + s[0] + '</div><div class="info"><b>' + C.light[s[1]] + '</b> light · <b>' + C.dark[s[1]] + '</b> dark<span>' + s[2] + '</span></div></div>';
+    });
+    document.getElementById("swatches").innerHTML = html;
+    document.querySelectorAll("[data-label-cr]").forEach(function (d) {
+      var k = "--" + d.dataset.labelCr + "-primary";
+      d.textContent = f(cr(C.light["--on-primary"], C.light[k])) + ":1 light · " + f(cr(C.dark["--on-primary"], C.dark[k])) + ":1 dark";
+    });
+  }
+
+  /* theme */
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  var tbtn = document.getElementById("themeToggle");
+  function isDark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : mq.matches; }
+  function sync() { var d = isDark(); tbtn.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); tbtn.innerHTML = '<svg aria-hidden="true"><use href="#i-' + (d ? "sun" : "moon") + '"/></svg>'; }
+  tbtn.addEventListener("click", function () { root.setAttribute("data-theme", isDark() ? "light" : "dark"); sync(); });
+  mq.addEventListener("change", function () { if (!root.getAttribute("data-theme")) sync(); });
+  var q = new URLSearchParams(location.search);
+  if (q.get("theme") === "dark" || q.get("theme") === "light") root.setAttribute("data-theme", q.get("theme"));
+  setGreen(root.getAttribute("data-green") || "a", false);
+  sync();
+})();
+</script>
+</body>
+</html>

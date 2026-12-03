@@ -1,0 +1,3 @@
+#nullable enable
+Fieldkey.Keying.Infrastructure.KeyingInfrastructureServiceCollectionExtensions
+static Fieldkey.Keying.Infrastructure.KeyingInfrastructureServiceCollectionExtensions.AddKeyingInfrastructure(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Func<string!, string?>! environment) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

@@ -1,0 +1,1546 @@
+{
+  "$description": "Fieldkey design tokens (W3C DTCG 2025.10). v4 \"Quiet fern\": warm off-white paper, soft green-grey ink, one muted fern green for the one action per lead, pale fern plates behind drawings, a goldenrod chip only for \"From your photo\". Colors are OKLCH objects with an sRGB hex fallback; color.light.* and color.dark.* share keys. color.candidates holds the three greens shown to the owner (A recommended and live in primary*). Rationale: .impeccable.md, DESIGN.md, docs/packet/research-industry-taste.md.",
+  "color": {
+    "light": {
+      "$type": "color",
+      "bg": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.982,
+            0.007,
+            110
+          ],
+          "hex": "#F9FAF4"
+        },
+        "$description": "Page. Warm off-white paper"
+      },
+      "surface": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.996,
+            0.004,
+            110
+          ],
+          "hex": "#FEFEFB"
+        },
+        "$description": "Lead cards, sheets, popovers, inputs"
+      },
+      "surface-sunken": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.962,
+            0.01,
+            120
+          ],
+          "hex": "#F1F4EC"
+        },
+        "$description": "Banners, wells, skeletons"
+      },
+      "surface-raised": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.996,
+            0.004,
+            110
+          ],
+          "hex": "#FEFEFB"
+        },
+        "$description": "Sheets/popovers (shadow lifts them in light)"
+      },
+      "surface-brand": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.948,
+            0.028,
+            152
+          ],
+          "hex": "#E1F4E5"
+        },
+        "$description": "v4: no green bands. Kept as an alias of primary-tint for figure plates and selected washes"
+      },
+      "text": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.27,
+            0.015,
+            150
+          ],
+          "hex": "#212923"
+        },
+        "$description": "Ink. Lead text and body"
+      },
+      "text-muted": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.42,
+            0.015,
+            140
+          ],
+          "hex": "#494F47"
+        },
+        "$description": "Secondary text, plain-language line, counts (>= 7:1)"
+      },
+      "text-subtle": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.53,
+            0.014,
+            130
+          ],
+          "hex": "#696E65"
+        },
+        "$description": "Labelled subtle: captions, timestamps >= 15px only (>= 4.5:1)"
+      },
+      "primary": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.44,
+            0.072,
+            152
+          ],
+          "hex": "#315E3E"
+        },
+        "$description": "Fern (candidate A). FILL of the one primary button per lead / screen, switch on. on-primary text on it (>= 7:1)"
+      },
+      "primary-hover": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.39,
+            0.072,
+            152
+          ],
+          "hex": "#235031"
+        },
+        "$description": "Hover (fine pointer) / pressed fill"
+      },
+      "on-primary": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.985,
+            0.01,
+            120
+          ],
+          "hex": "#F9FBF4"
+        },
+        "$description": "Near-white label on fern (light); dark ink on light fern (dark)"
+      },
+      "primary-strong": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.37,
+            0.07,
+            152
+          ],
+          "hex": "#1F4A2D"
+        },
+        "$description": "Fern ink: links, back link, glossary underline, drawing linework, icons"
+      },
+      "primary-tint": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.948,
+            0.028,
+            152
+          ],
+          "hex": "#E1F4E5"
+        },
+        "$description": "Pale fern plate behind drawings and thumbnails; likely chip; hover wash on quiet buttons"
+      },
+      "accent": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.94,
+            0.055,
+            92
+          ],
+          "hex": "#F8EBC2"
+        },
+        "$description": "Soft goldenrod chip fill: \"From your photo\" only"
+      },
+      "on-accent": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.38,
+            0.075,
+            75
+          ],
+          "hex": "#593C08"
+        },
+        "$description": "Text and camera icon on the goldenrod chip"
+      },
+      "accent-ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.38,
+            0.075,
+            75
+          ],
+          "hex": "#593C08"
+        },
+        "$description": "Goldenrod-family text, rare"
+      },
+      "accent-tint": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.94,
+            0.055,
+            92
+          ],
+          "hex": "#F8EBC2"
+        },
+        "$description": "Wash behind photo-suggested rows"
+      },
+      "border": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.91,
+            0.01,
+            120
+          ],
+          "hex": "#E0E2DB"
+        },
+        "$description": "Decorative: card edges, section dividers"
+      },
+      "border-strong": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.62,
+            0.015,
+            130
+          ],
+          "hex": "#83887F"
+        },
+        "$description": "Control outlines, dashed 'possible' chip, switch track off (>= 3:1)"
+      },
+      "rule": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.91,
+            0.01,
+            120
+          ],
+          "hex": "#E0E2DB"
+        },
+        "$description": "v4: rules are decorative hairlines only; no ink rules between leads"
+      },
+      "focus": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.44,
+            0.072,
+            152
+          ],
+          "hex": "#315E3E"
+        },
+        "$description": "Focus ring 3px fern with a 2px gap"
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.27,
+            0.015,
+            150
+          ],
+          "hex": "#212923"
+        },
+        "$description": "Behind sheets at 20% (light) / 50% (dark) alpha"
+      },
+      "status": {
+        "native": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.41,
+              0.1,
+              150
+            ],
+            "hex": "#15592B"
+          },
+          "$description": "Icon: leaf. Word always shown. 7.23:1 on native-bg"
+        },
+        "native-bg": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.03,
+              150
+            ],
+            "hex": "#DFF3E2"
+          }
+        },
+        "non-native": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.43,
+              0.085,
+              75
+            ],
+            "hex": "#6B480C"
+          },
+          "$description": "Icon: arrow.down.right.circle (arrived from elsewhere). Word always shown. 7.01:1 on non-native-bg"
+        },
+        "non-native-bg": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.035,
+              85
+            ],
+            "hex": "#F8ECD3"
+          }
+        },
+        "invasive": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.43,
+              0.15,
+              27
+            ],
+            "hex": "#901E1C"
+          },
+          "$description": "Icon: exclamationmark.triangle. Word always shown. 7.40:1 on invasive-bg"
+        },
+        "invasive-bg": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.03,
+              25
+            ],
+            "hex": "#FFE6E3"
+          }
+        },
+        "protected": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.41,
+              0.12,
+              258
+            ],
+            "hex": "#1B488A"
+          },
+          "$description": "Icon: checkmark.shield. Word always shown. 7.65:1 on protected-bg"
+        },
+        "protected-bg": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.025,
+              255
+            ],
+            "hex": "#E2EEFE"
+          }
+        },
+        "error": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.43,
+              0.15,
+              27
+            ],
+            "hex": "#901E1C"
+          },
+          "$description": "Form/system errors reuse invasive red, always icon + message"
+        },
+        "success": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.41,
+              0.1,
+              150
+            ],
+            "hex": "#15592B"
+          }
+        }
+      },
+      "likelihood": {
+        "likely": {
+          "$value": "{color.light.primary-tint}",
+          "$description": "Pale fern pill, filled-circle icon, word \"Likely\", fern-ink text"
+        },
+        "likely-fg": {
+          "$value": "{color.light.primary-strong}"
+        },
+        "possible": {
+          "$value": "{color.light.text-muted}",
+          "$description": "Outlined chip: 1.5px DASHED border-strong on surface, half-circle icon, word \"possible\""
+        },
+        "possible-bg": {
+          "$value": "{color.light.surface}"
+        },
+        "suggested": {
+          "$value": "{color.light.accent}",
+          "$description": "\"From your photo\": goldenrod flag chip (notched end), camera icon + words, ink text"
+        },
+        "suggested-fg": {
+          "$value": "{color.light.on-accent}"
+        }
+      },
+      "diff": {
+        "inserted": {
+          "$value": "{color.light.status.native}",
+          "$description": "underline + \"added:\" label"
+        },
+        "inserted-bg": {
+          "$value": "{color.light.status.native-bg}"
+        },
+        "deleted": {
+          "$value": "{color.light.status.invasive}",
+          "$description": "strikethrough + \"removed:\" label"
+        },
+        "deleted-bg": {
+          "$value": "{color.light.status.invasive-bg}"
+        }
+      }
+    },
+    "dark": {
+      "$type": "color",
+      "bg": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.205,
+            0.01,
+            150
+          ],
+          "hex": "#141815"
+        },
+        "$description": "Page. Green-tinted near-black"
+      },
+      "surface": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.24,
+            0.012,
+            150
+          ],
+          "hex": "#1B211C"
+        },
+        "$description": "Lead cards, sheets, popovers, inputs"
+      },
+      "surface-sunken": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.18,
+            0.01,
+            150
+          ],
+          "hex": "#0F130F"
+        },
+        "$description": "Banners, wells, skeletons"
+      },
+      "surface-raised": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.24,
+            0.012,
+            150
+          ],
+          "hex": "#1B211C"
+        },
+        "$description": "Sheets/popovers (shadow lifts them in light)"
+      },
+      "surface-brand": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.3,
+            0.035,
+            152
+          ],
+          "hex": "#203325"
+        },
+        "$description": "v4: no green bands. Kept as an alias of primary-tint for figure plates and selected washes"
+      },
+      "text": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.94,
+            0.008,
+            120
+          ],
+          "hex": "#EAECE6"
+        },
+        "$description": "Ink. Lead text and body"
+      },
+      "text-muted": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8,
+            0.012,
+            130
+          ],
+          "hex": "#BBBFB7"
+        },
+        "$description": "Secondary text, plain-language line, counts (>= 7:1)"
+      },
+      "text-subtle": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.68,
+            0.012,
+            130
+          ],
+          "hex": "#969A92"
+        },
+        "$description": "Labelled subtle: captions, timestamps >= 15px only (>= 4.5:1)"
+      },
+      "primary": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8,
+            0.075,
+            152
+          ],
+          "hex": "#9ACCA6"
+        },
+        "$description": "Fern (candidate A). FILL of the one primary button per lead / screen, switch on. on-primary text on it (>= 7:1)"
+      },
+      "primary-hover": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.85,
+            0.07,
+            152
+          ],
+          "hex": "#ACDCB8"
+        },
+        "$description": "Hover (fine pointer) / pressed fill"
+      },
+      "on-primary": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.205,
+            0.02,
+            150
+          ],
+          "hex": "#111A12"
+        },
+        "$description": "Near-white label on fern (light); dark ink on light fern (dark)"
+      },
+      "primary-strong": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.84,
+            0.08,
+            152
+          ],
+          "hex": "#A4DAB1"
+        },
+        "$description": "Fern ink: links, back link, glossary underline, drawing linework, icons"
+      },
+      "primary-tint": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.3,
+            0.035,
+            152
+          ],
+          "hex": "#203325"
+        },
+        "$description": "Pale fern plate behind drawings and thumbnails; likely chip; hover wash on quiet buttons"
+      },
+      "accent": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.36,
+            0.05,
+            85
+          ],
+          "hex": "#493B1C"
+        },
+        "$description": "Soft goldenrod chip fill: \"From your photo\" only"
+      },
+      "on-accent": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.92,
+            0.06,
+            90
+          ],
+          "hex": "#F4E4B8"
+        },
+        "$description": "Text and camera icon on the goldenrod chip"
+      },
+      "accent-ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.92,
+            0.06,
+            90
+          ],
+          "hex": "#F4E4B8"
+        },
+        "$description": "Goldenrod-family text, rare"
+      },
+      "accent-tint": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.36,
+            0.05,
+            85
+          ],
+          "hex": "#493B1C"
+        },
+        "$description": "Wash behind photo-suggested rows"
+      },
+      "border": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.32,
+            0.012,
+            150
+          ],
+          "hex": "#2F3530"
+        },
+        "$description": "Decorative: card edges, section dividers"
+      },
+      "border-strong": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.55,
+            0.015,
+            140
+          ],
+          "hex": "#6D746C"
+        },
+        "$description": "Control outlines, dashed 'possible' chip, switch track off (>= 3:1)"
+      },
+      "rule": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.32,
+            0.012,
+            150
+          ],
+          "hex": "#2F3530"
+        },
+        "$description": "v4: rules are decorative hairlines only; no ink rules between leads"
+      },
+      "focus": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8,
+            0.075,
+            152
+          ],
+          "hex": "#9ACCA6"
+        },
+        "$description": "Focus ring 3px fern with a 2px gap"
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.18,
+            0.01,
+            150
+          ],
+          "hex": "#0F130F"
+        },
+        "$description": "Behind sheets at 20% (light) / 50% (dark) alpha"
+      },
+      "status": {
+        "native": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.84,
+              0.11,
+              150
+            ],
+            "hex": "#95DFA4"
+          },
+          "$description": "Icon: leaf. Word always shown. 9.20:1 on native-bg"
+        },
+        "native-bg": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.28,
+              0.04,
+              150
+            ],
+            "hex": "#1A2E1E"
+          }
+        },
+        "non-native": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.85,
+              0.09,
+              82
+            ],
+            "hex": "#EBC989"
+          },
+          "$description": "Icon: arrow.down.right.circle (arrived from elsewhere). Word always shown. 9.26:1 on non-native-bg"
+        },
+        "non-native-bg": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.28,
+              0.04,
+              75
+            ],
+            "hex": "#342611"
+          }
+        },
+        "invasive": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.82,
+              0.11,
+              28
+            ],
+            "hex": "#FFA89C"
+          },
+          "$description": "Icon: exclamationmark.triangle. Word always shown. 8.05:1 on invasive-bg"
+        },
+        "invasive-bg": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.28,
+              0.05,
+              25
+            ],
+            "hex": "#3E1E1C"
+          }
+        },
+        "protected": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.84,
+              0.08,
+              255
+            ],
+            "hex": "#A8CEFF"
+          },
+          "$description": "Icon: checkmark.shield. Word always shown. 9.02:1 on protected-bg"
+        },
+        "protected-bg": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.28,
+              0.05,
+              258
+            ],
+            "hex": "#192941"
+          }
+        },
+        "error": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.82,
+              0.11,
+              28
+            ],
+            "hex": "#FFA89C"
+          },
+          "$description": "Form/system errors reuse invasive red, always icon + message"
+        },
+        "success": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.84,
+              0.11,
+              150
+            ],
+            "hex": "#95DFA4"
+          }
+        }
+      },
+      "likelihood": {
+        "likely": {
+          "$value": "{color.dark.primary-tint}",
+          "$description": "Pale fern pill, filled-circle icon, word \"Likely\", fern-ink text"
+        },
+        "likely-fg": {
+          "$value": "{color.dark.primary-strong}"
+        },
+        "possible": {
+          "$value": "{color.dark.text-muted}",
+          "$description": "Outlined chip: 1.5px DASHED border-strong on surface, half-circle icon, word \"possible\""
+        },
+        "possible-bg": {
+          "$value": "{color.dark.surface}"
+        },
+        "suggested": {
+          "$value": "{color.dark.accent}",
+          "$description": "\"From your photo\": goldenrod flag chip (notched end), camera icon + words, ink text"
+        },
+        "suggested-fg": {
+          "$value": "{color.dark.on-accent}"
+        }
+      },
+      "diff": {
+        "inserted": {
+          "$value": "{color.dark.status.native}",
+          "$description": "underline + \"added:\" label"
+        },
+        "inserted-bg": {
+          "$value": "{color.dark.status.native-bg}"
+        },
+        "deleted": {
+          "$value": "{color.dark.status.invasive}",
+          "$description": "strikethrough + \"removed:\" label"
+        },
+        "deleted-bg": {
+          "$value": "{color.dark.status.invasive-bg}"
+        }
+      }
+    },
+    "candidates": {
+      "$description": "The three greens shown in the specimen's picker. All oklch L 0.44 C 0.072 in light; label contrast >= 7:1. A is live in color.*.primary*.",
+      "fern": {
+        "light": {
+          "primary": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.44,
+                0.072,
+                152
+              ],
+              "hex": "#315E3E"
+            }
+          },
+          "primary-hover": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.39,
+                0.072,
+                152
+              ],
+              "hex": "#235031"
+            }
+          },
+          "primary-tint": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.948,
+                0.028,
+                152
+              ],
+              "hex": "#E1F4E5"
+            }
+          },
+          "primary-ink": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.37,
+                0.07,
+                152
+              ],
+              "hex": "#1F4A2D"
+            }
+          }
+        },
+        "dark": {
+          "primary": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.8,
+                0.075,
+                152
+              ],
+              "hex": "#9ACCA6"
+            }
+          },
+          "primary-hover": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.85,
+                0.07,
+                152
+              ],
+              "hex": "#ACDCB8"
+            }
+          },
+          "primary-tint": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.3,
+                0.035,
+                152
+              ],
+              "hex": "#203325"
+            }
+          },
+          "primary-ink": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.84,
+                0.08,
+                152
+              ],
+              "hex": "#A4DAB1"
+            }
+          }
+        },
+        "$description": "A, recommended. Hue 152: true leaf green, brightness pulled down"
+      },
+      "eucalyptus": {
+        "light": {
+          "primary": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.44,
+                0.072,
+                172
+              ],
+              "hex": "#1E5F4E"
+            }
+          },
+          "primary-hover": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.39,
+                0.072,
+                172
+              ],
+              "hex": "#095141"
+            }
+          },
+          "primary-tint": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.948,
+                0.028,
+                172
+              ],
+              "hex": "#DCF4EC"
+            }
+          },
+          "primary-ink": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.37,
+                0.07,
+                172
+              ],
+              "hex": "#044B3B"
+            }
+          }
+        },
+        "dark": {
+          "primary": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.8,
+                0.075,
+                172
+              ],
+              "hex": "#8BCEB8"
+            }
+          },
+          "primary-hover": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.85,
+                0.07,
+                172
+              ],
+              "hex": "#9FDDC8"
+            }
+          },
+          "primary-tint": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.3,
+                0.035,
+                172
+              ],
+              "hex": "#1A342C"
+            }
+          },
+          "primary-ink": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.84,
+                0.08,
+                172
+              ],
+              "hex": "#93DCC5"
+            }
+          }
+        },
+        "$description": "B. Hue 172: cooler, blue-grey; closest to Native Plant Trust teal"
+      },
+      "moss": {
+        "light": {
+          "primary": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.44,
+                0.072,
+                128
+              ],
+              "hex": "#475A2D"
+            }
+          },
+          "primary-hover": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.39,
+                0.072,
+                128
+              ],
+              "hex": "#3A4C1F"
+            }
+          },
+          "primary-tint": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.948,
+                0.028,
+                128
+              ],
+              "hex": "#E8F2DE"
+            }
+          },
+          "primary-ink": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.37,
+                0.07,
+                128
+              ],
+              "hex": "#35471B"
+            }
+          }
+        },
+        "dark": {
+          "primary": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.8,
+                0.075,
+                128
+              ],
+              "hex": "#B0C794"
+            }
+          },
+          "primary-hover": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.85,
+                0.07,
+                128
+              ],
+              "hex": "#C0D7A6"
+            }
+          },
+          "primary-tint": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.3,
+                0.035,
+                128
+              ],
+              "hex": "#29311E"
+            }
+          },
+          "primary-ink": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.84,
+                0.08,
+                128
+              ],
+              "hex": "#BBD59D"
+            }
+          }
+        },
+        "$description": "C. Hue 128: warmer, olive; closest to Wildflower Center"
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Atkinson Hyperlegible Next",
+        "-apple-system",
+        "system-ui",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$description": "Everything you read and tap: lead text, body, buttons, captions. Braille Institute, SIL OFL 1.1, Google Fonts; self-hosted on web, bundled TTFs on iOS (Font.custom(_:size:relativeTo:)). Fallback SF Pro."
+    },
+    "serif": {
+      "$value": [
+        "Literata",
+        "Iowan Old Style",
+        "Georgia",
+        "serif"
+      ],
+      "$description": "Titles only (couplet title, screen titles, species name), weight 450-500. TypeTogether for Google, SIL OFL 1.1, Google Fonts variable (opsz, wght); bundled on iOS. Never for lead text or UI."
+    }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "regular": {
+      "$value": 400
+    },
+    "medium": {
+      "$value": 500
+    },
+    "bold": {
+      "$value": 700
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "$description": "Atkinson Hyperlegible Next for reading and UI, Literata for titles. Phone px = pt; iOS scales with Dynamic Type via relativeTo; never clamp. Lead 18 on phone, 19 on desktop.",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.serif}",
+        "fontSize": "36px",
+        "fontWeight": 450,
+        "lineHeight": 1.15,
+        "letterSpacing": "-0.015em"
+      },
+      "$extensions": {
+        "ios": {
+          "relativeTo": "largeTitle"
+        }
+      },
+      "$description": "Species name on the species page"
+    },
+    "title-1": {
+      "$value": {
+        "fontFamily": "{font.serif}",
+        "fontSize": "32px",
+        "fontWeight": 450,
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.01em"
+      },
+      "$extensions": {
+        "ios": {
+          "relativeTo": "title"
+        }
+      },
+      "$description": "Screen titles; couplet title on desktop"
+    },
+    "title-2": {
+      "$value": {
+        "fontFamily": "{font.serif}",
+        "fontSize": "24px",
+        "fontWeight": 450,
+        "lineHeight": 1.25,
+        "letterSpacing": "-0.01em"
+      },
+      "$extensions": {
+        "ios": {
+          "relativeTo": "title2"
+        }
+      },
+      "$description": "Couplet title on phone, sheet titles, glossary term"
+    },
+    "lead": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "18px",
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": "0em"
+      },
+      "$extensions": {
+        "ios": {
+          "relativeTo": "body"
+        },
+        "web-regular": {
+          "fontSize": "19px",
+          "lineHeight": 1.6
+        }
+      },
+      "$description": "Original couplet wording. >= 7:1 only. Glossary terms weight 600 + 2px dotted fern underline, 48pt hit area"
+    },
+    "lead-plain": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "17px",
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": "0em"
+      },
+      "$extensions": {
+        "ios": {
+          "relativeTo": "body"
+        }
+      },
+      "$description": "Plain-language add-on in text-muted, no label; shown under the original when Plain words is on"
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "18px",
+        "fontWeight": 400,
+        "lineHeight": 1.6,
+        "letterSpacing": "0em"
+      },
+      "$extensions": {
+        "ios": {
+          "relativeTo": "body"
+        }
+      }
+    },
+    "button": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "17px",
+        "fontWeight": 600,
+        "lineHeight": 1.2,
+        "letterSpacing": "0em"
+      },
+      "$extensions": {
+        "ios": {
+          "relativeTo": "headline"
+        }
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "15px",
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": "0em"
+      },
+      "$extensions": {
+        "ios": {
+          "relativeTo": "subheadline"
+        }
+      },
+      "$description": "\"Couplet 4 of 11\", \"3 species\", Offline, Plain words label. Smallest size in the product"
+    }
+  },
+  "spacing": {
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "2px"
+    },
+    "2": {
+      "$value": "4px"
+    },
+    "3": {
+      "$value": "8px"
+    },
+    "4": {
+      "$value": "12px"
+    },
+    "5": {
+      "$value": "16px"
+    },
+    "6": {
+      "$value": "20px"
+    },
+    "7": {
+      "$value": "24px"
+    },
+    "8": {
+      "$value": "32px"
+    },
+    "9": {
+      "$value": "40px"
+    },
+    "10": {
+      "$value": "48px"
+    },
+    "11": {
+      "$value": "64px"
+    },
+    "$type": "dimension",
+    "gutter-phone": {
+      "$value": "20px",
+      "$description": "Couplet header side margin on phone; lead cards sit 16px in"
+    },
+    "gutter-tablet": {
+      "$value": "24px"
+    },
+    "lead-gap": {
+      "$value": "12px",
+      "$description": "Gap between the two lead cards on phone (28px desktop)"
+    },
+    "tap-target-min": {
+      "$value": "48px",
+      "$description": "C-6: every hit area, even when the visual is smaller"
+    },
+    "content-max": {
+      "$value": "1120px"
+    },
+    "measure-lead": {
+      "$value": "62ch"
+    },
+    "12": {
+      "$value": "88px"
+    },
+    "13": {
+      "$value": "120px"
+    },
+    "section": {
+      "$value": "88px",
+      "$description": "Web section rhythm (64px phone)"
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "$description": "Couplet layout rule (C-1). Compact applies when the couplet container is < 600px wide (all phones at default text size).",
+    "compact-max": {
+      "$value": "599px",
+      "$description": "Container width at or below which the compact phone couplet is used"
+    },
+    "lead-thumb": {
+      "$value": "72px",
+      "$description": "Compact: 72 x 64 drawing on a pale fern plate, in the action row to the right of Choose and the species count, so lead text uses the full card width. Tap opens the figure sheet"
+    },
+    "lead-thumb-gap": {
+      "$value": "14px"
+    },
+    "pinned-bar": {
+      "$value": "56px",
+      "$description": "Compact: \"I can't tell\" / \"Neither fits\" as quiet text buttons, pinned, hairline above, plus safe area"
+    },
+    "figure-max-desktop": {
+      "$value": "190px",
+      "$description": "Regular: drawing plate height at the top of each lead card"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": "0px"
+    },
+    "sm": {
+      "$value": "8px",
+      "$description": "Small chips, inputs"
+    },
+    "md": {
+      "$value": "12px",
+      "$description": "Thumbnail plates, banners, sheet diagrams"
+    },
+    "lg": {
+      "$value": "16px",
+      "$description": "Lead cards on phone, figure plates on desktop"
+    },
+    "xl": {
+      "$value": "24px",
+      "$description": "Lead cards on desktop, sheet top corners, frames"
+    },
+    "pill": {
+      "$value": "999px",
+      "$description": "Buttons, chips, switch track"
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "hairline": {
+      "$value": "1px",
+      "$description": "Card edges, dividers"
+    },
+    "control": {
+      "$value": "1px",
+      "$description": "Secondary button outline (border-strong)"
+    },
+    "dashed": {
+      "$value": "1.5px",
+      "$description": "'Possible' chip"
+    },
+    "focus": {
+      "$value": "3px"
+    },
+    "focus-offset": {
+      "$value": "2px"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Barely there. Cards get a soft two-layer lift in light; dark mode uses a 1px dark shadow only.",
+    "card": {
+      "$value": [
+        {
+          "color": "#2129230A",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        },
+        {
+          "color": "#2129230F",
+          "offsetX": "0px",
+          "offsetY": "8px",
+          "blur": "24px",
+          "spread": "0px"
+        }
+      ]
+    },
+    "overlay": {
+      "$value": {
+        "color": "#2129231F",
+        "offsetX": "0px",
+        "offsetY": "-8px",
+        "blur": "32px",
+        "spread": "0px"
+      },
+      "$description": "Bottom sheets"
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "$description": "Ceiling 200ms. Exit is faster than enter. Keyboard-initiated changes (focus, arrow keys) never animate.",
+    "instant": {
+      "$value": "0ms",
+      "$description": "Focus ring, keyboard navigation"
+    },
+    "chip": {
+      "$value": "160ms",
+      "$description": "Switch / chip fill and knob glide"
+    },
+    "press": {
+      "$value": "140ms",
+      "$description": "Scale-on-press (0.98)"
+    },
+    "popover": {
+      "$value": "140ms",
+      "$description": "Desktop glossary popover in (scale 0.96 -> 1 + fade, origin at the term)"
+    },
+    "sheet-exit": {
+      "$value": "160ms"
+    },
+    "step": {
+      "$value": "200ms",
+      "$description": "Choose: other lead fades to 40%, next couplet fades in from 6px below"
+    },
+    "sheet-enter": {
+      "$value": "200ms",
+      "$description": "Glossary sheet, I-can't-tell sheet, figure sheet in (translateY 100% -> 0)"
+    },
+    "rewind": {
+      "$value": "200ms",
+      "$description": "Path rewind: couplet slides back 12px + crossfade; abandoned steps fade to \"previous attempt\""
+    },
+    "stagger": {
+      "$value": "30ms",
+      "$description": "Between items revealed together (max 3 staggered, so total <= 200ms)"
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "$description": "Ease-out only (quart / quint / expo). No ease-in, no bounce, no spring overshoot.",
+    "out-quint": {
+      "$value": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "$description": "Default: press, popover, chips, step"
+    },
+    "out-expo": {
+      "$value": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "$description": "Sheets entering, path rewind"
+    },
+    "out-quart": {
+      "$value": [
+        0.25,
+        1,
+        0.5,
+        1
+      ],
+      "$description": "Exits (faster duration does the work)"
+    }
+  },
+  "press-scale": {
+    "$type": "number",
+    "$value": 0.98,
+    "$description": "transform: scale() on :active; 1 under reduced motion"
+  }
+}

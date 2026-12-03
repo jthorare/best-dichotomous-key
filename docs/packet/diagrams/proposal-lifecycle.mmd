@@ -1,0 +1,17 @@
+stateDiagram-v2
+  [*] --> draft
+  draft --> in_review: submit
+  in_review --> waiting: linked part approved
+  in_review --> approved: approve, link applied
+  waiting --> approved: last part approved
+  waiting --> in_review: re-check fails or 30 days
+  in_review --> rejected: reject
+  waiting --> rejected: link_rejected
+  in_review --> stale: old base
+  waiting --> stale: link stale
+  in_review --> in_review: check fails
+  stale --> draft: rebase
+  approved --> approved: group carried
+  approved --> published: fresh in region R
+  rejected --> [*]
+  published --> [*]

@@ -1,0 +1,18 @@
+T:System.Console;Core has no I/O: return data and let the Host print it
+N:System.IO;Core has no I/O: declare a port in Core and implement it in Infrastructure
+N:System.Net;Core has no I/O: declare a port in Core and implement it in Infrastructure
+N:Microsoft.Data;Core has no I/O: use a repository port; SQL lives in Infrastructure
+T:System.Diagnostics.Process;Core has no I/O: use the process-runner port
+T:System.Environment;Core reads no environment, clock or process state: bind configuration in the Host
+P:System.DateTime.Now;Inject TimeProvider and call GetUtcNow()
+P:System.DateTime.UtcNow;Inject TimeProvider and call GetUtcNow()
+P:System.DateTime.Today;Inject TimeProvider
+P:System.DateTimeOffset.Now;Inject TimeProvider and call GetUtcNow()
+P:System.DateTimeOffset.UtcNow;Inject TimeProvider and call GetUtcNow()
+P:System.TimeProvider.System;Take TimeProvider by injection; only the Host passes TimeProvider.System
+T:System.Diagnostics.Stopwatch;Inject TimeProvider and use GetTimestamp()/GetElapsedTime()
+M:System.Guid.NewGuid;Inject IIdGenerator
+M:System.Guid.CreateVersion7;Inject IIdGenerator
+M:System.Guid.CreateVersion7(System.DateTimeOffset);Inject IIdGenerator
+T:System.Random;Inject a randomness port
+T:System.Security.Cryptography.RandomNumberGenerator;Inject a randomness port

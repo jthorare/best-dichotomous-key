@@ -1,0 +1,17 @@
+flowchart TB
+  open["1 Open-licensed import: Symbiota, USDA PLANTS, FNA, PhytoKeys"] --> mx[("Trait matrix: value + source + license + origin")]
+  open -->|cell missing| pd["2 PD flora fallback: JEV typed value + Claude quote"]
+  pd --> mx
+  mx --> gen["Key generator: deterministic; pinned backbone, genus keys per region"]
+  gen --> word["Lead wording (Claude) + glossary + figure"]
+  word --> checks{"Machine checks: sources agree, JEV high confidence on every couplet, every taxon reachable"}
+  checks -->|pass| build["Bundle build: passed_key_id per group goes live"]
+  checks -->|fail| fallback["Group keeps last passed key, else national fallback + quiet notice"]
+  fallback --> build
+  checks -->|advisory: PD key, ambiguity, photo| flags["Flags + keyer reports"]
+  checks -->|fail| flags
+  flags --> queue["Team flag queue + random checks on live keys"]
+  queue --> edit["Matrix edit, cited (or rare patch)"]
+  edit -->|new matrix version: regenerate every affected region + re-check| mx
+  build --> signer["Signer: lock, version guard, AWS KMS Sign"]
+  signer --> pub["Publish on R2 CDN: every region public"]

@@ -1,0 +1,10 @@
+# readiness.yaml — what `aw-readiness check` (agentic-workflow / Sindri) checks in this repo and the level it must
+# hold. Format (flat YAML subset): `key: value` lines, one `targets:` list, # comments.
+# Mapping of every aw-readiness and Factory criterion to evidence: docs/READINESS.md.
+version: 1
+repo: best-dichotomous-key  # the run history's directory ($AW_STATE_DIR/readiness/runs/<repo>/)
+ring: 0                     # the owner's own repos
+scope: csharp-template      # src/, tests/, root build files, CI, AGENTS.md and rules, repo templates
+targets:
+  - ring: 0
+    level: 3                # Level 3 now; Level 4 needs releases (BS-4), quarantine automation (TS-5), analytics (PE-1/2)

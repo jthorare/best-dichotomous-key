@@ -1,0 +1,34 @@
+@page "/"
+
+<PageTitle>Fieldkey</PageTitle>
+
+@* Placeholder until the first keying page lands. DESIGN_ETHOS.md: the plant carries the screen, no system text. *@
+<section class="welcome">
+    <figure class="plate">
+        <svg class="sprig" viewBox="0 0 200 260" role="img" aria-labelledby="sprig-title">
+            <title id="sprig-title">Goldenrod stem</title>
+            <path class="stem" d="M100 252 C 98 210, 102 170, 99 132 C 97 104, 104 80, 112 58" />
+            <path class="leaf" d="M99 214 C 80 206, 62 196, 48 178 C 68 182, 86 192, 99 205" />
+            <path class="leaf" d="M100 186 C 120 178, 138 166, 152 148 C 132 154, 114 164, 100 177" />
+            <path class="leaf" d="M99 156 C 82 150, 68 140, 58 126 C 74 130, 88 138, 99 148" />
+            <path class="stem" d="M106 96 C 92 82, 82 66, 76 46" />
+            <path class="stem" d="M108 84 C 124 72, 134 58, 140 40" />
+            <path class="stem" d="M110 70 C 104 54, 104 38, 108 22" />
+            @foreach (var (x, y) in Florets)
+            {
+                <circle class="floret" cx="@x" cy="@y" r="3.2" />
+            }
+        </svg>
+    </figure>
+    <h1 class="wordmark" tabindex="-1">Fieldkey</h1>
+</section>
+
+@code {
+    // Small open florets along the three plume branches.
+    private static readonly (int X, int Y)[] Florets =
+    [
+        (80, 56), (74, 40), (88, 70), (70, 62), (84, 46),
+        (136, 52), (144, 38), (126, 66), (146, 58), (132, 40),
+        (106, 32), (112, 18), (102, 46), (116, 40), (104, 60),
+    ];
+}

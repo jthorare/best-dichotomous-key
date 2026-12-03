@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tier 0, data: the Npgsql connection factory, IRowMapper<T> and the plain-SQL migration runner. Only
+       *.Infrastructure projects and the hosts' composition reference it. ADO.NET only: no EF Core, no Dapper. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Fieldkey.Kernel.Data</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Fieldkey.Kernel/Fieldkey.Kernel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Fieldkey.Kernel.Data.Tests" />
+  </ItemGroup>
+</Project>

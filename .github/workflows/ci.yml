@@ -1,0 +1,244 @@
+# CI: the AGENTS.md merge gate, on every PR, every push to main and every merge-queue group.
+# Pattern: agentic-workflow's ci.yml.
+# - workflow-level `permissions: contents: read`; no job asks for more
+# - every action pinned to a full commit SHA (tag in the trailing comment); scripts/ci/workflow-lint.sh checks it
+# - no pull_request_target, no workflow_run, no secrets
+# - path filtering happens inside each job (step-level `if:`), so an unchanged area still reports success
+# - `CI result` is the one check to require in branch protection
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  DOTNET_NUGET_SIGNATURE_VERIFICATION: "true"
+
+jobs:
+  changes:
+    name: Detect changed areas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      dotnet: ${{ steps.detect.outputs.dotnet }}
+      docker: ${{ steps.detect.outputs.docker }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: detect
+        name: Diff against the base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.base_ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: bash scripts/ci/changed-areas.sh "$EVENT_NAME" "${BASE_SHA:-}" "${BASE_REF:-}" "${DEFAULT_BRANCH:-}" >> "$GITHUB_OUTPUT"
+
+  gate:
+    name: Merge gate checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Rule links and AGENTS.md rules index are current
+        run: scripts/sync-rules.sh --check
+      - name: AGENTS.md stays under 80 lines
+        run: test "$(wc -l < AGENTS.md)" -le 80 || { echo "::error::AGENTS.md is over 80 lines"; exit 1; }
+      - name: Every env var the code reads is in .env.example
+        run: scripts/check-env-example.sh
+      - name: Workflows follow the public-repo rules
+        run: scripts/ci/workflow-lint.sh
+      - name: Quarantined tests are listed and capped
+        run: scripts/ci/quarantine.sh
+      - name: Secret scan (gitleaks, full history)
+        # The official image, pinned; no third-party action and no license key needed.
+        run: >-
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1
+          git /repo --config /repo/.gitleaks.toml --redact --no-banner
+
+  dotnet:
+    name: .NET build and test
+    needs: changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHANGED: ${{ needs.changes.outputs.dotnet }}
+    steps:
+      - name: No-op when unchanged
+        if: env.CHANGED != 'true'
+        run: echo "no-op: no .NET change; build and tests not needed"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.CHANGED == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        if: env.CHANGED == 'true'
+        with:
+          # rollForward: disable, so this installs exactly global.json's SDK.
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+      - name: The SDK is exactly the global.json pin
+        if: env.CHANGED == 'true'
+        run: |
+          want="$(jq -r .sdk.version global.json)"; got="$(dotnet --version)"
+          echo "global.json pins $want; dotnet --version is $got"
+          test "$want" = "$got" || { echo "::error::SDK $got is not the global.json pin $want"; exit 1; }
+      - name: Restore (locked, signature-verified) and verify packages
+        if: env.CHANGED == 'true'
+        # CI=true turns on RestoreLockedMode (Directory.Build.props): drift from packages.lock.json fails (NU1004),
+        # a missing lock file fails (FK0001). One retry: NU1900 (advisory feed unreachable) is usually transient.
+        run: bash scripts/dotnet-verify-packages.sh
+      - name: dotnet format
+        if: env.CHANGED == 'true'
+        run: dotnet format Fieldkey.slnx --verify-no-changes --no-restore -v q
+      - name: dotnet build
+        if: env.CHANGED == 'true'
+        run: |
+          start=$(date +%s)
+          dotnet build Fieldkey.slnx --no-restore -c Release -warnaserror -bl:artifacts/build.binlog
+          echo "### Build: $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
+      - name: dotnet test (unit + integration; db runs in the db job, heavy by hand only)
+        if: env.CHANGED == 'true'
+        # Microsoft.Testing.Platform options only (global.json test.runner). --report-xunit-ctrf writes one report per
+        # project for the lane cap; --coverage writes cobertura for the gate. Exit 8 = a project with no test left
+        # after the filter.
+        run: >-
+          dotnet test --solution Fieldkey.slnx --no-build -c Release
+          --filter-not-trait "Lane=heavy" --filter-not-trait "Lane=db" --ignore-exit-code 8
+          --results-directory TestResults --report-xunit-ctrf
+          --coverage --coverage-output-format cobertura
+      - name: LaneCap (LANE-TEST-001/002) and slowest tests
+        if: env.CHANGED == 'true'
+        run: python3 scripts/ci/lane-cap.py TestResults
+      - name: Coverage floor
+        if: env.CHANGED == 'true'
+        env:
+          COVERAGE_MIN: "55"
+        run: python3 scripts/ci/coverage-gate.py TestResults
+
+  db:
+    name: Postgres db lane
+    needs: changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      # .NET changes (tests, data code) or db/ and compose changes (the docker area covers db/*).
+      CHANGED: ${{ needs.changes.outputs.dotnet == 'true' || needs.changes.outputs.docker == 'true' }}
+      # Throwaway CI database: the dev defaults from .env.example, not secrets.
+      PGHOST: localhost
+      PGUSER: fieldkey
+      PGPASSWORD: fieldkey
+      PGDATABASE: fieldkey
+      FIELDKEY_TEST_ADMIN_DB: Host=localhost;Port=5432;Database=postgres;Username=fieldkey;Password=fieldkey
+      FIELDKEY_TEST_WEB_DB: Host=localhost;Port=5432;Database=fieldkey;Username=fieldkey_web;Password=fieldkey_web
+    services:
+      postgres:
+        # Same image as docker-compose.yml and deploy/compose.prod.yml.
+        image: postgres:17.11-alpine
+        env:
+          POSTGRES_DB: fieldkey
+          POSTGRES_USER: fieldkey
+          POSTGRES_PASSWORD: fieldkey
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U fieldkey -d fieldkey" --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - name: No-op when unchanged
+        if: env.CHANGED != 'true'
+        run: echo "no-op: no .NET or db change; db lane not needed"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.CHANGED == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        if: env.CHANGED == 'true'
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+      - name: Service roles (db/roles), as compose's db-roles service applies them
+        if: env.CHANGED == 'true'
+        # psql from the same postgres image, so client and server match; the host network reaches the service port.
+        run: |
+          for f in db/roles/*.sql; do
+            docker run --rm --network host -v "$PWD/db/roles:/db/roles:ro" \
+              -e PGHOST -e PGUSER -e PGPASSWORD -e PGDATABASE postgres:17.11-alpine \
+              psql -q -v ON_ERROR_STOP=1 -v owner_password=fieldkey_owner -v web_password=fieldkey_web \
+              -v worker_password=fieldkey_worker -f "/db/roles/$(basename "$f")"
+          done
+      - name: Restore (locked, signature-verified) and verify packages
+        if: env.CHANGED == 'true'
+        run: bash scripts/dotnet-verify-packages.sh
+      - name: dotnet build
+        if: env.CHANGED == 'true'
+        run: dotnet build Fieldkey.slnx --no-restore -c Release -warnaserror
+      - name: dotnet test (Lane=db)
+        if: env.CHANGED == 'true'
+        run: >-
+          dotnet test --solution Fieldkey.slnx --no-build -c Release
+          --filter-trait "Lane=db" --ignore-exit-code 8
+          --results-directory TestResults --report-xunit-ctrf
+      - name: LaneCap (LANE-TEST-001/002)
+        if: env.CHANGED == 'true'
+        run: python3 scripts/ci/lane-cap.py TestResults
+
+  docker:
+    name: Container images build
+    needs: changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHANGED: ${{ needs.changes.outputs.docker }}
+    steps:
+      - name: No-op when unchanged
+        if: env.CHANGED != 'true'
+        run: echo "no-op: no change that affects the images"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.CHANGED == 'true'
+        with:
+          persist-credentials: false
+      - name: Build web and worker images (no push)
+        if: env.CHANGED == 'true'
+        run: |
+          docker build --target web --build-arg SOURCE_REVISION="$GITHUB_SHA" -t fieldkey-web:ci .
+          docker build --target worker --build-arg SOURCE_REVISION="$GITHUB_SHA" -t fieldkey-worker:ci .
+      - name: Compose stack comes up, migrates, loads the fixture, answers /readyz
+        if: env.CHANGED == 'true'
+        run: scripts/dev-up --check
+      - name: Compose logs on failure
+        if: failure() && env.CHANGED == 'true'
+        run: docker compose logs --no-color | tail -200
+
+  ci-result:
+    name: CI result
+    needs: [changes, gate, dotnet, db, docker]
+    # Must run (and fail) even when a need failed or was skipped: GitHub counts a skipped required check as passing.
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every job succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          bad="$(echo "$NEEDS" | jq -r '[to_entries[] | select(.value.result != "success") | .key] | join(", ")')"
+          if [ -n "$bad" ]; then echo "::error::not successful: $bad"; exit 1; fi

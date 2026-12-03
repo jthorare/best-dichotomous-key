@@ -1,0 +1,14 @@
+flowchart TB
+  t["Remaining taxa at this node"] --> pin{"Reviewed couplet, partition unchanged?"}
+  pin -->|yes| keepc["Keep pinned couplet"]
+  pin -->|no| one{"One taxon left?"}
+  one -->|yes| leaf["Leaf: taxon"]
+  one -->|no| score["Score each character split: info gain x field-visible x season-robust x low-ambiguity, fixed-point"]
+  score --> pick["Pick best split; tie-break by slug"]
+  pick --> poly["Add up to 2 characters that sort the set the same way"]
+  poly --> lead["Lead tests 1-3 characters"]
+  lead --> part["Partition into left / right; both sides smaller; shared subtrees stored once"]
+  part --> ids["Node id = hash of taxa + partition, no characters"]
+  ids -->|recurse each side| t
+  score -->|nothing separates| unres["Unresolved node: flagged"]
+  leaf --> hash["Canonical JSON -> content_hash (same input hash, same bytes)"]

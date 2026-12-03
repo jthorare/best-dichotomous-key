@@ -1,0 +1,25 @@
+# gitleaks config: the default rules plus Fieldkey's own. Used by the pre-commit hook (staged changes) and CI's
+# gate job (full history). Allowlist only dev-only placeholders, never a real credential.
+title = "fieldkey"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "fieldkey-postgres-password"
+description = "A Postgres connection string with a non-dev password"
+regex = '''(?i)password=[^;\s"']{6,}'''
+keywords = ["password="]
+[rules.allowlist]
+# Dev defaults only: the bootstrap user `fieldkey` and the per-service roles (db/roles), plus shell/compose variables.
+regexes = ['''(?i)password=fieldkey(_owner|_web|_worker)?\b''', '''(?i)password=\$\{''', '''(?i)password=\$[a-z_]+\b''', '''(?i)password=…''']
+
+[[rules]]
+id = "private-key-pem"
+description = "A PEM private key (dev signing keys live in .dev-keys/, git-ignored)"
+regex = '''-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----'''
+keywords = ["private key"]
+
+[allowlist]
+description = "dev defaults, lock files, fonts"
+paths = ['''\.env\.example$''', '''packages\.lock\.json$''', '''\.woff2$''', '''^artifacts/''', '''(^|/)\.dev-keys/''']

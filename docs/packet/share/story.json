@@ -1,0 +1,991 @@
+{
+ "title": "Fieldkey",
+ "eyebrow": "TDD · National dichotomous plant key · nonprofit, free",
+ "headline": "One plant key for the whole US,",
+ "headline_em": "tight for wherever you stand.",
+ "lede": "Keys are generated from a trait matrix built from open-licensed regional data first and public-domain floras second. A group's key goes live in a region the moment machine checks pass; other groups use the national key, else stop at the genus. The iOS app ships for anyone as soon as it's built (public web is later); teams fix flags and reports in a team-only web console.",
+ "notes": "Four parts: how facts become keys, how a fix regenerates and ships safely, keying on iOS, then ship order, cost and the 26 PRs. No launch date, no launch gate, no invite beta (D-27): the App Store release at the end of M5 is the first public release; public web keying is later (D-32). Content order per region (D-24): open-licensed data with per-value source + license, then PD floras where JEV assigns typed trait values and Claude finds quotes, numerics and wording (Claude-only fallback behind the same interface, D-26). Machine checks decide what's live (D-25) and where a cross-region fix ships (D-28); people work flags + keyer reports and spot-check live keys. Stack (D-23): the SwiftUI iOS app (D-32), C# .NET 10 backend + team-only Blazor console, Postgres job queue, one OVH VPS, R2 + B2 + AWS KMS, ≈ $13/mo at first release. Compute ≈ $1.9k one-time (GUESS). Two asks.",
+ "chips": [
+  {
+   "text": "Nonprofit, free"
+  },
+  {
+   "text": "SwiftUI iOS app · C# .NET 10 backend + team console"
+  },
+  {
+   "text": "Open-licensed data first, PD floras second"
+  },
+  {
+   "text": "26 PRs, six milestones"
+  }
+ ],
+ "stats": [
+  {
+   "value": "End of M5",
+   "label": "App Store release, the first public release: anyone, every region (PR 1-15, 21-22, 26)"
+  },
+  {
+   "value": "Later",
+   "label": "public web keying + web photo help (PR 16-17); web is team-only"
+  },
+  {
+   "value": "≈ $13/mo",
+   "label": "hosting at first release, ≈ $18/mo at ~10k users; compute ≈ $1.9k one-time (GUESS)"
+  },
+  {
+   "value": "≥80%",
+   "label": "correct IDs in moderated tests, +15 pts over Go Botany",
+   "goal": true
+  }
+ ],
+ "chapters": [
+  {
+   "id": "content",
+   "title": "Cited facts in, generated keys out",
+   "nav": "Facts -> keys",
+   "summary": "Every trait value carries its source and license; a deterministic generator builds the keys; machine checks decide what goes live; people work flags and keyer reports and spot-check live keys.",
+   "notes": "Open data first, PD floras second. JEV assigns typed values and checks every couplet; Claude does quotes, numerics and wording. Both can only add flags.",
+   "sections": [
+    {
+     "type": "problem",
+     "title": "Good keys stop at regional borders",
+     "lede": "Go Botany's expert key is Flora Novae Angliae on the web: excellent, New England only, and a document rather than data.",
+     "pains": [
+      {
+       "title": "Silos",
+       "text": "Each region has its own key, terms and site, or nothing. Japanese knotweed is `Polygonum cuspidatum` in USDA PLANTS, `Fallopia japonica` in FNA and `Reynoutria japonica` in POWO."
+      },
+      {
+       "title": "Keys are pages, not data",
+       "text": "No node or lead ids, so no path history, no deep link to a couplet and no \"what's left under this lead\" query. Go Botany's Solidago is one page, 28 couplets nested ~9 deep."
+      },
+      {
+       "title": "Dead ends",
+       "text": "A couplet about fruit in May has no way forward: guess or quit."
+      },
+      {
+       "title": "No signal in the field",
+       "text": "No regional key ships offline with its glossary and species pages."
+      }
+     ]
+    },
+    {
+     "type": "whys",
+     "title": "Why nobody has a national key",
+     "rows": [
+      {
+       "text": "A user in Texas has no Go Botany equivalent.",
+       "evidence": "research/data-sources.md: no national US couplet key exists; FloraQuest covers ~1/3 of states"
+      },
+      {
+       "text": "Each flora is written and owned separately.",
+       "evidence": "~50 state floras + 6-8 multi-state ones (GUESS, research/data-sources.md)"
+      },
+      {
+       "text": "Hand-writing ~12 regions of couplets doesn't fit volunteer hours.",
+       "evidence": "hand-authoring was decades of volunteer time (status.md, D-20)"
+      },
+      {
+       "text": "Hand-writing ~12 regions of couplets doesn't fit volunteer hours.",
+       "evidence": "hand-authoring was decades of volunteer time (status.md, D-20)"
+      },
+      {
+       "text": "**Keys are written as prose by hand, so they can't be regenerated per region, checked fact by fact or traced to a source.**"
+      }
+     ]
+    },
+    {
+     "type": "fix",
+     "title": "Cite every fact, generate the keys, let machine checks open them",
+     "thesis": "A ==national trait matrix== that cites every value; a ==deterministic generator== builds each region's keys; ==machine checks decide what goes live==; people fix what's flagged.",
+     "pieces": [
+      {
+       "label": "1 · Matrix",
+       "title": "Open data first, PD floras second",
+       "text": "Import SEINet / Symbiota, USDA PLANTS, FNA vol. 10, PhytoKeys (CC0 / CC BY / CC BY-NC / PD). Gaps: JEV assigns typed values from PD floras, Claude quotes the passage. Low confidence or disagreement opens a flag.",
+       "where": "`character_value`, `source`, PR 7 + PR 8"
+      },
+      {
+       "label": "2 · Generator",
+       "title": "Deterministic, stable ids",
+       "text": "A pinned national backbone plus genus keys generated on each region's present taxa. Same input, same bytes; node ids hash the taxa partition, so a fix keeps ids and reviewed couplets.",
+       "where": "`generated_key`, `key_node`, `lead`, PR 9"
+      },
+      {
+       "label": "3 · Machine checks",
+       "title": "Checks open a group, flags go to people",
+       "text": "Blocking: ≥ 2 independent source lineages agree on every cell a lead tests; JEV confident on every couplet (no quote -> fail); every present plant reachable. Advisory checks come in PR 20.",
+       "where": "`flag`, `group_status`, PR 11"
+      },
+      {
+       "label": "4 · Bundles",
+       "title": "Signed SQLite per region",
+       "text": "Ships each group's `passed_key_id` (else the national key if it passed, else a genus stop) with per-value attribution. A separate signer signs with AWS KMS; bundles are public on R2.",
+       "where": "`Fieldkey.Bundles` -> `Fieldkey.Signer.Host` -> R2"
+      }
+     ],
+     "not_building": [
+      "A launch date, launch gate or invite beta",
+      "Hand-written couplets",
+      "Copying copyrighted keys or asking their owners (Go Botany, Flora of Virginia, Jepson eFlora)",
+      "Specimen localities or coordinates from Symbiota",
+      "Twelve separate regional keys",
+      "A live editable DB synced to phones",
+      "Our own vision model",
+      "An AI that clears a flag"
+     ],
+     "building": [
+      "Open-licensed import with per-value source + license (PR 7, D-24)",
+      "JEV typed trait values + Claude quotes from PD floras, Claude-only fallback (PR 8, D-26)",
+      "A deterministic generator with stable node ids (PR 9, ADR-19)",
+      "Machine checks that open a group on their own (PR 11, D-25)",
+      "Read-only signed bundles on device, all public",
+      "The iOS app for anyone as soon as built (D-27, D-32)",
+      "An on-device plant model (BioCLIP) that only shortlists (D-11, D-30)",
+      "JEV and Claude only add flags; machine checks, not people, open a group"
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "Facts in, keys out, people on every flag",
+     "src": "diagrams/generation-pipeline.svg",
+     "alt": "Open-licensed import fills the trait matrix; missing cells go to the PD flora fallback where JEV assigns typed values and Claude finds quotes; the generator builds keys, Claude words leads, gates and JEV couplet check write flags and decide passed_key_id; the volunteer queue edits the matrix, which regenerates; passed keys go to the bundle build, signer and R2",
+     "caption": "A correction edits the matrix (or adds a rare `key_patch`); the next `matrix_version` regenerates the affected genus keys and re-runs the gates before anything publishes (REQ-E12)."
+    },
+    {
+     "type": "text",
+     "title": "JEV assigns and checks typed values; Claude writes",
+     "eyebrow": "Who does what",
+     "lede": "JEV (TypeSafe AI's System One): named questions in, typed answers with calibrated probabilities out. Early access; no published license, SLA or retention terms.",
+     "paragraphs": [
+      "Nothing relies on JEV until the 2-3 week spike (TASK-19) measures its calibration. Calibration error > 0.10, or recall 5+ points under Claude-only (GUESS), flips `config/llm.json` to Claude-only (≈ $2.8k one-time)."
+     ],
+     "table": {
+      "head": [
+       "Job",
+       "Who",
+       "Output"
+      ],
+      "rows": [
+       [
+        "Enumerated trait value per taxon (leaf arrangement, fruit type, ...)",
+        "JEV",
+        "typed value + calibrated confidence"
+       ],
+       [
+        "Supporting quote for that value",
+        "Claude Sonnet 5.5",
+        "quoted span + page locator"
+       ],
+       [
+        "Numeric traits (leaf length, petal count ranges)",
+        "Claude",
+        "value + quote"
+       ],
+       [
+        "Lead wording, plain-language text, glossary",
+        "Claude",
+        "`lead_text`"
+       ],
+       [
+        "Verify every couplet: each lead's question for every taxon below it",
+        "JEV",
+        "`couplet_unverified` flag when unsure"
+       ],
+       [
+        "Low confidence or JEV / Claude disagree",
+        "neither decides",
+        "`trait_uncertain` flag -> volunteer"
+       ]
+      ]
+     },
+     "notes": "JEV is TypeSafe AI's System One model: non-generative, named questions in, typed answers with calibrated probabilities out. Vendor claims: up to 255 values per question, 70-500 ms, input ~$0.042/MTok, output free; early access, no published license, SLA or retention terms. Both sit behind ports in `Fieldkey.Llm`: `ITraitClassifier` and `ICoupletVerifier`, adapters `JevTraitClassifier` / `JevCoupletVerifier` and a Claude-only fallback `ClaudeTraitClassifier` / `ClaudeCoupletVerifier`. `LLM_MODE=live|replay|offline` covers JEV too; recordings in `fixtures/llm-recordings/jev/`."
+    },
+    {
+     "type": "diagram",
+     "title": "The generator picks the most useful visible split",
+     "src": "diagrams/key-generation.svg",
+     "alt": "At each node: keep a reviewed couplet whose partition holds; else score every character split by information gain x field-visible x season-robust x low-ambiguity, pick the best (tie-break by slug), add up to 2 supporting characters, partition, hash the taxa partition into the node id, recurse; nothing separates -> flagged node",
+     "caption": "New England Solidago: 25 present taxa -> ~28 couplets. The root might split flat-topped corymb vs. elongate panicle (6 / 19), both visible in August. If every couplet passes the machine checks, the group is live in the next region update; a flagged couplet goes to the team's queue."
+    },
+    {
+     "type": "text",
+     "title": "Machine checks open a group; people read what's flagged",
+     "eyebrow": "Content quality (D-25)",
+     "lede": "No pre-open audit. Quality = blocking machine checks + flags + keyer reports + a per-couplet \"checked by machine / read by a person\" marker + honest provenance behind the species info icon.",
+     "paragraphs": [
+      "A group goes live in a region when three blocking checks pass on its key: two independent source lineages agree on every trait a lead tests, JEV verifies every couplet, and every present plant is reachable and keys to itself. `fk_mark_group_passed` only moves forward.",
+      "Example: Gray 1908 alone can't open NE *Solidago* couplet 16; Gray + Britton & Brown 1913 agreeing can. JEV fails closed: no quoted text means unverified, and a missing answer never passes.",
+      "The national key passes the same checks before it's served as fallback. If neither passed, the key stops at the genus: \"{Genus}: the step to species isn't checked yet. These {n} grow in New England.\" plus the species list."
+     ],
+     "notes": "Lineages: Claude + JEV reading the same Gray 1908 sentence is one source; SEINet and its sister portals are one; a flora older than the plant's WCVP split doesn't count. Verifier picked per run and recorded as `verifier_adapter`; if neither answers the group waits. Staff: `fk reports`, `fk group hold` / `release` (audited, a hold never passes a key). Re-imports changing > 2 % of a source wait for one audited staff release. How-made line: \"Checked by machine · 74 of 385 steps read by a person · Facts from SEINet, Gray 1908 · Wording drafted by AI\" (AC-43, AC-49, AC-50)."
+    },
+    {
+     "type": "model",
+     "title": "Facts, sources and flags",
+     "tables": [
+      {
+       "name": "character_value",
+       "status": "new",
+       "cols": [
+        {
+         "name": "taxon_id · character_id · source_id",
+         "type": "fk",
+         "key": true
+        },
+        {
+         "name": "value · confidence",
+         "type": "jsonb · real"
+        },
+        {
+         "name": "license · attribution · origin",
+         "type": "cc0|cc_by|cc_by_nc|pd · text · open_import|llm_extract|reviewer"
+        },
+        {
+         "name": "locator · quote",
+         "type": "jsonb · text (required unless open_import)"
+        },
+        {
+         "name": "valid_from_mv · valid_to_mv · reviewed_at",
+         "type": "append-only versions"
+        }
+       ]
+      },
+      {
+       "name": "source",
+       "status": "new",
+       "cols": [
+        {
+         "name": "id",
+         "type": "uuid",
+         "key": true
+        },
+        {
+         "name": "kind",
+         "type": "open_dataset|portal_collection|flora|federal|reviewer_observation"
+        },
+        {
+         "name": "license · attribution · lineage",
+         "type": "per collection; enabled after staff license check"
+        }
+       ]
+      },
+      {
+       "name": "flag",
+       "status": "new",
+       "cols": [
+        {
+         "name": "id · generated_key_id · couplet or (taxon, character)",
+         "type": "uuid · fk",
+         "key": true
+        },
+        {
+         "name": "kind",
+         "type": "15 kinds incl. trait_uncertain, couplet_unverified, upstream_change, keyer_report, random_check"
+        },
+        {
+         "name": "status",
+         "type": "open|resolved_matrix|resolved_patch|dismissed"
+        }
+       ]
+      }
+     ],
+     "rules": [
+      {
+       "title": "Every value names its source and license",
+       "text": "`character_value` CHECKs `source_id`, `license`, `attribution` and `locator`; a quote is required unless the row is an open-data import (TR-39). The bundle carries attribution per value (AC-51)."
+      },
+      {
+       "title": "A reviewer's fix is never overwritten",
+       "text": "A re-import or re-extraction that disagrees with a reviewed cell writes a `cell_conflict` flag; every closed version lands in `character_value_history` (TR-54)."
+      },
+      {
+       "title": "No localities",
+       "text": "Symbiota gives character data and checklist presence only; specimen localities and coordinates are never imported."
+      }
+     ]
+    },
+    {
+     "type": "model",
+     "title": "Key graph, group state, reports and jobs",
+     "eyebrow": "Data",
+     "tables": [
+      {
+       "name": "group_status",
+       "status": "new",
+       "cols": [
+        {
+         "name": "region_id · group_id",
+         "type": "fk",
+         "key": true
+        },
+        {
+         "name": "state",
+         "type": "generating|checking|passed|failed_checks"
+        },
+        {
+         "name": "passed_key_id",
+         "type": "set only by the gates worker via fk_mark_group_passed"
+        }
+       ]
+      },
+      {
+       "name": "key_node · lead",
+       "status": "new",
+       "cols": [
+        {
+         "name": "node_id",
+         "type": "n_ + hash(group, taxa, partition)",
+         "key": true
+        },
+        {
+         "name": "lead_id",
+         "type": "l_ + hash(node, side, target taxa)"
+        },
+        {
+         "name": "characters · pinned",
+         "type": "jsonb, 1-3 per lead · reviewed couplet keeps its split"
+        }
+       ]
+      },
+      {
+       "name": "keyer_report",
+       "status": "new",
+       "cols": [
+        {
+         "name": "id · region_id · bundle_version · node_id",
+         "type": "uuid · where",
+         "key": true
+        },
+        {
+         "name": "reason · note?",
+         "type": "neither_fits|confusing_word|picture_mismatch; no account"
+        }
+       ]
+      },
+      {
+       "name": "job",
+       "status": "new",
+       "cols": [
+        {
+         "name": "id · kind · coalesce_key",
+         "type": "uuid · UNIQUE WHERE state = 'queued'",
+         "key": true
+        },
+        {
+         "name": "state · attempts · locked_until",
+         "type": "queued|running|done|failed"
+        }
+       ]
+      }
+     ],
+     "rules": [
+      {
+       "title": "Same inputs, same key",
+       "text": "`generated_key` is a pure function of `generator_input_hash`; ties break by slug, never randomly (TR-40, TR-56)."
+      },
+      {
+       "title": "Nothing unreachable ships",
+       "text": "An open `unreachable` or `sim_key_fail` flag can't be dismissed and keeps that key from becoming a `passed_key_id` (TR-41, TR-44)."
+      },
+      {
+       "title": "Only the machine checks pass a group",
+       "text": "`fk_mark_group_passed` (SECURITY DEFINER, callable only by the `gates` role) re-checks the blocking checks on that exact key and only moves forward on (matrix_version, presence_version); no person can pass a group. Staff `fk group hold` only removes a key from what ships (TR-46, TR-60, D-25)."
+      }
+     ],
+     "notes": "group_status also keeps read_count and couplet_count, which feed the how-made line."
+    }
+   ]
+  },
+  {
+   "id": "ship",
+   "title": "A fix regenerates, gets read, then ships",
+   "nav": "Regen + ship",
+   "summary": "Stable ids keep reviews and sessions across regenerations; the build ships only keys that passed machine checks; a Postgres queue and per-region lock keep every property the TLA+ models check.",
+   "notes": "Three regen-publish fixes, each needed: newest matrix_version at job start with a coalescing queue, passed_key_id, and the stamp rule. RegenPublish fails as written and passes 49 states with all three. On the Postgres queue two more: forward-only fk_mark_group_passed (RegenQueuePg 865 states) and a session lock for the whole bundle job (ChangesetPublishPg 7188 states).",
+   "sections": [
+    {
+     "type": "diagram",
+     "title": "Only genus keys regenerate per region",
+     "src": "diagrams/regeneration.svg",
+     "alt": "Pinned national backbone pruned per region at build; generate job on the Postgres queue reads the newest matrix and regenerates only subtrees whose taxa differ; key_patch rows re-applied by node id; own-region fix with clean blocking gates becomes the new passed_key_id, another region's fix opens upstream_change flags and the old passed key ships; the bundle takes the pruned backbone plus passed_key_id per group",
+     "caption": "Every region asks the same family and genus questions in the same order (REQ-U8); below genus each region gets a key built on its own present taxa."
+    },
+    {
+     "type": "text",
+     "title": "Node ids describe what a couplet separates, so reviews and sessions survive a fix",
+     "eyebrow": "Stable ids (ADR-19)",
+     "lede": "Node id = `n_` + hash(group, sorted taxa under the node, the left / right partition); lead id = `l_` + hash(node id, side, target taxa). Characters aren't in either id.",
+     "paragraphs": [
+      "So the most common fix, filling or correcting a cell, keeps every id where the split still sorts the same taxa. A couplet a person already read stays pinned with its characters and wording while its partition holds; regeneration only recurses into subtrees whose taxa set differs. `key_patch` anchors on the node id.",
+      "Session resume across bundles (AC-53): a keyer saved at Solidago couplet 16 resumes at couplet 16 in the next bundle if that node id still exists, even with a new number or wording; otherwise at the deepest ancestor that still exists, with a one-line notice. `node_alias` maps old ids. Tests: `ResumeSessionServiceTests`, `CoupletPinTests`."
+     ]
+    },
+    {
+     "type": "text",
+     "title": "Three rules keep regenerate-to-ship honest; TLC proves each is needed",
+     "eyebrow": "RegenPublish model",
+     "lede": "TLC on `formal/RegenPublish.tla`: fails 3 properties without the rules, passes (49 states) with all three; drop any one and it fails.",
+     "paragraphs": [
+      "Worked example (TR-31): P1 is approved at matrix v41 while NE Solidago still ships v40. The nightly v19 bundle doesn't stamp P1. P1's regeneration becomes the passed key; v20 ships it and stamps P1."
+     ],
+     "table": {
+      "head": [
+       "Rule",
+       "Bad case it stops",
+       "Where"
+      ],
+      "rows": [
+       [
+        "Generate job reads the newest `matrix_version` at start; coalescing queue keeps 1 queued + 1 running per (region, genus) and re-enqueues if the matrix moved",
+        "P2 approved while v1's job is queued: the newest matrix never gets generated (`KeyCurrentWhenQuiet`)",
+        "`job` table, PR 9, TR-50"
+       ],
+       [
+        "Build ships exactly `group_status.passed_key_id`",
+        "A clean regeneration nobody promoted ships, then a flagged one rolls users back to an older key (`ShippedForward`)",
+        "PR 11 rule, PR 12 build, TR-4, TR-46"
+       ],
+       [
+        "Stamp a fix as published in a region only when the shipped key's `matrix_version` ≥ the fix's",
+        "A fix is marked shipped while the bundle still carries the old key (`StampedImpliesInBundle`)",
+        "`proposal_publication`, PR 13, TR-31"
+       ]
+      ]
+     },
+     "notes": "Model scope: 1 region, 1 group, 2 approvals, 1 generate worker, any builds, every gate outcome. Not modeled yet: one fix regenerating several regions (needed for D-28 cross-region fixes; added before PR 11 merges), the backbone, patches, crashes."
+    },
+    {
+     "type": "text",
+     "title": "The Postgres queue needed two more rules, and TLC shows why",
+     "eyebrow": "RegenQueuePg + ChangesetPublishPg models",
+     "lede": "The queue caps QUEUED jobs per key at one, not RUNNING ones, and `pg_advisory_xact_lock` ends at commit, so it can't span separate jobs. Both new models (`formal-verify/pg-queue/`) fail as first written and pass with the fixes; both join `tlc.yml` in PR 13.",
+     "paragraphs": [
+      "Worked example (`RegenQueuePg`, 7-state trace): P1 -> mv 41, worker w1 claims; P2 -> mv 42 and a new job queues because w1's is running; w2 claims, reads mv 42 and passes first; w1's slower JEV run passes last and sets `passed_key_id` back to the mv 41 key. The next bundle drops P2's fix. The forward-only guard makes w1's write a no-op."
+     ],
+     "table": {
+      "head": [
+       "Model",
+       "As first written",
+       "Fix",
+       "With the fix"
+      ],
+      "rows": [
+       [
+        "`RegenQueuePg` (2 workers, ≤ 1 lease expiry, every gate outcome)",
+        "VIOLATION `PassedForward`, 7-state trace",
+        "`fk_mark_group_passed` only moves forward on (matrix_version, presence_version); no lock across JEV / LLM calls",
+        "`tlc: PASS distinct=865 depth=12`, CI floor 865"
+       ],
+       [
+        "`ChangesetPublishPg` (one build per region as `EXCL`)",
+        "EXCL false: VIOLATION `NoRegress`, 9-state trace",
+        "bundle job holds a session `pg_try_advisory_lock` on one connection for the whole job; reaper skips live holders; publish fenced on `lease_token`",
+        "EXCL true: `tlc: PASS distinct=7188 depth=14`, CI floor 7188"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "lifecycle",
+     "title": "A fix is public only after review, a regenerate-and-check run and a bundle that holds it",
+     "lede": "Every status is stored except Published, which is one row per region.",
+     "states": [
+      {
+       "name": "Draft",
+       "desc": "author editing",
+       "tone": "mute"
+      },
+      {
+       "name": "In review",
+       "desc": "regenerated keys + gate results stored, owning team queue",
+       "tone": "warn"
+      },
+      {
+       "name": "Waiting",
+       "desc": "linked part approved; nothing applied until the whole link is",
+       "tone": "warn"
+      },
+      {
+       "name": "Approved",
+       "desc": "all changes applied in one tx, new matrix_version",
+       "tone": "good"
+      },
+      {
+       "name": "Stale",
+       "desc": "a change's base version is old",
+       "tone": "warn"
+      },
+      {
+       "name": "Rejected",
+       "desc": "reviewer said no",
+       "tone": "bad"
+      },
+      {
+       "name": "Published",
+       "desc": "in region R bundle vN (one row per region)",
+       "tone": "good"
+      }
+     ],
+     "start": "Draft",
+     "actions": [
+      {
+       "actor": "Editor",
+       "label": "Submit (regenerate + deterministic gates dry-run)",
+       "from": [
+        "Draft"
+       ],
+       "to": "In review"
+      },
+      {
+       "actor": "Reviewer",
+       "label": "Approve a linked part (others still in review)",
+       "from": [
+        "In review"
+       ],
+       "to": "Waiting"
+      },
+      {
+       "actor": "Reviewer",
+       "label": "Approve the last part (whole link applies in one tx)",
+       "from": [
+        "Waiting"
+       ],
+       "to": "Approved"
+      },
+      {
+       "actor": "Reviewer",
+       "label": "Approve (serializable; every base current, gates pass)",
+       "from": [
+        "In review"
+       ],
+       "to": "Approved"
+      },
+      {
+       "actor": "Reviewer",
+       "label": "Approve (a base is old)",
+       "from": [
+        "In review"
+       ],
+       "to": "Stale"
+      },
+      {
+       "actor": "Reviewer",
+       "label": "Reject",
+       "from": [
+        "In review",
+        "Waiting"
+       ],
+       "to": "Rejected"
+      },
+      {
+       "actor": "Editor",
+       "label": "Rebase (3-way merge)",
+       "from": [
+        "Stale"
+       ],
+       "to": "Draft"
+      },
+      {
+       "actor": "Build",
+       "label": "Publish region (shipped key mv ≥ fix mv)",
+       "from": [
+        "Approved"
+       ],
+       "to": "Published"
+      }
+     ],
+     "rule": "one SERIALIZABLE tx:\n  UPDATE proposal SET status='approved'\n    WHERE id=:p AND status='in_review'\n  each change: write WHERE version=:base\n  base miss -> stale; blocking flag -> rollback\nstamp (P, region) only if shipped mv >= P.mv",
+     "notes": "TLC: ChangesetPublish 7188 states, LinkedChangeset 135, RegenPublish 49, all PASS. The approve tx retries 40001 up to 3 times."
+    },
+    {
+     "type": "text",
+     "title": "A fix ships into another region only if that region's regenerated key passes",
+     "eyebrow": "Cross-region fixes (D-28, AC-52)",
+     "lede": "Matrix cells are national and owned by the lead region of the taxon's genus. Machine checks decide where a fix ships, not a sign-off.",
+     "paragraphs": [
+      "Example: the Southeast team (lead region for Solidago) approves \"S. rugosa stem: smooth\", which changes 3 couplets in New England's Goldenrods key. New England's key regenerates; if it passes the machine checks it ships in NE's next update with those 3 couplets marked \"not read by a person\". If it fails a check, NE keeps its last passed key for Goldenrods and its queue gets 3 `upstream_change` flags.",
+      "The signer still holds a group whose couplets differ by > 20 % in one bundle (`signer_hold`, GUESS threshold) until staff release it, and staff get an alert when one team's approvals regenerate ≥ 3 other regions in 24 h (TR-58): guards against a bad import or a compromised account, not a review step."
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "Postgres is the only writable store, on one VPS",
+     "src": "diagrams/architecture.svg",
+     "alt": "Import and the JEV + Claude trait worker write Postgres 17 on the OVH VPS; the worker host generates, words and gates keys; the bundle worker writes to R2 private; the signer (AWS KMS Ed25519) publishes to R2 public behind Cloudflare; the iOS app reads bundles and posts reports to the JSON API; the team-only Blazor console reads Postgres; B2 backups; BioCLIP on the phone, taxon embeddings in each bundle",
+     "caption": "Keyers only read signed, immutable bundles; only the signer can sign a manifest or publish one. Each worker has its own DB role (TR-60)."
+    },
+    {
+     "type": "text",
+     "title": "C# on .NET 10, one VPS, ≈ $13 a month at first release",
+     "eyebrow": "Stack + hosting (D-23)",
+     "lede": "ASP.NET Core: a JSON API for the iOS app plus a team-only Blazor `InteractiveServer` console; no public HTML (D-32). Minimal APIs write `openapi/fieldkey.v1.json`; swift-openapi-generator builds the iOS client from it.",
+     "paragraphs": [
+      "Postgres job queue (`SKIP LOCKED` + fencing token, ADR-17). Docker Compose on one OVHcloud US VPS: Caddy, API + team console, worker, signer, Postgres 17; no public HTML or photo inference on it (D-32). One Postgres role per service, none superuser; 80/443 open only to Cloudflare."
+     ],
+     "table": {
+      "head": [
+       "Monthly line",
+       "First release",
+       "~10k users"
+      ],
+      "rows": [
+       [
+        "OVH US VPS-2 (enough at ~10k, GUESS)",
+        "$8.50",
+        "$8.50"
+       ],
+       [
+        "Cloudflare R2 bundles + images ($0 egress)",
+        "~$0.50",
+        "~$1.25"
+       ],
+       [
+        "Backblaze B2 WAL + nightly dumps",
+        "~$0.50",
+        "~$1"
+       ],
+       [
+        "AWS KMS Ed25519 × 2 (signer only)",
+        "~$2",
+        "~$2"
+       ],
+       [
+        "Domain + optional standby VPS",
+        "~$1",
+        "~$5.50"
+       ],
+       [
+        "Total",
+        "≈ $13",
+        "≈ $18 (range $17-20)"
+       ]
+      ]
+     },
+     "notes": "Conventions: Host -> Features -> Core <- Infrastructure, ADO.NET (Npgsql), Result<T> + FK-<AREA>-NNN codes, xUnit v3, Testcontainers. Queue (ADR-17): FOR UPDATE SKIP LOCKED + fencing lease_token, partial unique index to coalesce, advisory lock per bundle / signer job, reaper skips live holders. Security: one Postgres role per service, none superuser (ServiceRoleTests); 80/443 open only to Cloudflare, client IP from CF-Connecting-IP; reviewer circuits revalidate auth every ~1 min; no public HTML (D-32), so no cached keying pages."
+    }
+   ]
+  },
+  {
+   "id": "keying",
+   "title": "Keying on iOS",
+   "nav": "Keying",
+   "summary": "Both leads side by side, terms explained in place, a path you can rewind, always a next move, and an honest line on how each key is made.",
+   "sections": [
+    {
+     "type": "walkthrough",
+     "title": "From a photo to a confirmed goldenrod",
+     "steps": [
+      {
+       "who": "User",
+       "title": "Snap a photo",
+       "note": "Hampshire County, MA, region New England, on iOS. BioCLIP runs on the phone; the photo and its location never leave it.",
+       "html": "<div class=\"panel\"><b>Photo</b><p>goldenrod, roadside, August</p></div>"
+      },
+      {
+       "who": "Identify",
+       "title": "Shortlist, not an answer",
+       "note": "Scored against NE's taxa, then plants not recorded in Hampshire County count for less: seaside goldenrod drops out. 3 left, 1 likely.",
+       "html": "<div class=\"panel\"><b>Possibilities</b><p>S. rugosa · likely<br>S. altissima · possible<br>S. canadensis · possible</p></div>"
+      },
+      {
+       "who": "App",
+       "title": "Start at the couplet that separates them",
+       "note": "Their deepest common ancestor in the NE key is Solidago couplet 16, so the path shows \"Picked from photo: 15 steps\", and any of them can be rewound into.",
+       "html": "<div class=\"panel\"><b>Couplet 16</b><p>16a Stem rough-hairy; leaf margin sharply toothed…<br>16b Stem smooth or finely hairy; margin shallowly toothed…</p></div>"
+      },
+      {
+       "who": "User",
+       "title": "Tap a term, pick a lead",
+       "note": "\"toothed\" opens a sheet with a drawing; closing it returns to the same spot.",
+       "html": "<div class=\"panel\"><b>toothed (serrate)</b><p>Teeth along the margin, pointing forward</p></div>"
+      },
+      {
+       "who": "User",
+       "title": "Stuck on fruit? I can't tell",
+       "note": "Shows the plants left under each lead with photos and lets you narrow by something visible, like leaf arrangement.",
+       "html": "<div class=\"panel\"><b>I can't tell</b><p>Under 18a: 4 plants · under 18b: 3 plants<br>Filter: flower color · leaf shape · habitat</p></div>"
+      },
+      {
+       "who": "User",
+       "title": "Check who read this step",
+       "note": "The marker icon by the couplet title shows whether a person read it (person-check) or only the machine checks did (cpu-check); More says it in words and lists each fact the leads test with its quote, source and license (AC-49, AC-51).",
+       "html": "<div class=\"panel\"><b>More</b><p>Read by the New England team, 2028-02-14<br>Why these leads · This step looks wrong</p></div>"
+      },
+      {
+       "who": "User",
+       "title": "Neither lead fits",
+       "note": "\"This step looks wrong\" sends region, key version and couplet, no account. It lands as one flag per couplet with a count; the group stays passed (AC-50).",
+       "html": "<div class=\"panel\"><b>This step looks wrong</b><p>My plant fits neither · A word is confusing · The picture doesn't match</p></div>"
+      },
+      {
+       "who": "User",
+       "title": "Confirm it, see how the key is made",
+       "note": "Species page lists 3-5 features to tick and the look-alike. Its info icon opens the how-made line (AC-43).",
+       "html": "<div class=\"panel\"><b>Solidago rugosa</b><p>☐ stems hairy ☐ leaves rugose ☐ arching branches<br>ⓘ Checked by machine · 74 of 385 steps read by a person (New England team) · Facts from SEINet, Gray 1908 · Wording drafted by AI</p></div>"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "Every loop returns to the couplet step",
+     "src": "diagrams/keying-session.svg",
+     "alt": "User flow: region, group, couplet loop with glossary, I can't tell and jump back, species page; photo path via shortlist to the LCA couplet or the group on low confidence"
+    },
+    {
+     "type": "compare",
+     "title": "Where a photo starts the key",
+     "before_label": "Go Botany today",
+     "after_label": "Fieldkey",
+     "before": [
+      {
+       "name": "Top of the key",
+       "sub": "photo apps and keys don't talk"
+      },
+      {
+       "name": "Group -> family -> Solidago 1..15",
+       "sub": "every couplet by hand"
+      }
+     ],
+     "after": [
+      {
+       "name": "Solidago couplet 16",
+       "sub": "the couplet separating the shortlist",
+       "hi": true
+      },
+      {
+       "name": "Group top",
+       "sub": "when the photo is low confidence"
+      }
+     ],
+     "side": [
+      {
+       "title": "Low confidence",
+       "sub": "fewer than 2 valid candidates or none likely"
+      },
+      {
+       "title": "The LLM never answers a couplet",
+       "sub": "D-11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "title": "Ship order, cost and the build plan",
+   "nav": "Plan",
+   "summary": "Build order is release order: the App Store release (end of M5) is the first public release. Sizing by dependency, not dates.",
+   "sections": [
+    {
+     "type": "text",
+     "title": "Build order is the release order",
+     "eyebrow": "Ship order (D-27)",
+     "lede": "No launch date and no launch gate: the iOS app ships publicly as soon as it's built (D-27, D-32). Whatever passes machine checks is live; the rest uses the national key if it passed, else stops at the genus.",
+     "paragraphs": [
+      "Critical path to the App Store release: 14 PRs in a chain counting PR 26 (18 in all). The only time-box is the 2-3 week JEV spike (TASK-19) in M2. Compute (GUESS): ≈ $1.9k one-time (range $1k-6k), ≈ $250/yr; ≈ $2.8k if JEV fails the spike."
+     ],
+     "table": {
+      "head": [
+       "Milestone",
+       "PRs",
+       "Effort (S/M/L)",
+       "Ships"
+      ],
+      "rows": [
+       [
+        "M1 · Data foundations",
+        "1-6, 26",
+        "2 L, 4 M",
+        "nothing user-visible"
+       ],
+       [
+        "M2 · Generation pipeline + machine checks",
+        "7-15",
+        "6 L, 2 M, 1 S",
+        "nothing user-visible; first groups pass"
+       ],
+       [
+        "M5 · iOS",
+        "21-22",
+        "1 L, 1 M",
+        "App Store release, the first public release"
+       ],
+       [
+        "M6 · Photo jump",
+        "23-25",
+        "2 M, 1 S",
+        "iOS update"
+       ],
+       [
+        "M4 · Team console (web, team only)",
+        "18-20",
+        "2 L, 1 M",
+        "alongside after PR 13; teams fix flags + reports"
+       ],
+       [
+        "Later · Public web",
+        "16-17",
+        "2 L",
+        "deferred (D-32)"
+       ]
+      ]
+     },
+     "notes": "Critical path to the App Store release: PR 1 -> 26 -> 2 -> 4 -> 7 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13 -> 15 -> 21 -> 22 (PR 3, 5, 6, 14 run alongside; PR 21 can start right after PR 15). M6 photo jump follows PR 22. M4 team console runs alongside once PR 13 is in. Public web (PR 16-17) is later and nothing on the path depends on it (D-32)."
+    },
+    {
+     "type": "decisions",
+     "title": "What the owner decided",
+     "items": [
+      {
+       "q": "Core + coverage",
+       "a": "One national key, whole US",
+       "text": "National shared data instead of regional silos; ~12 multi-state regions with regional volunteer teams (D-1, D-2, D-7)."
+      },
+      {
+       "q": "Content authoring",
+       "a": "Generated, never hand-written",
+       "text": "Keys are generated from a cited trait matrix; volunteers review, they don't write couplets (D-20)."
+      },
+      {
+       "q": "Content sources",
+       "a": "Open-licensed first, PD floras second",
+       "text": "SEINet / Symbiota, USDA PLANTS, FNA vol. 10, PhytoKeys (CC0 / CC BY / CC BY-NC) with per-value source + license; PD floras fill gaps; no asks to copyright owners (D-24)."
+      },
+      {
+       "q": "Trait assignment",
+       "a": "JEV + Claude",
+       "text": "JEV assigns typed values and verifies every couplet; Claude does quotes, numerics and wording; disagreement goes to a person; Claude-only fallback behind the same interface (D-24, D-26)."
+      },
+      {
+       "q": "Release",
+       "a": "iOS app first, ship asap",
+       "text": "The iOS app ships publicly for anyone as soon as built, no launch gate, no invite beta (D-27); public web is later, the web is a team-only console for now (D-32). Groups that don't pass machine checks show the national key with a notice, or stop at the genus."
+      },
+      {
+       "q": "Going live",
+       "a": "Machine checks decide",
+       "text": "A group goes live when sources agree on every trait used, JEV is confident on every couplet and every plant is reachable; people review flags + reports and spot-check after (D-25). A cross-region fix ships where the regenerated key passes (D-28)."
+      },
+      {
+       "q": "Reviewers",
+       "a": "Volunteers only",
+       "text": "No paid reviewers (D-16); teams work flags + keyer reports, never a release gate."
+      },
+      {
+       "q": "Stack + hosting",
+       "a": "C# .NET 10 + Blazor, cheap VPS",
+       "text": "Native SwiftUI iOS app (D-5, D-32); C# ASP.NET Core backend + team-only Blazor console, Postgres, Docker Compose on OVH, R2 + B2 + AWS KMS (D-23)."
+      },
+      {
+       "q": "Trait filtering",
+       "a": "Helper, every couplet",
+       "text": "\"I can't tell\" is a quiet helper on every couplet, not a separate key (D-3, D-15)."
+      },
+      {
+       "q": "Photo",
+       "a": "Shortlist + jump",
+       "text": "BioCLIP on the phone returns ≤ 5 region-valid candidates, offline; photo + GPS never sent; the key confirms (D-4, D-11, D-30, D-32)."
+      },
+      {
+       "q": "Keyer accounts",
+       "a": "None, and none on iOS at all",
+       "text": "Keying, reports and photo help need no sign-in; nothing about a keyer is stored; reports carry only a random per-install id for dedupe + rate limits; team members sign in on the web console only (D-29, D-32)."
+      },
+      {
+       "q": "Business, code, look",
+       "a": "Nonprofit, public repo, Quiet fern",
+       "text": "Free nonprofit (D-8); open source, permissive license (D-14); \"Quiet fern\" green, icons over text (D-21, D-22)."
+      }
+     ]
+    },
+    {
+     "type": "slices",
+     "title": "26 PRs: five milestones on the path, one later",
+     "lede": "App Store release after M5 = the first public release; M4 team console alongside; public web later (D-32).",
+     "items": [
+      {
+       "title": "M1 · Data foundations (PR 1-6, PR 26)",
+       "text": "Skeleton, taxonomy, presence, trait matrix, key graph, WCVP remap, ops CLI + job queue.",
+       "tags": [
+        "db",
+        "import"
+       ]
+      },
+      {
+       "title": "M2 · Generation pipeline + machine checks (PR 7-15)",
+       "text": "Open-data import, JEV + Claude, generator, blocking checks, bundles, signer, API for the app (manifest, reports).",
+       "tags": [
+        "pipeline",
+        "build",
+        "api"
+       ]
+      },
+      {
+       "title": "M4 · Team console, web, team only (PR 18-20)",
+       "text": "Team sign-in (emailed link + passkey), roles, review queue, flag queue + cell editor; alongside once PR 13 is in.",
+       "tags": [
+        "web"
+       ]
+      },
+      {
+       "title": "M5 · iOS (PR 21-22) -> App Store release, the first public release",
+       "text": "Verified bundle download and offline regions; SwiftUI keying screens through AX5; no accounts on iOS.",
+       "tags": [
+        "ios"
+       ]
+      },
+      {
+       "title": "M6 · Photo jump on the phone (PR 23-25)",
+       "text": "Region taxon embeddings in each bundle + held-out photo check (batch); BioCLIP on the phone with a county / season prior; shortlist + LCA jump; dev bypasses + Swift client.",
+       "tags": [
+        "pipeline",
+        "ios"
+       ]
+      },
+      {
+       "title": "Later · Public web (PR 16-17, D-32)",
+       "text": "Web couplet, glossary, path, species, how-made, notices; and web photo help. Deferred; nothing on the path depends on it.",
+       "tags": [
+        "web",
+        "later"
+       ]
+      }
+     ],
+     "done": [
+      "NE Solidago generates the same `content_hash` twice, ~28 couplets, all 25 taxa reachable.",
+      "A fix under couplet 16 leaves couplets 1-15 byte-identical, and a saved session resumes at 16.",
+      "`tlc.yml` passes RegenPublish 49, RegenQueuePg 865 and ChangesetPublishPg 7188 states; any one rule removed fails.",
+      "A Southeast fix ships in New England when NE's regenerated key passes the checks, and lands as flags when it doesn't.",
+      "AC-12 passes on device in airplane mode.",
+      "Moderated test on iOS after the App Store release: ≥ 80 % correct in 3 regions, +15 pts over Go Botany in New England."
+     ],
+     "questions": [
+      "TASK-19 spike (2-3 weeks, NE + central Texas + Hawaii genera): what are the flag rate, check + JEV recall and JEV calibration? They decide JEV vs Claude-only and how many groups pass at the first release."
+     ]
+    }
+   ]
+  }
+ ],
+ "asks": [
+  {
+   "q": "1 - Count \"sources agree\" by source lineage (new default): OK?",
+   "text": "A lead can only test cells where 2 independent sources agree. New default: Claude + JEV on one flora passage = 1 source, SEINet + its sister portals = 1 source, a flora older than the plant's WCVP split doesn't count.",
+   "options": [
+    "Yes, count by lineage (new default)",
+    "No, Claude + JEV on one passage count as 2 (old default)",
+    "Stricter: open data on every trait a lead tests"
+   ],
+   "notes": "I'd keep the new default. The old one let one 1908 sentence read twice open a couplet, which is the case most likely to embarrass us in front of Go Botany users. Cost: more groups start on the national key or the genus stop, most in Hawaii, Alaska and central/west Texas. TASK-19 reports the pass rate per option, so you can wait for that number."
+  },
+  {
+   "q": "2 - Big open-data re-imports wait for one audited staff release: yes/no?",
+   "text": "A re-import that changes > 2 % (GUESS) of a source's values, or any value under a live couplet, holds those rows (`import_held`) until staff run `fk import --release <run>`; the rest of the run applies.",
+   "options": [
+    "Yes, hold them (my default)",
+    "No, apply them and only alert staff"
+   ],
+   "notes": "I'd hold. It's the one path where an outsider edits our content: one SEINet bulk edit would otherwise pass the checks and ship in every region that night. Holding is a machine trigger plus one release command, not a content review, so D-25 still holds."
+  }
+ ]
+}

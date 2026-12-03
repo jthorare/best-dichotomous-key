@@ -1,0 +1,23 @@
+#nullable enable
+Fieldkey.Keying.Core.Ids.CoupletId
+Fieldkey.Keying.Core.Ids.CoupletId.CoupletId() -> void
+Fieldkey.Keying.Core.Ids.CoupletId.Equals(Fieldkey.Keying.Core.Ids.CoupletId other) -> bool
+Fieldkey.Keying.Core.Ids.CoupletId.Equals(Fieldkey.Keying.Core.Ids.CoupletId other, System.Collections.Generic.IEqualityComparer<Fieldkey.Keying.Core.Ids.CoupletId>! comparer) -> bool
+Fieldkey.Keying.Core.Ids.CoupletId.GetTypeCode() -> System.TypeCode
+Fieldkey.Keying.Core.Ids.CoupletId.IsInitialized() -> bool
+Fieldkey.Keying.Core.Ids.CoupletId.ToString(System.IFormatProvider? provider) -> string!
+Fieldkey.Keying.Core.Ids.CoupletId.Value.get -> string!
+Fieldkey.Keying.Core.KeyingCoreServiceCollectionExtensions
+Fieldkey.Keying.Core.KeyingErrors
+override Fieldkey.Keying.Core.Ids.CoupletId.Equals(object? obj) -> bool
+override Fieldkey.Keying.Core.Ids.CoupletId.GetHashCode() -> int
+override Fieldkey.Keying.Core.Ids.CoupletId.ToString() -> string!
+static Fieldkey.Keying.Core.Ids.CoupletId.From(string! value) -> Fieldkey.Keying.Core.Ids.CoupletId
+static Fieldkey.Keying.Core.Ids.CoupletId.Parse(string! s, System.IFormatProvider? provider) -> Fieldkey.Keying.Core.Ids.CoupletId
+static Fieldkey.Keying.Core.Ids.CoupletId.TryFrom(string? value, out Fieldkey.Keying.Core.Ids.CoupletId vo) -> bool
+static Fieldkey.Keying.Core.Ids.CoupletId.TryParse(string? s, System.IFormatProvider? provider, out Fieldkey.Keying.Core.Ids.CoupletId result) -> bool
+static Fieldkey.Keying.Core.Ids.CoupletId.operator !=(Fieldkey.Keying.Core.Ids.CoupletId left, Fieldkey.Keying.Core.Ids.CoupletId right) -> bool
+static Fieldkey.Keying.Core.Ids.CoupletId.operator ==(Fieldkey.Keying.Core.Ids.CoupletId left, Fieldkey.Keying.Core.Ids.CoupletId right) -> bool
+static Fieldkey.Keying.Core.KeyingCoreServiceCollectionExtensions.AddKeyingCore(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Fieldkey.Keying.Core.KeyingErrors.CoupletMissing.get -> Fieldkey.Kernel.Error!
+static Fieldkey.Keying.Core.KeyingErrors.CoupletNotFound.get -> Fieldkey.Kernel.Error!

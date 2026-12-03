@@ -1,0 +1,201 @@
+/* Fieldkey "Quiet fern" (v4). Values from design-tokens.json; precedence DESIGN_ETHOS.md > DESIGN.md > tokens.
+   Fonts are self-hosted (SIL OFL 1.1, fonts/OFL.md): no third-party requests from the page. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Literata";
+  src: url("fonts/literata-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* color.light.* */
+  --color-bg: #F9FAF4;
+  --color-surface: #FEFEFB;
+  --color-surface-sunken: #F1F4EC;
+  --color-text: #212923;
+  --color-text-muted: #494F47;
+  --color-text-subtle: #696E65;
+  --color-primary: #315E3E;
+  --color-primary-hover: #235031;
+  --color-on-primary: #F9FBF4;
+  --color-primary-strong: #1F4A2D;
+  --color-primary-tint: #E1F4E5;
+  --color-accent: #F8EBC2;
+  --color-on-accent: #593C08;
+  --color-border: #E0E2DB;
+  --color-border-strong: #83887F;
+  --color-focus: #315E3E;
+
+  /* font.* + typography.* */
+  --font-sans: "Atkinson Hyperlegible Next", -apple-system, system-ui, "Segoe UI", sans-serif;
+  --font-serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --type-display-size: 36px;
+  --type-title-1-size: 32px;
+  --type-title-2-size: 24px;
+  --type-body-size: 18px;
+  --type-caption-size: 15px;
+
+  /* spacing.* / layout.* / radius.* */
+  --space-3: 8px;
+  --space-5: 16px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-10: 48px;
+  --space-11: 64px;
+  --space-section: 88px;
+  --gutter-phone: 20px;
+  --gutter-tablet: 24px;
+  --content-max: 1120px;
+  --radius-md: 12px;
+  --radius-plate: 16px;
+  --tap-target-min: 48px;
+
+  /* motion: ceiling 200ms, ease-out only */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* color.dark.* (dawn and dusk surveys) */
+    --color-bg: #141815;
+    --color-surface: #1B211C;
+    --color-surface-sunken: #0F130F;
+    --color-text: #EAECE6;
+    --color-text-muted: #BBBFB7;
+    --color-text-subtle: #969A92;
+    --color-primary: #9ACCA6;
+    --color-primary-hover: #ACDCB8;
+    --color-on-primary: #111A12;
+    --color-primary-strong: #A4DAB1;
+    --color-primary-tint: #203325;
+    --color-accent: #493B1C;
+    --color-on-accent: #F4E4B8;
+    --color-border: #2F3530;
+    --color-border-strong: #6D746C;
+    --color-focus: #9ACCA6;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--type-body-size);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary-strong);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  transition: none;
+}
+
+.page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-section) var(--gutter-phone);
+}
+
+@media (min-width: 600px) {
+  .page {
+    padding-inline: var(--gutter-tablet);
+  }
+}
+
+.welcome {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-8);
+  padding-block: var(--space-10);
+}
+
+.plate {
+  margin: 0;
+  width: min(240px, 70vw);
+  aspect-ratio: 200 / 260;
+  padding: var(--space-7);
+  background: var(--color-primary-tint);
+  border-radius: var(--radius-plate);
+}
+
+.sprig {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-primary-strong);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sprig .leaf {
+  stroke-width: 1.8;
+}
+
+.sprig .floret {
+  stroke-width: 1.6;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--type-display-size);
+  font-weight: 450;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.wordmark:focus {
+  outline: none;
+}
+
+.quiet {
+  margin: 0;
+  font-size: var(--type-caption-size);
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0ms !important;
+  }
+}

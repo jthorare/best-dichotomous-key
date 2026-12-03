@@ -1,0 +1,35 @@
+#nullable enable
+Fieldkey.Kernel.Data.IDbConnectionFactory
+Fieldkey.Kernel.Data.IDbConnectionFactory.Open(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.Data.Common.DbConnection!>
+Fieldkey.Kernel.Data.IRowMapper<T>
+Fieldkey.Kernel.Data.IRowMapper<T>.Map(System.Data.Common.DbDataReader! reader) -> T
+Fieldkey.Kernel.Data.Migration
+Fieldkey.Kernel.Data.Migration.<Clone>$() -> Fieldkey.Kernel.Data.Migration!
+Fieldkey.Kernel.Data.Migration.Deconstruct(out string! Id, out string! Sql, out string! Sha256) -> void
+Fieldkey.Kernel.Data.Migration.Equals(Fieldkey.Kernel.Data.Migration? other) -> bool
+Fieldkey.Kernel.Data.Migration.Id.get -> string!
+Fieldkey.Kernel.Data.Migration.Id.init -> void
+Fieldkey.Kernel.Data.Migration.Migration(string! Id, string! Sql, string! Sha256) -> void
+Fieldkey.Kernel.Data.Migration.Sha256.get -> string!
+Fieldkey.Kernel.Data.Migration.Sha256.init -> void
+Fieldkey.Kernel.Data.Migration.Sql.get -> string!
+Fieldkey.Kernel.Data.Migration.Sql.init -> void
+Fieldkey.Kernel.Data.MigrationPlan
+Fieldkey.Kernel.Data.MigrationRunner
+Fieldkey.Kernel.Data.MigrationRunner.Apply(System.Collections.Generic.IReadOnlyList<Fieldkey.Kernel.Data.Migration!>! migrations, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Fieldkey.Kernel.Result<int>!>!
+Fieldkey.Kernel.Data.MigrationRunner.MigrationRunner(Fieldkey.Kernel.Data.IDbConnectionFactory! connections, Microsoft.Extensions.Logging.ILogger<Fieldkey.Kernel.Data.MigrationRunner!>! logger) -> void
+Fieldkey.Kernel.Data.NpgsqlConnectionFactory
+Fieldkey.Kernel.Data.NpgsqlConnectionFactory.Dispose() -> void
+Fieldkey.Kernel.Data.NpgsqlConnectionFactory.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Fieldkey.Kernel.Data.NpgsqlConnectionFactory.NpgsqlConnectionFactory(string! connectionString) -> void
+Fieldkey.Kernel.Data.NpgsqlConnectionFactory.Open(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.Data.Common.DbConnection!>
+Fieldkey.Kernel.Data.PostgresServiceCollectionExtensions
+override Fieldkey.Kernel.Data.Migration.Equals(object? obj) -> bool
+override Fieldkey.Kernel.Data.Migration.GetHashCode() -> int
+override Fieldkey.Kernel.Data.Migration.ToString() -> string!
+static Fieldkey.Kernel.Data.Migration.operator !=(Fieldkey.Kernel.Data.Migration? left, Fieldkey.Kernel.Data.Migration? right) -> bool
+static Fieldkey.Kernel.Data.Migration.operator ==(Fieldkey.Kernel.Data.Migration? left, Fieldkey.Kernel.Data.Migration? right) -> bool
+static Fieldkey.Kernel.Data.MigrationPlan.FromFile(string! fileName, string! sql) -> Fieldkey.Kernel.Result<Fieldkey.Kernel.Data.Migration!>!
+static Fieldkey.Kernel.Data.MigrationPlan.Pending(System.Collections.Generic.IEnumerable<Fieldkey.Kernel.Data.Migration!>! all, System.Collections.Generic.IReadOnlyDictionary<string!, string!>! appliedSha256ById) -> Fieldkey.Kernel.Result<System.Collections.Generic.IReadOnlyList<Fieldkey.Kernel.Data.Migration!>!>!
+static Fieldkey.Kernel.Data.MigrationRunner.ReadDirectory(string! directory, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Fieldkey.Kernel.Result<System.Collections.Generic.IReadOnlyList<Fieldkey.Kernel.Data.Migration!>!>!>!
+static Fieldkey.Kernel.Data.PostgresServiceCollectionExtensions.AddPostgres(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! connectionString) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

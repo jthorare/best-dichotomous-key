@@ -1,0 +1,53 @@
+#nullable enable
+Fieldkey.Kernel.Error
+Fieldkey.Kernel.Error.<Clone>$() -> Fieldkey.Kernel.Error!
+Fieldkey.Kernel.Error.Code.get -> string!
+Fieldkey.Kernel.Error.Code.init -> void
+Fieldkey.Kernel.Error.Deconstruct(out string! Code, out Fieldkey.Kernel.ErrorKind Kind, out string! Message) -> void
+Fieldkey.Kernel.Error.Equals(Fieldkey.Kernel.Error? other) -> bool
+Fieldkey.Kernel.Error.Error(string! Code, Fieldkey.Kernel.ErrorKind Kind, string! Message) -> void
+Fieldkey.Kernel.Error.Kind.get -> Fieldkey.Kernel.ErrorKind
+Fieldkey.Kernel.Error.Kind.init -> void
+Fieldkey.Kernel.Error.Message.get -> string!
+Fieldkey.Kernel.Error.Message.init -> void
+Fieldkey.Kernel.ErrorKind
+Fieldkey.Kernel.ErrorKind.Conflict = 2 -> Fieldkey.Kernel.ErrorKind
+Fieldkey.Kernel.ErrorKind.NotFound = 1 -> Fieldkey.Kernel.ErrorKind
+Fieldkey.Kernel.ErrorKind.Unavailable = 3 -> Fieldkey.Kernel.ErrorKind
+Fieldkey.Kernel.ErrorKind.Validation = 0 -> Fieldkey.Kernel.ErrorKind
+Fieldkey.Kernel.Ids.ITypedId<TSelf, TValue>
+Fieldkey.Kernel.Ids.ITypedId<TSelf, TValue>.TryFrom(TValue value, out TSelf id) -> bool
+Fieldkey.Kernel.Ids.ITypedId<TSelf, TValue>.Value.get -> TValue
+Fieldkey.Kernel.Json.StringIdJsonConverter<TId>
+Fieldkey.Kernel.Json.StringIdJsonConverter<TId>.StringIdJsonConverter() -> void
+Fieldkey.Kernel.Result<T>
+Fieldkey.Kernel.Result<T>.Error.get -> Fieldkey.Kernel.Error!
+Fieldkey.Kernel.Result<T>.IsError.get -> bool
+Fieldkey.Kernel.Result<T>.IsSuccess.get -> bool
+Fieldkey.Kernel.Result<T>.Match<TOut>(System.Func<T, TOut>! onSuccess, System.Func<Fieldkey.Kernel.Error!, TOut>! onError) -> TOut
+Fieldkey.Kernel.Result<T>.Value.get -> T
+Fieldkey.Kernel.Services.IService<TRequest, TResponse>
+Fieldkey.Kernel.Services.IService<TRequest, TResponse>.Handle(TRequest request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Fieldkey.Kernel.Result<TResponse>!>
+Fieldkey.Kernel.Services.IValidator<T>
+Fieldkey.Kernel.Services.IValidator<T>.Validate(T value) -> Fieldkey.Kernel.Result<Fieldkey.Kernel.Unit>!
+Fieldkey.Kernel.Services.ValidatingService<TRequest, TResponse>
+Fieldkey.Kernel.Services.ValidatingService<TRequest, TResponse>.Handle(TRequest request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Fieldkey.Kernel.Result<TResponse>!>
+Fieldkey.Kernel.Services.ValidatingService<TRequest, TResponse>.ValidatingService(Fieldkey.Kernel.Services.IService<TRequest, TResponse>! inner, Fieldkey.Kernel.Services.IValidator<TRequest>! validator) -> void
+Fieldkey.Kernel.Unit
+Fieldkey.Kernel.Unit.Equals(Fieldkey.Kernel.Unit other) -> bool
+Fieldkey.Kernel.Unit.Unit() -> void
+override Fieldkey.Kernel.Error.Equals(object? obj) -> bool
+override Fieldkey.Kernel.Error.GetHashCode() -> int
+override Fieldkey.Kernel.Error.ToString() -> string!
+override Fieldkey.Kernel.Json.StringIdJsonConverter<TId>.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> TId
+override Fieldkey.Kernel.Json.StringIdJsonConverter<TId>.Write(System.Text.Json.Utf8JsonWriter! writer, TId value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Fieldkey.Kernel.Unit.GetHashCode() -> int
+static Fieldkey.Kernel.Error.operator !=(Fieldkey.Kernel.Error? left, Fieldkey.Kernel.Error? right) -> bool
+static Fieldkey.Kernel.Error.operator ==(Fieldkey.Kernel.Error? left, Fieldkey.Kernel.Error? right) -> bool
+static Fieldkey.Kernel.Result<T>.implicit operator Fieldkey.Kernel.Result<T>!(Fieldkey.Kernel.Error! error) -> Fieldkey.Kernel.Result<T>!
+static Fieldkey.Kernel.Result<T>.implicit operator Fieldkey.Kernel.Result<T>!(T value) -> Fieldkey.Kernel.Result<T>!
+static Fieldkey.Kernel.Unit.Value.get -> Fieldkey.Kernel.Unit
+static Fieldkey.Kernel.Unit.operator !=(Fieldkey.Kernel.Unit left, Fieldkey.Kernel.Unit right) -> bool
+static Fieldkey.Kernel.Unit.operator ==(Fieldkey.Kernel.Unit left, Fieldkey.Kernel.Unit right) -> bool
+~override Fieldkey.Kernel.Unit.Equals(object obj) -> bool
+~override Fieldkey.Kernel.Unit.ToString() -> string

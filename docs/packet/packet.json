@@ -1,0 +1,180 @@
+{
+ "slug": "fieldkey",
+ "title": "Fieldkey — national dichotomous key",
+ "personas": {
+  "design-language": {
+   "page": "design-language.html"
+  },
+  "product-design": {
+   "page": "product-design.html"
+  },
+  "engineering": {
+   "page": "tdd.html"
+  }
+ },
+ "status": "status.md",
+ "share": "tdd-share.html",
+ "deck": "deck.html",
+ "story": "share/story.json",
+ "diagrams": {
+  "architecture": {
+   "mmd": "diagrams/architecture.mmd",
+   "svg": "diagrams/architecture.svg"
+  },
+  "generation-pipeline": {
+   "mmd": "diagrams/generation-pipeline.mmd",
+   "svg": "diagrams/generation-pipeline.svg"
+  },
+  "key-generation": {
+   "mmd": "diagrams/key-generation.mmd",
+   "svg": "diagrams/key-generation.svg"
+  },
+  "keying-session": {
+   "mmd": "diagrams/keying-session.mmd",
+   "svg": "diagrams/keying-session.svg"
+  },
+  "pr-order": {
+   "mmd": "diagrams/pr-order.mmd",
+   "svg": "diagrams/pr-order.svg"
+  },
+  "proposal-lifecycle": {
+   "mmd": "diagrams/proposal-lifecycle.mmd",
+   "svg": "diagrams/proposal-lifecycle.svg"
+  },
+  "regeneration": {
+   "mmd": "diagrams/regeneration.mmd",
+   "svg": "diagrams/regeneration.svg"
+  }
+ },
+ "sections": [
+  {
+   "id": "open-questions",
+   "title": "Open questions",
+   "anchor": "#open-questions",
+   "diagrams": []
+  },
+  {
+   "id": "decisions",
+   "title": "Product decisions",
+   "anchor": "#decisions",
+   "diagrams": []
+  },
+  {
+   "id": "design-needed",
+   "title": "Design needed",
+   "anchor": "#design-needed",
+   "diagrams": []
+  },
+  {
+   "id": "rules",
+   "title": "Rules and formulas",
+   "anchor": "#rules",
+   "diagrams": [
+    "regeneration",
+    "key-generation",
+    "proposal-lifecycle"
+   ]
+  },
+  {
+   "id": "schema",
+   "title": "Schema",
+   "anchor": "#schema",
+   "diagrams": []
+  },
+  {
+   "id": "services",
+   "title": "Services",
+   "anchor": "#services",
+   "diagrams": [
+    "generation-pipeline"
+   ]
+  },
+  {
+   "id": "architecture",
+   "title": "Architecture",
+   "anchor": "#architecture",
+   "diagrams": [
+    "architecture",
+    "keying-session"
+   ]
+  },
+  {
+   "id": "adrs",
+   "title": "ADRs + TRs",
+   "anchor": "#adrs",
+   "diagrams": []
+  },
+  {
+   "id": "blast-radius",
+   "title": "Blast radius",
+   "anchor": "#blast-radius",
+   "diagrams": []
+  },
+  {
+   "id": "pr-order",
+   "title": "PR order",
+   "anchor": "#pr-order",
+   "diagrams": [
+    "pr-order"
+   ]
+  },
+  {
+   "id": "gotchas",
+   "title": "Gotchas",
+   "anchor": "#gotchas",
+   "diagrams": []
+  },
+  {
+   "id": "scope",
+   "title": "Scope",
+   "anchor": "#scope",
+   "diagrams": []
+  },
+  {
+   "id": "failure-modes",
+   "title": "Failure modes",
+   "anchor": "#failure-modes",
+   "diagrams": []
+  },
+  {
+   "id": "rollout",
+   "title": "Ship order",
+   "anchor": "#rollout",
+   "diagrams": []
+  },
+  {
+   "id": "risks",
+   "title": "Risks",
+   "anchor": "#risks",
+   "diagrams": []
+  }
+ ],
+ "prs": [
+  "prs/pr-01.md",
+  "prs/pr-02.md",
+  "prs/pr-03.md",
+  "prs/pr-04.md",
+  "prs/pr-05.md",
+  "prs/pr-06.md",
+  "prs/pr-07.md",
+  "prs/pr-08.md",
+  "prs/pr-09.md",
+  "prs/pr-10.md",
+  "prs/pr-11.md",
+  "prs/pr-12.md",
+  "prs/pr-13.md",
+  "prs/pr-14.md",
+  "prs/pr-15.md",
+  "prs/pr-16.md",
+  "prs/pr-17.md",
+  "prs/pr-18.md",
+  "prs/pr-19.md",
+  "prs/pr-20.md",
+  "prs/pr-21.md",
+  "prs/pr-22.md",
+  "prs/pr-23.md",
+  "prs/pr-24.md",
+  "prs/pr-25.md",
+  "prs/pr-26.md"
+ ]
+}

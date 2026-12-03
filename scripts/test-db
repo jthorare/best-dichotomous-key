@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# scripts/test-db — run the db lane (Lane=db: real Postgres, no browser or container of its own) against the compose
+# Postgres. CI runs the same lane in its `db` job against a Postgres service container.
+# Starts Postgres, applies db/roles + migrations (scripts/dev-up --db-only), then runs every Lane=db test with the
+# local SDK when it matches global.json, else in the SDK container on the compose network.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+scripts/dev-up --db-only
+db="${POSTGRES_DB:-fieldkey}" su="${POSTGRES_USER:-fieldkey}" su_pw="${POSTGRES_PASSWORD:-fieldkey}"
+web_pw="${FIELDKEY_DB_WEB_PASSWORD:-fieldkey_web}"
+want="$(sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p' global.json | head -1)"
+if command -v dotnet >/dev/null && [ "$(dotnet --version 2>/dev/null)" = "$want" ]; then
+  host="Host=localhost;Port=${POSTGRES_PORT:-5432}"
+  FIELDKEY_TEST_ADMIN_DB="$host;Database=postgres;Username=$su;Password=$su_pw" \
+  FIELDKEY_TEST_WEB_DB="$host;Database=$db;Username=fieldkey_web;Password=$web_pw" \
+    dotnet test --solution Fieldkey.slnx -c Release --filter-trait "Lane=db" --ignore-exit-code 8
+else
+  host="Host=postgres;Port=5432"
+  DOTNET_DOCKER_ARGS="--network fieldkey_default -e FIELDKEY_TEST_ADMIN_DB=$host;Database=postgres;Username=$su;Password=$su_pw -e FIELDKEY_TEST_WEB_DB=$host;Database=$db;Username=fieldkey_web;Password=$web_pw" \
+    scripts/dotnet-docker test --solution Fieldkey.slnx -c Release --filter-trait "Lane=db" --ignore-exit-code 8
+fi

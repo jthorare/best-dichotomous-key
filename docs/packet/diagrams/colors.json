@@ -1,0 +1,408 @@
+{
+ "architecture": [
+  [
+   "Open-licensed data",
+   "grey"
+  ],
+  [
+   "Import worker",
+   "violet"
+  ],
+  [
+   "PD floras",
+   "grey"
+  ],
+  [
+   "Trait worker",
+   "violet"
+  ],
+  [
+   "Taxonomy import",
+   "grey"
+  ],
+  [
+   "Postgres 17",
+   "blue"
+  ],
+  [
+   "Worker host",
+   "violet"
+  ],
+  [
+   "Blazor team console",
+   "violet"
+  ],
+  [
+   "Bundle worker",
+   "blue"
+  ],
+  [
+   "R2 private",
+   "blue"
+  ],
+  [
+   "Signer host",
+   "red"
+  ],
+  [
+   "R2 public",
+   "blue"
+  ],
+  [
+   "iOS app",
+   "green"
+  ],
+  [
+   "JSON API",
+   "green"
+  ],
+  [
+   "Backblaze B2",
+   "grey"
+  ],
+  [
+   "BioCLIP on phone",
+   "green"
+  ],
+  [
+   "Region taxon embeddings",
+   "blue"
+  ]
+ ],
+ "proposal-lifecycle": [
+  [
+   "published",
+   "green"
+  ],
+  [
+   "approved",
+   "green"
+  ],
+  [
+   "rejected",
+   "red"
+  ],
+  [
+   "stale",
+   "violet"
+  ],
+  [
+   "in_review",
+   "blue"
+  ],
+  [
+   "draft",
+   "blue"
+  ],
+  [
+   "waiting",
+   "violet"
+  ]
+ ],
+ "keying-session": [
+  [
+   "Species page",
+   "green"
+  ],
+  [
+   "Confirm checklist",
+   "green"
+  ],
+  [
+   "Photo",
+   "violet"
+  ],
+  [
+   "Shortlist",
+   "violet"
+  ],
+  [
+   "LCA",
+   "violet"
+  ],
+  [
+   "Couplet step",
+   "blue"
+  ],
+  [
+   "I can't tell",
+   "blue"
+  ],
+  [
+   "Glossary",
+   "blue"
+  ],
+  [
+   "Jump back",
+   "blue"
+  ]
+ ],
+ "pr-order": [
+  [
+   "Later",
+   "grey"
+  ],
+  [
+   "API for the app",
+   "blue"
+  ],
+  [
+   "Skeleton",
+   "grey"
+  ],
+  [
+   "Taxonomy",
+   "grey"
+  ],
+  [
+   "Regions",
+   "grey"
+  ],
+  [
+   "Trait matrix",
+   "grey"
+  ],
+  [
+   "Key graph",
+   "grey"
+  ],
+  [
+   "WCVP diff",
+   "grey"
+  ],
+  [
+   "Open-licensed import",
+   "blue"
+  ],
+  [
+   "PD fallback",
+   "blue"
+  ],
+  [
+   "Key generator",
+   "blue"
+  ],
+  [
+   "Lead wording",
+   "blue"
+  ],
+  [
+   "Validation gates",
+   "blue"
+  ],
+  [
+   "Bundle build",
+   "blue"
+  ],
+  [
+   "Bundle publish",
+   "blue"
+  ],
+  [
+   "Presence flips",
+   "blue"
+  ],
+  [
+   "Web couplet",
+   "green"
+  ],
+  [
+   "Web helper",
+   "green"
+  ],
+  [
+   "Team sign-in",
+   "green"
+  ],
+  [
+   "Review queue",
+   "violet"
+  ],
+  [
+   "Flag queue",
+   "violet"
+  ],
+  [
+   "iOS bundles",
+   "green"
+  ],
+  [
+   "iOS keying",
+   "green"
+  ],
+  [
+   "Taxon embeddings",
+   "violet"
+  ],
+  [
+   "Photo jump",
+   "violet"
+  ],
+  [
+   "Dev bypasses",
+   "violet"
+  ]
+ ],
+ "generation-pipeline": [
+  [
+   "1 Open-licensed",
+   "grey"
+  ],
+  [
+   "Trait matrix",
+   "blue"
+  ],
+  [
+   "2 PD flora",
+   "violet"
+  ],
+  [
+   "Key generator",
+   "blue"
+  ],
+  [
+   "Lead wording",
+   "blue"
+  ],
+  [
+   "Gates",
+   "violet"
+  ],
+  [
+   "Flags",
+   "red"
+  ],
+  [
+   "Volunteer flag queue",
+   "violet"
+  ],
+  [
+   "Matrix edit",
+   "violet"
+  ],
+  [
+   "Bundle build",
+   "blue"
+  ],
+  [
+   "Signer",
+   "red"
+  ],
+  [
+   "Publish",
+   "green"
+  ]
+ ],
+ "key-generation": [
+  [
+   "Remaining taxa",
+   "blue"
+  ],
+  [
+   "Reviewed couplet",
+   "violet"
+  ],
+  [
+   "Keep pinned",
+   "green"
+  ],
+  [
+   "One taxon",
+   "violet"
+  ],
+  [
+   "Leaf",
+   "green"
+  ],
+  [
+   "Score",
+   "blue"
+  ],
+  [
+   "Pick best",
+   "blue"
+  ],
+  [
+   "Add up to",
+   "blue"
+  ],
+  [
+   "Lead tests",
+   "blue"
+  ],
+  [
+   "Partition",
+   "blue"
+  ],
+  [
+   "Node id",
+   "blue"
+  ],
+  [
+   "Unresolved",
+   "red"
+  ],
+  [
+   "Canonical",
+   "green"
+  ]
+ ],
+ "regeneration": [
+  [
+   "Trait matrix",
+   "grey"
+  ],
+  [
+   "National backbone",
+   "blue"
+  ],
+  [
+   "Prune per region",
+   "blue"
+  ],
+  [
+   "Region present",
+   "grey"
+  ],
+  [
+   "Generate job",
+   "blue"
+  ],
+  [
+   "content_hash",
+   "violet"
+  ],
+  [
+   "Keep current",
+   "grey"
+  ],
+  [
+   "Re-apply",
+   "blue"
+  ],
+  [
+   "Patch orphaned",
+   "red"
+  ],
+  [
+   "Blocking gates",
+   "violet"
+  ],
+  [
+   "NE Solidago",
+   "green"
+  ],
+  [
+   "Upstream change",
+   "red"
+  ],
+  [
+   "Group back",
+   "red"
+  ],
+  [
+   "Region bundle",
+   "green"
+  ]
+ ]
+}

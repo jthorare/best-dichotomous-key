@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldkey, Product + Design</title>
+<!-- DOC-STYLE -->
+<style>
+  .slot { border: 2px dashed currentColor; opacity: .75; border-radius: 8px; min-height: 220px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; margin: 0; }
+  .slot.ios { max-width: 300px; min-height: 420px; }
+  .slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+  .slotfig { margin: 0; }
+  .shots { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+  .shots img { display: block; max-width: 100%; height: auto; border: 1px solid rgba(127,127,127,.35); border-radius: 8px; }
+  .shots:not(.ios) img:first-child { flex: 1 1 100%; }
+  .shots:not(.ios) img + img { flex: 0 1 30%; max-width: 30%; }
+  .shots.ios img { flex: 1 1 45%; max-width: 300px; }
+</style>
+<style id="page-fixes">/* narrow-screen fixes, kept outside the DOC-STYLE markers */ section{grid-template-columns:minmax(0,1fr)} pre{overflow-x:auto;max-width:100%} :not(pre)>code{overflow-wrap:anywhere;word-break:break-word} @media (max-width:700px){table{display:block;overflow-x:auto;max-width:100%}}</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <span class="eyebrow">Fieldkey · national dichotomous key · product + design</span>
+    <h1>What we're deciding, and what keying a plant will look like</h1>
+    <p>The public product is the iOS app, for now (D-32); the web mockups are the team console plus a public web key kept for later. Mockups below are built from the v4 "Quiet fern" design language in the repo root (<code>DESIGN.md</code>, <code>design-tokens.json</code>; green A Fern #315E3E, D-21) with the owner's text rule applied (<code>DESIGN_ETHOS.md</code>, D-22). When the docs disagree: <code>DESIGN_ETHOS.md</code> &gt; design-brief.md &gt; <code>DESIGN.md</code> [P5-13]. Slots without a picture yet stay as dashed boxes. Below them: how pruning and the photo jump work with real numbers, the screens we replace on Go Botany, the product questions (all now answered or running on a default) and the owner's decisions.</p>
+  </header>
+
+  <section id="designs">
+    <h2>Designs</h2>
+    <p class="muted"><b>How the pictures were made.</b> Web: static HTML pages in <code>mockups/web/</code> (open <code>mockups/web/index.html</code>), shot at 1280 px and 390 px. iOS: Xcode isn't installed on the machine that made them, so there is no simulator; the iOS shots are the same SwiftUI source compiled for macOS and drawn with <code>ImageRenderer</code> at iPhone 16 size (393 × 852 pt @3x). Sheets are drawn panels, scroll views clip instead of scroll, and the status bar is drawn by the harness. Details and the rerun steps: <code>mockups/ios/README.md</code>. All mock data is <i>Solidago</i> in New England, awaiting owner review.</p>
+    <p class="muted"><b>iOS app only for now (D-32).</b> The public product is the iOS app; it has no accounts, no sign-in and no account deletion. The web mockups split in two: <b>Team console (web)</b>, the team-only pages under <code>/team</code> (groups 8, 12, 13 and team account deletion in 14), and <b>Later: public web (D-32)</b>, every public keying, species, glossary and photo page, kept as the design for a later public web key but not on the path to the App Store release.</p>
+    <p class="muted">56 slots across 14 screen groups (every region is open to anyone, D-27, so there is no invite or "nothing open" screen). 26 have a mockup picture; the other 30 are still placeholders for a web (HTML) or iOS (SwiftUI) mockup. Constraints C-1..C-24 are from design-brief.md. Every slot ships its loading, error and empty variants from the design brief's "Surface states" table, and is checked against "Reading order and focus".</p>
+
+    <h3>1. Region picker</h3>
+    <div class="slots">
+      <!-- MOCKUP: region-picker web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/01-home-region-1280.png" alt="Web home at 1280 px: region suggested from location, one Key a plant action, short manual list"><img src="mockups/web/shots/01-home-region-390.png" alt="Same home at 390 px phone width"></div><figcaption class="muted"><b>Later: public web (D-32).</b> Every region is open to anyone, no account (D-27). Location suggests "New England"; one confirm. The list shows region names only [P5-13]; team, size and age on the confirm step [P4-25, P5-45]. Location denied: manual list + map; near a border: both regions with one line each. C-14, AC-28.</figcaption></figure>
+      <!-- MOCKUP: region-picker ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/01-home.png" alt="iOS home: nearest region New England in one tap with a location icon, every other region open in a calm list; search, offline and settings as icons"></div><figcaption class="muted">Home on a fresh App Store install: the nearest region (New England) in one tap, then every other region open in a calm list, no invite, no beta (D-27); search, Offline and Settings as icons. Download size ("Text + drawings · 31 MB", GUESS) shows on the confirm step and in Offline, not in the list; "Photos can be added per group later" [P2-37, P4-25, P5-45]. C-8, AC-37.</figcaption></figure>
+    </div>
+
+    <h3>2. Group chooser</h3>
+    <div class="slots">
+      <!-- MOCKUP: group-chooser web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/02-group-chooser-1280.png" alt="Web group chooser: plant group tiles with drawings; Violets tile marked National key"><img src="mockups/web/shots/02-group-chooser-390.png" alt="Same at 390 px"></div><figcaption class="muted"><b>Later: public web (D-32).</b> Top groups with a drawing each and the split in plain words ("spores, not seeds"). No how-made line on tiles [P5-14]; the only extra text a tile carries is the "National key" exception for a group not checked yet (Violets here, AC-44).</figcaption></figure>
+      <!-- MOCKUP: group-chooser ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/02-groups.png" alt="iOS group chooser: six drawn tiles with common name and genus, camera icon for photo help"></div><figcaption class="muted">Same, one column; a camera icon for the photo on-ramp. No how-made line on tiles [P5-14].</figcaption></figure>
+    </div>
+
+    <h3>3. Couplet step + glossary sheet + path</h3>
+    <div class="slots">
+      <!-- MOCKUP: couplet-step web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/03-couplet-step-1280.png" alt="Web couplet at 1280 px: back chevron, path Asteraceae › Solidago, More; serif title with a read-by-a-person marker; two lead cards side by side with drawings and a fern arrow icon, I can't tell and Neither fits"><img src="mockups/web/shots/03-couplet-step-390.png" alt="Same couplet at 390 px: lead cards stacked, both fully above the fold"><img src="mockups/web/shots/03-couplet-step-dark-1280.png" alt="Same couplet, dark theme, 1280 px"><img src="mockups/web/shots/03-couplet-step-dark-390.png" alt="Same couplet, dark theme, 390 px"></div><figcaption class="muted"><b>Later: public web (D-32).</b> Solidago "Flower clusters". Top row: back chevron + path of plant names (Asteraceae › <i>Solidago</i>, opens the full path) + More (⋯); no couplet number, no counts [P5-13]. A tiny person-check marker by the title (cpu-check when only the machine checked it, AC-49). The whole lead card chooses (fern arrow icon marks it, C-23); dotted glossary terms are their own ≥ 48 px buttons and the drawing enlarges, neither chooses; camera icon on the photo-suggested lead. Under 600 CSS px or root font ≥ 150%: the C-1 precedence rule with the peek tab as a real button [P3-23]. C-1, C-6.</figcaption></figure>
+      <!-- MOCKUP: couplet-undo web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/03-couplet-step-undo-1280.png" alt="Web couplet just after choosing lead 2 at 1280 px: lead 1 faded, a quiet toast with the chosen drawing and an undo icon"><img src="mockups/web/shots/03-couplet-step-undo-390.png" alt="Same chosen state at 390 px"></div><figcaption class="muted"><b>Later: public web (D-32).</b> Just chosen (03-couplet-step.html#chosen): the other lead fades to 40 % and a quiet toast (check + chosen drawing + undo icon, label "Undo: back to Flower clusters") shows for about 6 s; undo returns to this couplet with the path as it was. AC-22, C-23.</figcaption></figure>
+      <!-- MOCKUP: couplet-step ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/03-couplet.png" alt="iOS couplet at default text size: back chevron, path Asteraceae › Solidago, More; serif question with a person-check marker; two lead cards with drawings, each marked by a fern chevron; I can't tell and Neither fits pinned"><img src="mockups/ios/shots/03-couplet-dark.png" alt="Same couplet, dark"></div><figcaption class="muted">Default text size on iPhone 16: both lead cards on screen with room to spare; "I can't tell" / "Neither fits" pinned as words [P2-40]. Top row: back chevron + quiet path of plant names + More; offline icon only when stale; no couplet number, no counts [P5-13]. Person-check marker by the title (VoiceOver "Read by a person", AC-49). The whole card chooses; glossary terms are their own buttons with a 48 pt hit area and never choose; the drawing enlarges and never chooses. C-1, C-4, C-11, C-23, AC-22.</figcaption></figure>
+      <!-- MOCKUP: couplet-undo ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/03c-couplet-undo.png" alt="iOS couplet just after choosing: the other lead faded, a quiet toast with a check, the chosen drawing and an undo icon"></div><figcaption class="muted">Just chosen: the other lead fades to 40 % and a quiet toast (check + chosen drawing + undo icon, VoiceOver "Undo: back to …") shows for about 6 s, announced without taking focus. AC-22, C-23.</figcaption></figure>
+      <!-- MOCKUP: couplet-ax ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/03-couplet-ax3.png" alt="iOS couplet at AX3 text size: lead 1 in full with its choose mark, lead 2 as a pinned peek tab with arrow, drawing and choose mark"></div><figcaption class="muted">Drawn at AX3 on iPhone 16, not AX5 on iPhone SE 375 × 667, so it does not yet prove the ~534 pt budget [P3-20]: lead 1 in full with its choose mark after the text; lead 2 as a pinned peek tab with an equal choose mark [P3-32]. Still to build: AX5 on SE with the LONGEST Solidago lead, spare points recorded here. AC-22 [P2-13, P2-39].</figcaption></figure>
+      <!-- MOCKUP: glossary-sheet web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/04-glossary-sheet-1280.png" alt="Web glossary popover under the paragraph on desktop: term, definition, drawing"><img src="mockups/web/shots/04-glossary-sheet-390.png" alt="Glossary as a bottom sheet at 390 px"></div><figcaption class="muted"><b>Later: public web (D-32).</b> Popover under the paragraph on desktop, bottom sheet on phone: definition + drawing; one tap open, one tap close, same scroll position. A term tap never chooses the lead (C-23). C-2.</figcaption></figure>
+      <!-- MOCKUP: glossary-sheet ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/04-glossary.png" alt="iOS glossary sheet at medium detent: term, definition, drawing, close icon"></div><figcaption class="muted">Half-height sheet; the couplet stays visible above it as decoration only: the sheet is modal to VoiceOver until close [P2-56]. No "Suggest a fix" on iOS: team tools live in the team web console only (D-32) [P5-44]. Each term has its own 48 pt hit area and never chooses the lead (C-23).</figcaption></figure>
+      <!-- MOCKUP-SLOT: path ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: path expanded, previous attempt shown (iOS)</div><figcaption class="muted">Path opened from the top row's plant names (Asteraceae › <i>Solidago</i>) [P5-13]. Tap step 4 from step 12; steps 5-12 kept as "previous attempt"; "Start over" lives here, and re-tapping the Key tab only scrolls the couplet to the top [P3-29]. C-3.</figcaption></figure>
+      <!-- MOCKUP: couplet-more ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/03b-couplet-more.png" alt="iOS More sheet: Plain words switch on, Photo help, This step looks wrong, How this key was made"></div><figcaption class="muted">Opened from "More" (⋯) in the top row: Photo help, Plain words (reviewed families only), How this key was made, read by a person or not in words + "Why these leads" (AC-49; the title's marker icon says the same at a glance), This step looks wrong (every region, AC-50). No Suggest a fix on iOS (team console only, D-32). Only rows that apply. A later public web would use the same sheet (D-32). [P4-06, P5-11, P5-12]</figcaption></figure>
+    </div>
+
+    <h3>4. I can't tell helper</h3>
+    <div class="slots">
+      <!-- MOCKUP: cant-tell web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/05-cant-tell-1280.png" alt="Web I can't tell: plants left under each lead with drawings, narrowed by three visible features"><img src="mockups/web/shots/05-cant-tell-390.png" alt="Same at 390 px"></div><figcaption class="muted"><b>Later: public web (D-32).</b> Plants left under each lead with drawings; narrow by three visible features; "explore both".</figcaption></figure>
+      <!-- MOCKUP: cant-tell ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/05-cant-tell.png" alt="iOS I can't tell sheet: what is left on each side and features to check instead"><img src="mockups/ios/shots/05b-neither-fits.png" alt="iOS Neither fits sheet: same, plus This step looks wrong"></div><figcaption class="muted">Neither fits offers step back, try the other branch, narrow by traits, and last "This step looks wrong" (AC-19, AC-50) [P5-12].</figcaption></figure>
+    </div>
+
+    <h3>4b. "This step looks wrong" (every keyer) [P5-12]</h3>
+    <div class="slots">
+      <!-- MOCKUP: report-couplet web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/08-report-couplet-1280.png" alt="Web Neither fits sheet with This step looks wrong open: three reasons, a note, Send to the team"><img src="mockups/web/shots/08-report-couplet-390.png" alt="Same report sheet at 390 px"></div><figcaption class="muted"><b>Later: public web (D-32).</b> From "Neither fits" (and the couplet's "More"), in every region: three reasons, an optional note, send; no account, no email; offline it queues. Lands as one flag per couplet, "keyers reported this (n)". Copy gap: the mockup's reasons ("My plant has features of both" / "The wording is unclear" / "The drawing doesn't match") and "Send to the team" differ from the brief ("My plant fits neither" / "A word is confusing" / "The picture doesn't match"); the brief owns copy. The mockup's sheet also lacks "Try the other branch" (AC-19). AC-50, C-22.</figcaption></figure>
+      <!-- MOCKUP-SLOT: report-sheet ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: "This step looks wrong" sheet (iOS)</div><figcaption class="muted">Same in-app sheet on iOS from "More" or "Neither fits" (05b shows the row only); no mail sheet, nothing that sends the keyer's email [P5-33]. AC-50.</figcaption></figure>
+    </div>
+
+    <h3>5. Photo -&gt; shortlist -&gt; jump</h3>
+    <div class="slots">
+      <!-- MOCKUP: photo-shortlist ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/06a-camera.png" alt="iOS photo help camera: close, photo library, shutter, no text"><img src="mockups/ios/shots/06b-shortlist.png" alt="iOS possibilities: four candidates with likely and possible pills, one Key it out"></div><figcaption class="muted">Camera with no text; "Possibilities": candidates labelled likely / possible, no percentages, one "Key it out". C-5.</figcaption></figure>
+      <!-- MOCKUP: photo-shortlist web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/06-photo-shortlist-1280.png" alt="Web photo possibilities: four candidates with likely or possible in words and one Key it out"><img src="mockups/web/shots/06-photo-shortlist-390.png" alt="Same at 390 px"></div><figcaption class="muted"><b>Later: public web (D-32).</b> Same list on web upload; offline/unavailable state says the key still works.</figcaption></figure>
+      <!-- MOCKUP-SLOT: photo-jump ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: landed at Solidago couplet 16 (iOS)</div><figcaption class="muted">Banner: "Started here because your photo looks like one of 3 goldenrods". Low-confidence variant: "Not sure from this photo", no names.</figcaption></figure>
+      <!-- MOCKUP-SLOT: photo-jump-path ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: path after a photo jump (iOS)</div><figcaption class="muted">Path shows one collapsed item "Picked from photo: 15 steps"; expanded, each skipped step can be rewound into like any other step (C-12). Mid-key variant: photo taken at couplet 9 after 8 answers -> the 8 answered steps stay, "Picked from photo: 7 steps" covers only 9-15; shortlist headed "Possibilities below this step"; if "Search the whole region instead" lands above couplet 9, the 8 answers become the previous attempt (C-12). AC-36, AC-42 [P2-36, P3-22].</figcaption></figure>
+      <!-- MOCKUP-SLOT: photo-jump-path web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: path after a photo jump (web)</div><figcaption class="muted"><b>Later: public web (D-32).</b> Same trail on web; the species page "path that led here" marks those 15 steps "not checked" with "Check these steps". Mid-key variant as on iOS: only steps the user didn't answer count as "Picked from photo" and get "not checked". AC-36, AC-42 [P2-36, P3-22].</figcaption></figure>
+    </div>
+
+    <h3>6. Species page + confirm checklist</h3>
+    <div class="slots">
+      <!-- MOCKUP: species-page web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/07-species-1280.png" alt="Web species page: drawing, name, native chip, Confirm it checklist, look-alike, info icon for how the key was made"><img src="mockups/web/shots/07-species-390.png" alt="Same at 390 px"></div><figcaption class="muted"><b>Later: public web (D-32).</b> Confirm checklist (3-5), look-alike with separating feature, status chips with icon + word; how the key was made behind one info icon [P5-14]; owning team and last reviewed in "About this page" at the foot [P4-25]. C-9.</figcaption></figure>
+      <!-- MOCKUP: species-page ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/07-species.png" alt="iOS species page: drawing, common and scientific name, Native chip, Confirm it checklist, look-alike, habitat, info icon top right"></div><figcaption class="muted">Checklist first; info icon top right opens how the key was made. Protected species: county list only.</figcaption></figure>
+      <!-- MOCKUP-SLOT: how-made web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: how-made line on species page + couplet (web)</div><figcaption class="muted"><b>Later: public web (D-32).</b> "Checked by machine · 74 of 385 steps read by a person (New England team) · Facts from SEINet, Gray 1908 · Wording drafted by AI", or "Checked by machine · Not read by a person yet · …" before anyone read a step; sources listed with their license and a link. Behind the species page's info icon and in the couplet's "More" only; never on group tiles [P5-11, P5-14]. Plus the per-couplet row "Read by the New England team, {date}" / "Checked by machine; not read by a person" + "Why these leads" (AC-49). Plain text, no warning colour. AC-43, AC-51 [D-20, D-24].</figcaption></figure>
+      <!-- MOCKUP: how-made ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/07b-provenance.png" alt="iOS species page with the How this key was made sheet open over it, listing two source books"></div><figcaption class="muted">Info icon opened. Gap vs spec [P5-11]: the mockup still reads "Key generated from Gray's Manual … reviewed by the New England team"; the brief's copy is "Checked by machine · 74 of 385 steps read by a person (New England team) · Facts from SEINet, Gray 1908 · Wording drafted by AI", sources listed with their license (AC-43, AC-51). Same sheet from the couplet's "More".</figcaption></figure>
+    </div>
+
+    <h3>7. Offline regions (iOS)</h3>
+    <div class="slots">
+      <!-- MOCKUP: offline-regions ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/08-offline.png" alt="iOS Offline tab: New England downloaded 31 MB updated 3 weeks ago with photos per group, Mid-Atlantic available 28 MB"></div><figcaption class="muted">Per region: "Text + drawings · 31 MB" (GUESS), age, update, photos per group with sizes, delete. Keying works while out of date. AC-14, AC-37.</figcaption></figure>
+      <!-- MOCKUP-SLOT: offline-photos ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: add photos per group (iOS)</div><figcaption class="muted">"Add photos" opens a list of groups with sizes (e.g. "Sedges (Carex) · 62 MB", GUESS); over 50 MB on cellular: "This is 240 MB. Download on cellular?" + "Wait for Wi-Fi". AC-37 [P2-37].</figcaption></figure>
+      <!-- MOCKUP-SLOT: update-required ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: update needs a newer app (iOS)</div><figcaption class="muted">"Update Fieldkey to get this update; your current download still works" + App Store link; the old download keeps keying offline. Also a badge on the home screen. AC-27 [P2-15].</figcaption></figure>
+    </div>
+
+    <h3>8. Team console (web): flag queue + matrix-cell editor + review [D-20]</h3>
+    <div class="slots">
+      <!-- MOCKUP: flag-queue web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/09-flag-queue-1280.png" alt="Web flag queue for Goldenrods, New England: list of flagged couplets with reasons in words, one item open showing only the flagged fact, its quote and three actions"><img src="mockups/web/shots/09-flag-queue-390.png" alt="Same at 390 px"></div><figcaption class="muted">Header "6 flagged left · 3 random checks done" (spec: "{n} flagged left · {m} random checks done · {p} plants missing facts", no target count [P5-31, D-25]). One item open: two leads, a summary line per feature, only the flagged cell with its quote, source and scan link [P5-15]; Looks right / Fix a fact / Patch this couplet. Still to draw: "Random check" prompt ("Would you split these plants this way in the field?"), keyer reports "keyers reported this (n)" [P5-12], "Missing facts" item [P5-31], lifecycle states (changed since you checked, generation failed) [P5-32]; random checks are optional, drawn from live keys; no person passes a group, the machine checks do (D-25). The mockup's "of 12" target is gone. AC-45, C-21.</figcaption></figure>
+      <!-- MOCKUP: matrix-cell-editor web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/09b-matrix-cell-editor-1280.png" alt="Web matrix-cell editor: current value with quotes, new value from fixed states plus source, what regenerates"><img src="mockups/web/shots/09b-matrix-cell-editor-390.png" alt="Same at 390 px"></div><figcaption class="muted">One cell: current value + quotes; new value from the feature's fixed states + required source; "Couplets 14 and 16 change in New England…" and the checks' result before submit; a failed check names the plant. Still to draw [P5-46]: "Regenerating took too long. Your change is saved; we'll show the result here." and "None of these fit" -> "Sent to the national board to add a state". AC-46 [D-20].</figcaption></figure>
+      <!-- MOCKUP-SLOT: review-queue web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: review queue + proposal diff (web)</div><figcaption class="muted">Queue filtered to the reviewer's team, last build status and any failing group at the top; proposal shows current vs proposed in one view plus its effect on each region's key; approve is refused when a plant would become unreachable; stale proposals marked "rebase needed". C-10, AC-23.</figcaption></figure>
+      <!-- MOCKUP-SLOT: second-factor-required web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: approve without a second sign-in step (web)</div><figcaption class="muted">Reviewer presses Approve: "Set up a second sign-in step to approve" + link to set it up; the decision isn't lost. AC-35 [P2-15].</figcaption></figure>
+    </div>
+
+    <h3>9. Name search</h3>
+    <div class="slots">
+      <!-- MOCKUP-SLOT: name-search web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: name search (web)</div><figcaption class="muted"><b>Later: public web (D-32).</b> Search "Aster novae-angliae": one result, the accepted <i>Symphyotrichum novae-angliae</i>, synonym listed. No match: "No plant by that name in New England" + search nationally. AC-20.</figcaption></figure>
+      <!-- MOCKUP-SLOT: name-search ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: name search (iOS)</div><figcaption class="muted">Searches the downloaded region offline; nationally when online.</figcaption></figure>
+    </div>
+
+    <h3>10. Resume prompt + region-changed notice</h3>
+    <div class="slots">
+      <!-- MOCKUP-SLOT: resume-prompt ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: resume prompt (iOS)</div><figcaption class="muted">"Resume at <i>Solidago</i>?" with Start over. AC-13.</figcaption></figure>
+      <!-- MOCKUP-SLOT: resume-prompt web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: resume prompt (web)</div><figcaption class="muted"><b>Later: public web (D-32).</b> "Resume at <i>Solidago</i>?" with Start over, from the session saved in this browser; sessions never leave the device (D-29). AC-13, REQ-S2 [P2-57].</figcaption></figure>
+      <!-- MOCKUP-SLOT: region-changed web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: region-changed notice (web)</div><figcaption class="muted"><b>Later: public web (D-32).</b> "2 steps changed" listing exactly which couplets; also after a region update. After a key update, a resumed session lands on the same couplet if it still exists, else the deepest earlier one with "The key was updated, so you're back a few steps." (AC-53) [P5-03]. AC-10.</figcaption></figure>
+      <!-- MOCKUP-SLOT: region-changed ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: region-changed notice (iOS)</div><figcaption class="muted">Same notice as a sheet over the couplet; announced once by VoiceOver, focus returns to the couplet title on dismiss. AC-10 [P2-57].</figcaption></figure>
+      <!-- MOCKUP: national-key-notice web (shown by the 03b shot below) -->
+
+      <!-- MOCKUP: unkeyed-group-notice web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/03b-national-fallback-1280.png" alt="Web couplet in Violets at 1280 px: path Violaceae › Viola, a cpu-check marker by the title, one quiet notice with a globe icon above two lead cards"><img src="mockups/web/shots/03b-national-fallback-390.png" alt="Same national-key couplet at 390 px"></div><figcaption class="muted"><b>Later: public web (D-32).</b> Violets, not machine-verified for New England yet: path Violaceae › <i>Viola</i>, "Checked by machine" marker (cpu-check), one quiet notice (globe icon + one line). Group hasn't passed its machine checks in this region: tile says "National key"; the couplet shows "{Group} isn't checked for New England yet, so this uses the national key: some steps cover plants that don't grow here." When it passes, the next region update switches it to the region's key. One notice at a time (region changed > photo jump / candidates in different groups > group not checked > national key), and it drops to a path line after first show (AC-21) [P4-22]. The national key is used only if it passed the same machine checks; if neither has, the key stops at the genus: "{Genus}: the step to species isn't checked yet. These {n} grow in New England." and the region's species as rows to their species pages (3c below). A group Fieldkey staff hold looks the same. AC-44 [D-25, D-27, P6-07].</figcaption></figure>
+      <!-- MOCKUP: genus-stop web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/03c-genus-stop-1280.png" alt="Web genus stop at 1280 px: path Apocynaceae › Asclepias, one quiet line that the step to species isn't checked yet and 7 grow in New England, then seven milkweed rows with drawing, common and scientific name and a chevron"><img src="mockups/web/shots/03c-genus-stop-390.png" alt="Same genus stop at 390 px, one column of species rows"></div><figcaption class="muted"><b>Later: public web (D-32).</b> Neither the New England nor the national <i>Asclepias</i> step to species has passed its machine checks: the key stops at the genus with one line, "<i>Asclepias</i>: the step to species isn't checked yet. These 7 grow in New England.", then the region's species, each row opening its species page. No release labels, no couplet, no "I can't tell" (there is no step to answer). AC-44 [D-22, D-25].</figcaption></figure>
+      <!-- MOCKUP: unkeyed-group-notice ios -->
+      <figure class="slotfig"><div class="shots ios"><img src="mockups/ios/shots/03d-national-fallback.png" alt="iOS couplet in Violets: path Violaceae › Viola, cpu-check marker, one quiet globe notice: Violets isn't checked for New England yet, so this uses the national key"></div><figcaption class="muted">Same notice on iOS (globe icon + one line, cpu-check marker by the title); announced once by VoiceOver, focus stays on the couplet title. AC-44 [D-25, D-27].</figcaption></figure>
+    </div>
+
+    <h3>11. Photo states</h3>
+    <div class="slots">
+      <!-- MOCKUP-SLOT: photo-notice web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: first-photo notice (web only)</div><figcaption class="muted"><b>Later: public web (D-32).</b> "Your photo is checked on our server and not kept." + Continue, shown once before the first upload; no sign-in and no age question (D-29). iOS has no notice: the photo is checked on the phone and never sent (D-30). C-16, AC-26 [P2-14].</figcaption></figure>
+      <!-- MOCKUP-SLOT: photo-denied ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: camera denied / model still downloading (iOS)</div><figcaption class="muted">Each reason on its own line ("Photo help arrives with your region download." while the model downloads); "Key it out from the top" one tap away. Location is the iOS system prompt the first time the camera opens ("Used on this iPhone to favour plants recorded near you. It never leaves your phone."); denied shows nothing (D-30). AC-25.</figcaption></figure>
+      <!-- MOCKUP-SLOT: photo-span-groups web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: candidates span groups (web)</div><figcaption class="muted"><b>Later: public web (D-32).</b> Banner: "These look like plants from different groups, so we're starting a bit higher." C-13.</figcaption></figure>
+      <!-- MOCKUP-SLOT: photo-challenge web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: photo person check failed (web)</div><figcaption class="muted"><b>Later: public web (D-32).</b> The Cloudflare Turnstile check didn't pass: "Confirm you're a person to continue." with the challenge, or key it out from the top. No sign-in (D-29). AC-25.</figcaption></figure>
+    </div>
+
+    <h3>12. Team console (web): team sign-in + team members</h3>
+    <div class="slots">
+      <!-- MOCKUP: team-sign-in web -->
+      <figure class="slotfig"><div class="shots"><img src="mockups/web/shots/10b-sign-in-1280.png" alt="Web team sign-in: email field and Email me a link, for invited team members"><img src="mockups/web/shots/10b-sign-in-390.png" alt="Same at 390 px"></div><figcaption class="muted">Team console, team members only, at <code>/team</code> (no public pages, so no footer "Team" link, D-32): emailed link ("Check your email", resend after 60 s, expired link sends a new one; an email nobody invited sees the same screen and gets no link), then a passkey for reviewers and admins. Sign in with Apple dropped (D-32). Keyers never sign in (D-29). AC-24, AC-34.</figcaption></figure>
+      <!-- MOCKUP-SLOT: team-members web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: team members + invites (web)</div><figcaption class="muted">Members with role and membership expiry date; reviewers invite editors to the team; staff grant reviewer; second-factor status. States: loading, load error + retry, invite pending / expired (resend), team with no editors. [P2-15]</figcaption></figure>
+    </div>
+
+    <h3>13. Team console (web): corrections + my edits</h3>
+    <div class="slots">
+      <!-- MOCKUP-SLOT: presence-editor web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: mark absent / protected (web)</div><figcaption class="muted">Per plant in the team's region; shows what disappears from the key before submit. AC-30.</figcaption></figure>
+      <!-- MOCKUP-SLOT: proposal-status web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: my edits (author status) (web)</div><figcaption class="muted">In review, approved, published in update 19, stale with what changed, rejected with the reviewer's note; resubmit.</figcaption></figure>
+      <!-- MOCKUP-SLOT: glossary-editor web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: glossary editor (web)</div><figcaption class="muted">"triple-veined": definition + drawing; before submit, every couplet that uses the term is listed so the editor sees the effect. Shares the editor states. REQ-E5 [P2-38].</figcaption></figure>
+      <!-- MOCKUP-SLOT: species-editor web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: species editor (web)</div><figcaption class="muted">Confirm checklist (3-5 features; flagged under 3), look-alikes with separating feature, page body; preview as the public will see it before submit. REQ-E5, AC-9 [P2-38].</figcaption></figure>
+      <!-- MOCKUP-SLOT: membership-ended web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: membership ended mid-edit (web)</div><figcaption class="muted">"Your team membership ended on {date}. Your draft is saved on this device; ask {reviewer} to renew." Draft kept locally; same message in the review queue. AC-35 [P2-15].</figcaption></figure>
+    </div>
+
+    <h3>14. Settings</h3>
+    <div class="slots">
+      <!-- MOCKUP-SLOT: settings web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: settings (web)</div><figcaption class="muted"><b>Later: public web (D-32).</b> Plain language (families with reviewed paraphrases only), text-size note (browser zoom), region, photo help, "Team sign-in" at the foot; signed in as + Sign out and Delete account only for a signed-in team member. AC-32 [P2-35].</figcaption></figure>
+      <!-- MOCKUP-SLOT: settings ios -->
+      <figure class="slotfig"><div class="slot ios">Mockup slot: settings tab (iOS)</div><figcaption class="muted">Plain language (families with reviewed paraphrases only), region, photo help, about + licenses + attribution page; text size: "Fieldkey follows your iPhone's text size" + link to iOS Settings. No Team sign-in, no Sign out, no Delete account: the iOS app has no accounts (D-32). AC-32 [P2-35].</figcaption></figure>
+      <!-- MOCKUP-SLOT: delete-account web -->
+      <figure class="slotfig"><div class="slot">Mockup slot: delete account confirm, team members (web)</div><figcaption class="muted"><b>Team console (web).</b> From the team console account page. Confirm sheet names what goes: "Your account and team membership; 2 edits in review will be withdrawn" -> "Account deleted. You can still key plants."; offline: "Deleting your account needs a connection." In-review edits withdrawn, published edits stay. AC-41 [P3-24].</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="navigation">
+    <h2>Sitemap and navigation</h2>
+    <p>How the screens connect (REQ-U9, AC-32) [P2-35]. Full detail in design-brief.md "Sitemap and navigation".</p>
+    <ul>
+      <li><b>iOS tab bar, on every screen including each couplet:</b> Key (region picker -> group chooser -> couplet step -> species page) · Search · Offline · Settings. No team tools and no sign-in on iOS (D-32).</li>
+      <li><b>Team console (web, team only, D-32):</b> <code>/team</code> -> team sign-in (emailed link, then a passkey for reviewers and admins) -> flag queue, review queue, my edits, team members, account (delete account, AC-41). No public pages link to it.</li>
+      <li><b>Web header (Later: public web, D-32):</b> Key · Search · region (opens the picker); a signed-in team member also gets Team (flag queue, review queue, my edits, team members, account) [P5-45]. No Sign in in the header (D-29). Footer: the region's attribution page (AC-51) and a quiet "Team" link to team sign-in.</li>
+      <li><b>"Suggest a fix" (team members, team console only, own team only, D-32):</b> from the team's couplet in the console -> that couplet in the flag queue (Fix a fact / Patch this couplet) [D-20]; glossary sheet foot -> glossary editor; species page "Suggest a fix" in "About this page" -> species editor, and "Mark absent / protected" next to regional status -> presence editor [P5-45].</li>
+      <li><b>"This step looks wrong" (every iOS keyer, no account; carries the per-install random id for dedupe and rate limits, D-32) [P5-12]:</b> couplet "More" and the last row of "Neither fits" -> in-app report sheet -> the region team's flag queue as "keyers reported this (n)".</li>
+      <li><b>Key tab re-tap [P3-29]:</b> while keying, scrolls the couplet to the top; never pops to the group chooser. "Start over" lives in the path. The couplet's top row is back chevron + path of plant names + More, with no couplet number or counts [P4-24, P5-13, P3-20].</li>
+      <li><b>Settings (iOS):</b> plain language, text-size help, region, photo help, about + licenses + attribution page (AC-51). No sign-in, sign out or delete account: the app has no accounts (D-32). Team members sign out and delete their account in the team console (AC-41).</li>
+    </ul>
+  </section>
+
+  <section id="how-it-works">
+    <h2>How the functions work</h2>
+    <h3>Pruning: one national key, a tight regional one</h3>
+    <figure class="shot diagram"><img src="diagrams/regeneration.svg" alt="Regeneration flow: the national backbone is pruned per region at build, dropping leads with no present taxa and collapsing single-lead nodes"></figure>
+    <p class="ex">The national <i>Solidago</i> key covers ~100 US taxa in ~112 couplets. 25 grow in New England. Every lead with no New England plant below it is dropped, and any couplet left with one choice disappears (its parent points straight past it). Result: ~28 couplets, the same size as Go Botany's New England <i>Solidago</i> key today. A user in Texas gets a different, equally tight key from the same graph. The user never sees a couplet whose other side leads only to plants that don't grow here (AC-4).</p>
+    <h3>Photo jump: start where the candidates split</h3>
+    <figure class="shot diagram"><img src="diagrams/keying-session.svg" alt="Keying session flow with photo shortlist path"></figure>
+    <p class="ex">A goldenrod photo in Massachusetts returns <i>S. rugosa</i> (likely), <i>S. altissima</i> (likely), <i>S. canadensis</i> (possible) and <i>S. texensis</i> (possible). <i>S. texensis</i> doesn't grow in New England, so it's dropped. The other three first split at <i>Solidago</i> couplet 16, so "Key it out" opens couplet 16: the user skips the group, family and 15 couplets and still answers every couplet after that. If nothing came back as likely, or fewer than 2 candidates survived, the app says "Not sure from this photo" and opens the top of the group instead (AC-18).</p>
+  </section>
+
+  <section id="surfaces">
+    <h2>Surfaces to design</h2>
+    <table>
+      <thead><tr><th>Surface</th><th>Web (public rows: Later, D-32)</th><th>iOS</th><th>Replaces on Go Botany</th><th>Requirements</th></tr></thead>
+      <tbody>
+        <tr><td>Region picker</td><td>later</td><td>yes</td><td>nothing (New England only)</td><td>REQ-U4, REQ-E4</td></tr>
+        <tr><td>Group chooser</td><td>later</td><td>yes</td><td>/dkey/ 10 Major Groups</td><td>REQ-U1</td></tr>
+        <tr><td>Couplet step + glossary + path</td><td>later</td><td>yes</td><td>/dkey/&lt;family or genus&gt;/ long nested page, /glossary/</td><td>REQ-U1-U3, REQ-O2</td></tr>
+        <tr><td>I can't tell / neither fits</td><td>later</td><td>yes</td><td>"see list of N species" popup</td><td>REQ-E2, REQ-W2</td></tr>
+        <tr><td>"This step looks wrong" report sheet</td><td>later</td><td>yes</td><td>nothing</td><td>REQ-U11, AC-50</td></tr>
+        <tr><td>How this key was made + attribution page</td><td>later</td><td>yes</td><td>nothing</td><td>REQ-U10, REQ-O5, AC-43, AC-49, AC-51</td></tr>
+        <tr><td>Photo shortlist + jump</td><td>later (upload)</td><td>camera</td><td>nothing</td><td>REQ-E1, REQ-W1</td></tr>
+        <tr><td>Species page + confirm checklist</td><td>later</td><td>yes</td><td>/species/&lt;genus&gt;/&lt;species&gt;/</td><td>REQ-E3, REQ-U5, REQ-O3</td></tr>
+        <tr><td>Offline regions</td><td>no</td><td>yes</td><td>nothing</td><td>REQ-S1, REQ-S3</td></tr>
+        <tr><td>Team review: flag queue + matrix-cell editor + review queue</td><td>team console</td><td>no</td><td>Django admin "D. Key Editor" (not public)</td><td>REQ-E5, REQ-E6, REQ-E11, REQ-E12, REQ-O1</td></tr>
+        <tr><td>Name search</td><td>later</td><td>yes</td><td>site search</td><td>REQ-W3</td></tr>
+        <tr><td>Resume prompt, region-changed and national-key notices</td><td>later</td><td>yes</td><td>nothing</td><td>REQ-S2, REQ-E4, REQ-W4</td></tr>
+        <tr><td>Photo states (denied, model downloading, span groups; web first-photo notice, busy, person check failed are Later, D-32)</td><td>later</td><td>yes</td><td>nothing</td><td>REQ-E7, REQ-W5</td></tr>
+        <tr><td>Team sign-in + team members</td><td>team console</td><td>no (D-32)</td><td>nothing public</td><td>REQ-O4</td></tr>
+        <tr><td>Settings + delete account</td><td>delete account: team console; settings: later</td><td>settings only, no account rows (D-32)</td><td>nothing</td><td>REQ-U9, REQ-O2, AC-41</td></tr>
+        <tr><td>Corrections (glossary, species, presence, couplet patch) + my edits</td><td>team console</td><td>no</td><td>Django admin (not public)</td><td>REQ-E5, REQ-E6, REQ-E11, REQ-E12, REQ-O1</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="today">
+    <h2>Today's screens (Go Botany)</h2>
+    <ul>
+      <li><a href="https://gobotany.nativeplanttrust.org/dkey/">Dichotomous key home</a>: 10 Major Groups split on spores vs seeds, monocot, woody + leaf arrangement, ovary position, flower symmetry. Replaced by the group chooser.</li>
+      <li><a href="https://gobotany.nativeplanttrust.org/dkey/group-1/">Group 1</a>: families listed as leads; Dennstaedtiaceae and Pteridaceae appear more than once with no explanation.</li>
+      <li><a href="https://gobotany.nativeplanttrust.org/dkey/solidago/">Solidago key</a>: 28 couplets, 56 leads nested ~9 deep on one page; "CHOOSE THIS LEAD" scrolls to an anchor, so you lose your place on a phone. No path, no per-lead picture. Replaced by the couplet step + path.</li>
+      <li><a href="https://gobotany.nativeplanttrust.org/dkey/carex/">Carex key</a>: extra level (7 Carex groups) and a long Flora Novae Angliae intro before couplet 1.</li>
+      <li><a href="https://gobotany.nativeplanttrust.org/glossary/">Glossary</a>: A-Z pages (73 entries under A) with GIF drawings, on a separate page from the lead. Replaced by the in-place glossary sheet.</li>
+      <li><a href="https://gobotany.nativeplanttrust.org/species/equisetum/hyemale/?key=dichotomous">Species page (<i>Equisetum hyemale</i>)</a>: photos by plant part, facts, county maps, traits, state status, its couplet, "Sometimes confused with". Replaced by the species page; we add the confirm checklist and owning team.</li>
+    </ul>
+  </section>
+
+  <section id="questions">
+    <h2>Product questions</h2>
+    <div class="q"><span class="id">Question 1 · owner: Product · default taken [P3-30]</span><b class="title">Who reviews edits to a national key node?</b>
+      <p><b>Default taken:</b> a national board team owns nodes above genus and the glossary; the lead region per genus (most species in that genus) owns each national genus key.</p>
+      <p>Regional teams own regions (D-2), but a couplet in the national <i>Solidago</i> key is shared by every region that keeps it.</p>
+      <p class="ex">Example: ~45 <i>Solidago</i> species in the Southeast vs 25 in New England (GUESS). Under the default, the Southeast team reviews a New England editor's change to national couplet 16.</p>
+      <ol><li>Lead region per genus (my default): the team with the most species in that genus.</li><li>Any affected team approves; the others are notified.</li><li>A national editorial board reviews national nodes; teams only own regional overrides.</li></ol></div>
+    <div class="q"><span class="id">Question 2 · owner: Product · answered by D-20 + D-25</span><b class="title">Can teams author brand-new keys in v1?</b>
+      <p>Answered: yes, by generation, not authoring. Alaska, Hawaii and central/west Texas, which have no public-domain or open key to seed from (research/open-key-sources.md), get generated keys from open-licensed regional data first (D-24), then whatever public-domain and federal sources exist (USDA PLANTS characteristics, federal works), with a higher flag rate; reviewers fill missing matrix cells, nobody writes couplets (D-20). Thin coverage there means fewer groups pass the machine checks; those groups use the national key with the quiet notice until they do (D-25, D-27): "{Group} isn't checked for {Region} yet, so this uses the national key: some steps cover plants that don't grow here." (AC-44) [P2-55]</p></div>
+    <div class="q"><span class="id">Question 3 · owner: Product + Eng · default taken [P3-30]</span><b class="title">What do we do when the photo budget runs out?</b>
+      <p><b>Answered by D-30 + D-32:</b> there is no photo budget any more. BioCLIP runs on the phone (no server call, no daily cap, works offline), and with iOS only for now (D-32) there is no server photo help at all, so a photo costs nothing on our side.</p>
+      <p><s>Web keeps a person check (Turnstile) and 20 photos per IP per day (GUESS) to protect the server; when it's busy the screen says "Photo help is busy. Try again in a minute." with "Key it out from the top".</s> Later (D-32): web photo help, Turnstile, the per-IP cap and the busy queue come back only with a public web key.</p></div>
+    <div class="q"><span class="id">Question 4 · owner: Product · default taken [P3-30]</span><b class="title">What does the default offline download include?</b>
+      <p><b>Default taken:</b> text + drawings by default, photos added per group (option 3, AC-37).</p>
+      <p>A New England-sized region with photos is 300-800 MB (GUESS); text + line drawings is probably 15-40 MB (GUESS).</p>
+      <ol><li>Text + drawings by default, photos opt-in.</li><li>Everything, one download.</li><li>Text + drawings, photos opt-in per group.</li></ol></div>
+    <div class="q"><span class="id">Question 5 · owner: Product · default taken [P3-30]</span><b class="title">Check copyright renewals on 1931-63 floras before seeding them?</b>
+      <p><b>Default taken:</b> yes, the renewal check runs before any 1931-63 book is seeded (option 1). Asking the Smithsonian for the Hawaii flora is not pursued. Since D-24 the floras are the fallback: open-licensed regional data (SEINet / Symbiota, USDA PLANTS, FNA, PhytoKeys) comes first, so the renewal check matters only where open data has gaps.</p>
+      <p>Rydberg's 1932 Prairies &amp; Plains flora would fill the Great Plains gap if it wasn't renewed. Same check for Small 1933, Gray 1950, Gleason 1952, Abrams vols 2-4.</p>
+      <ol><li>Yes, before seeding any of them.</li><li>No, seed only 1930-or-earlier and federal works.</li></ol></div>
+  </section>
+
+  <section id="decisions">
+    <h2>Decisions</h2>
+    <div class="dd"><span class="id">D-1</span>couplet key is the core — "the dichotomous key aspect that makes it more national instead of independent data repositories"</div>
+    <div class="dd"><span class="id">D-2</span>"the entire US broken up by teams" -&gt; regional editor teams (R3: a)</div>
+    <div class="dd"><span class="id">D-3</span>trait filtering only as a helper on hard couplets</div>
+    <div class="dd"><span class="id">D-4</span>photo ID in; shortlist + jump to the couplet, key confirms</div>
+    <div class="dd"><span class="id">D-5</span>native iOS + web; real SwiftUI mockups — <b>Superseded in part by D-32</b> (iOS only for now; web is the team console)</div>
+    <div class="dd"><span class="id">D-6</span>national key node ownership -&gt; "we need to scrape that shit bro" (seed national keys by scraping existing keys; follow-up pending on how, see open)</div>
+    <div class="dd"><span class="id">D-7</span>regions -&gt; "~12 multi-state regions"</div>
+    <div class="dd"><span class="id">D-8</span>business -&gt; "Nonprofit / free"</div>
+    <div class="dd"><span class="id">D-9</span>photo model -&gt; "use an LLM bro"</div>
+    <div class="dd"><span class="id">D-10</span>how to use scraped keys -&gt; "find data sources we can use" (seed only from sources we can legally reuse: public-domain + openly licensed keys; research/open-key-sources.md running). Supersedes the "scrape" reading of D-6.</div>
+    <div class="dd"><span class="id">D-11</span>LLM role -&gt; "Shortlist only" (LLM returns &lt;=5 candidates; key starts at the couplet separating them; user answers every couplet)</div>
+    <div class="dd"><span class="id">D-12</span>(superseded by D-27) launch regions -&gt; "All ~12 live"</div>
+    <div class="dd"><span class="id">D-13</span>under 13 -&gt; "Yes, keying only" — <b>superseded by D-29</b> (no age gate: keyers have no accounts at all)</div>
+    <div class="dd"><span class="id">D-14</span>code -&gt; "Public repo" (open source, permissive license; partner content and secrets kept out)</div>
+    <div class="dd"><span class="id">D-15</span>"I can't tell" -&gt; "Every couplet, quiet" (a small secondary link on every couplet)</div>
+    <div class="dd"><span class="id">D-16</span>paid authors for Alaska / Hawaii / central-west Texas -&gt; "Volunteers only" (no paid authors or reviewers)</div>
+    <div class="dd"><span class="id">D-17</span>(superseded by D-27) beta -&gt; "Invite-only beta per region"</div>
+    <div class="dd"><span class="id">D-18</span>(superseded by D-24 for open-licensed data) content licenses -&gt; "No, public domain only" (no partner licenses for BRIT / FNA / Smithsonian / UAF; the Native Plant Trust pilot license is not pursued; New England seeds from Gray 1908 + Britton &amp; Brown 1913)</div>
+    <div class="dd"><span class="id">D-19</span>(superseded by D-27) early beta -&gt; "Beta per group"</div>
+    <div class="dd"><span class="id">D-20</span>content authoring -&gt; "why are we building this shit by hand" (keys generated from a cited trait matrix extracted by Claude from public-domain floras; volunteers review only flagged couplets + keyer reports, and spot-check live keys)</div>
+    <div class="dd"><span class="id">D-21</span>design language -&gt; "fern" (v4 "Quiet fern", green A Fern #315E3E)</div>
+    <div class="dd"><span class="id">D-22</span>design ethos -&gt; "as clean and simple as possible": text only where an icon can't convey it or it's about the plant (<code>DESIGN_ETHOS.md</code>)</div>
+    <div class="dd"><span class="id">D-23</span>stack -&gt; C# ASP.NET Core + Blazor on cheap hosting; iOS stays SwiftUI (engineering detail in the TDD)</div>
+    <div class="dd"><span class="id">D-24</span>content sources -&gt; open-licensed regional data first (SEINet / Symbiota, USDA PLANTS, FNA, PhytoKeys; CC0 / CC BY / CC BY-NC), AI extraction from public-domain floras where it's missing, an automated check by a second, independent AI model; people work flags and spot-check live keys; keyers see "Wording drafted by AI" and how many steps a person read. Supersedes D-18 for open-licensed data.</div>
+    <div class="dd"><span class="id">D-25</span>machine verification -&gt; "Machine-verified can open" (a group goes live when machine checks pass: sources agree on every trait used, JEV confident on every couplet, every plant reachable; people review flags + keyer reports and spot-check after)</div>
+    <div class="dd"><span class="id">D-26</span>JEV -&gt; "Yes, with fallback" (build on JEV early access, measured in the 2-3 week spike; Claude-only fallback behind the same interface)</div>
+    <div class="dd"><span class="id">D-27</span>ship asap -&gt; "dude where teh fuck is the public launch date coming from, why do we fucking need that? we are shipping a website + mobile app for anyone to use asap from public national data" (no launch gate, no launch date, no invite beta; web after M3, App Store after M5; groups that don't pass use the national key with a quiet notice) — <b>Superseded in part by D-32</b> (iOS app first; the App Store release is the first public release)</div>
+    <div class="dd"><span class="id">D-28</span>cross-region fixes -&gt; "Machine checks decide" (a fix ships into another region if that region's regenerated key passes machine checks; otherwise it's flagged to that team)</div>
+    <div class="dd"><span class="id">D-29</span>keyer accounts -&gt; "we don't need user data, so we don't need the under 13 thing. we can just build a free app for plant id'ing" (keyers never have accounts and nothing about them is stored; keying, reports and photo help need no sign-in; sessions stay on the device; only invited team members have accounts)</div>
+    <div class="dd"><span class="id">D-30</span>photo ID on the phone -&gt; "can't we do a lot of the image evaluation using the local iOS models?" + "don't we need GPS and other metadata to improve? Like location information is important for plant identification" -&gt; "1 - yes", "2 - yes" (BioCLIP checks the photo on the phone on iOS, offline, and the photo and location never leave it; web uses the same model on our server, never sees a location, keeps nothing; plants not recorded near the user count for less; photo donation is future scope) — <b>Superseded in part by D-32</b> (the web half: no public web, so no server photo help)</div>
+    <div class="dd"><span class="id">D-32</span>iOS app only for now -&gt; "lgtm. let's just make this an ios app for now" (replying to three asks: keep the random per-install id on keyer reports for dedupe and rate limits -&gt; yes; salted 24 h IP hash for web photo caps -&gt; moot, no public web; drop team sign-in from iOS -&gt; yes. The public product is the iOS app, no accounts on iOS; team members work only in the team-only web console; public web keying and web photo help are Later)</div>
+    <p class="muted">Defaults, not owner decisions: national board for nodes above genus + the glossary, lead region per genus for national genus keys; BioCLIP for the shortlist, on the phone only (D-30, D-32); border taxa present unless a team marks them absent; team console sign-in by emailed link + passkey for reviewers and admins (D-32); no photo caps and no dollar ceiling (D-30; web photo cap per IP behind Turnstile is Later, D-32); photo help shown per region once held-out top-5 ≥ 70 % (GUESS); offline = text + drawings, photos per group; 1931-63 renewal checks before seeding; grass seeding waits for a grass-competent team; a mid-key photo keeps answered steps and shortlists below the current couplet (P3-22); delete account withdraws in-review edits and keeps published ones (P3-24).</p>
+  </section>
+</main>
+</body>
+</html>

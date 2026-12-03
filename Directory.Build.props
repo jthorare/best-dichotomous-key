@@ -1,0 +1,98 @@
+<Project>
+  <!-- Build settings for every C# project in Fieldkey (pattern: agentic-workflow's Directory.Build.props).
+       Analyzer severities live in .editorconfig; package versions in Directory.Packages.props;
+       the CI lock-file guard and placement check in Directory.Build.targets. -->
+
+  <PropertyGroup Label="Language">
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Warnings and analyzers">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MSBuildTreatWarningsAsErrors>true</MSBuildTreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- The pinned Microsoft.CodeAnalysis.NetAnalyzers package owns the CA rules; with the SDK's copy on too, every CA
+         diagnostic is reported twice. No AnalysisLevel/AnalysisMode: with the SDK analyzers off they're silently
+         ignored. Severity comes from .editorconfig (bulk `error` baseline + per-rule lines). -->
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+    <!-- Public API carries XML docs; IDE0005 (unused usings) also needs the documentation file to run in build. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- NuGet audit: high and critical advisories (NU1903, NU1904) fail the build; low and moderate (NU1901, NU1902)
+       stay visible warnings and are left to Dependabot. NU1900 (advisory feed unreadable) stays an error. -->
+  <PropertyGroup Label="NuGet audit">
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902</WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Reproducible output">
+    <Deterministic>true</Deterministic>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Lock files">
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <!-- CI (GitHub Actions sets CI=true): locked restore fails when references drift from packages.lock.json (NU1004);
+       FieldkeyRequireLockFile (Directory.Build.targets) fails on a missing lock file. Never restore with
+       force-evaluate in CI: it bypasses locked mode. -->
+  <PropertyGroup Label="CI" Condition="'$(CI)' == 'true'">
+    <RestoreLockedMode>true</RestoreLockedMode>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- Project roles, from the project name. -->
+  <PropertyGroup Label="Project roles">
+    <_FkName>$(MSBuildProjectName)</_FkName>
+    <FkIsTestProject Condition="$(_FkName.EndsWith('.Tests')) or $(_FkName.EndsWith('.Testing'))">true</FkIsTestProject>
+    <!-- Entry points: the web host and the worker. They compose the container and own the process. -->
+    <FkIsHostProject Condition="$(_FkName.EndsWith('.Host')) or $(_FkName.EndsWith('.Worker'))">true</FkIsHostProject>
+    <FkIsCoreProject Condition="$(_FkName.EndsWith('.Core'))">true</FkIsCoreProject>
+    <!-- Everything else is a library (Kernel, Kernel.Data, Core, Features, Infrastructure). Libraries get
+         IsAotCompatible in Directory.Build.targets and must track their public API. -->
+    <FkIsLibraryProject Condition="'$(FkIsTestProject)' != 'true' and '$(FkIsHostProject)' != 'true'">true</FkIsLibraryProject>
+    <!-- Core has no I/O, clock or random ids. Another project may opt in with FkBannedSymbols=true (Fieldkey.Kernel does). -->
+    <FkBannedSymbols Condition="'$(FkBannedSymbols)' == '' and '$(FkIsCoreProject)' == 'true'">true</FkBannedSymbols>
+    <FkBannedSymbolsAll Condition="'$(FkIsTestProject)' != 'true'">true</FkBannedSymbolsAll>
+    <FkBannedSymbolsNonHost Condition="'$(FkBannedSymbolsAll)' == 'true' and '$(FkIsHostProject)' != 'true'">true</FkBannedSymbolsNonHost>
+    <FkBannedSymbolsTests Condition="'$(FkIsTestProject)' == 'true'">true</FkBannedSymbolsTests>
+  </PropertyGroup>
+
+  <!-- Test projects live under tests/; their analyzer policy is tests/.editorconfig. -->
+  <PropertyGroup Condition="'$(FkIsTestProject)' == 'true'">
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(FkBannedSymbols)' == 'true'">
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" Link="BannedSymbols.txt" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(FkBannedSymbolsAll)' == 'true'">
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.All.txt" Link="BannedSymbols.All.txt" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(FkBannedSymbolsNonHost)' == 'true'">
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.NonHost.txt" Link="BannedSymbols.NonHost.txt" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(FkBannedSymbolsTests)' == 'true'">
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.Tests.txt" Link="BannedSymbols.Tests.txt" />
+  </ItemGroup>
+
+  <!-- CA1502 (cyclomatic complexity) reads its limit from here. -->
+  <ItemGroup>
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)CodeMetricsConfig.txt" Link="CodeMetricsConfig.txt" />
+  </ItemGroup>
+
+  <!-- Public API tracking: PublicAPI.Shipped.txt and PublicAPI.Unshipped.txt next to each library's .csproj.
+       RS0016 fires for every public symbol of a library with no such files, so a library can't opt out by
+       forgetting them. scripts/public-api-sync.sh records new symbols from the build's RS0016 output. -->
+  <ItemGroup>
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" Condition="Exists('PublicAPI.Shipped.txt')" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" Condition="Exists('PublicAPI.Unshipped.txt')" />
+  </ItemGroup>
+</Project>

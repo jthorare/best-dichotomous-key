@@ -1,0 +1,3 @@
+# Code-metric limits read by the .NET code-quality analyzers (same limits as Sindri).
+# CA1502: cyclomatic complexity of one method.
+CA1502: 10

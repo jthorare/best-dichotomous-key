@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Keying tests, by feature (GetCouplet/, Ids/), one Lane trait per test. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Fieldkey.Keying.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Fieldkey.Keying/Fieldkey.Keying.Core/Fieldkey.Keying.Core.csproj" />
+    <ProjectReference Include="../../src/Fieldkey.Keying/Fieldkey.Keying.Features/Fieldkey.Keying.Features.csproj" />
+    <ProjectReference Include="../Fieldkey.Keying.Testing/Fieldkey.Keying.Testing.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tier 0: Result/Error, the service and validator seams, typed-id plumbing. BCL only. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Fieldkey.Kernel</RootNamespace>
+    <!-- No I/O, clock or random ids here either (BannedSymbols.txt). -->
+    <FkBannedSymbols>true</FkBannedSymbols>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,14 @@
+flowchart TB
+  mx[("Trait matrix version")] --> bb["National backbone: pinned backbone_version, national board release only"]
+  bb --> prune["Prune per region at build: drop leads with no present taxa, collapse single-lead nodes"]
+  pres["Region present taxa: New England = 25 Solidago"] --> regen["Generate job (Postgres queue): reads newest matrix, changed subtrees only"]
+  mx --> regen
+  regen --> hash{"content_hash changed?"}
+  hash -->|no| keep["Keep current generated_key"]
+  hash -->|yes| patch["Re-apply key_patch rows by node id"]
+  patch -->|anchor gone| pflag["Patch orphaned: build_issue to its team"]
+  patch --> gates{"Machine checks pass in this region? (any region's fix)"}
+  gates -->|yes| ne["NE Solidago: new passed_key_id ships"]
+  gates -->|no| up["Upstream change flags to NE team: old passed key ships"]
+  prune --> bundle["Region bundle: pruned backbone + passed_key_id per group"]
+  ne --> bundle

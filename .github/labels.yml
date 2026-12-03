@@ -1,0 +1,71 @@
+# .github/labels.yml — the label scheme (pattern: agentic-workflow). Families: type:, area:, size:, priority:.
+# Source of truth; apply it with `scripts/sync-labels.sh` (gh label create --force per entry). Until applied, the
+# labels the issue forms set don't exist and GitHub drops them from new issues silently.
+
+# ---- type: what kind of work ----
+- name: "type:bug"
+  color: d73a4a
+  description: Something works differently from its spec or docs
+- name: "type:feature"
+  color: 0e8a16
+  description: New behavior a user can see
+- name: "type:key-data"
+  color: fbca04
+  description: A couplet, lead, taxon or glossary entry is wrong
+- name: "type:refactor"
+  color: c5def5
+  description: Same behavior, better code
+- name: "type:chore"
+  color: ededed
+  description: Build, CI, dependencies, tooling
+- name: "type:docs"
+  color: 0075ca
+  description: Documentation only
+
+# ---- area: where it lives ----
+- name: "area:web"
+  color: 1d76db
+  description: Blazor web app and its pages (src/Fieldkey.Web.Host)
+- name: "area:api"
+  color: 5319e7
+  description: JSON endpoints and their contracts (OpenAPI)
+- name: "area:keying"
+  color: 0e8a16
+  description: The Keying package (src/Fieldkey.Keying)
+- name: "area:worker"
+  color: bfd4f2
+  description: Background jobs (src/Fieldkey.Worker)
+- name: "area:data"
+  color: d4c5f9
+  description: Migrations, fixtures, Postgres (db/, fixtures/)
+- name: "area:ios"
+  color: 006b75
+  description: SwiftUI app (apps/ios)
+- name: "area:infra"
+  color: 5a5a5a
+  description: Docker, deploy, CI (deploy/, .github/)
+- name: "area:design"
+  color: f9d0c4
+  description: Tokens, DESIGN_ETHOS, mockups
+
+# ---- size: how big the change is ----
+- name: "size:s"
+  color: c2e0c6
+  description: Under a day; one PR
+- name: "size:m"
+  color: fef2c0
+  description: A few days; one or two PRs
+- name: "size:l"
+  color: f9d0c4
+  description: Over a week; split it first
+
+# ---- priority: when ----
+- name: "priority:now"
+  color: b60205
+  description: Blocks users or the next release
+- name: "priority:next"
+  color: d93f0b
+  description: The next thing after what's in progress
+- name: "priority:later"
+  color: c5def5
+  description: Worth doing, not soon

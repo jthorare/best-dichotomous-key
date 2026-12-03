@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# scripts/dev-up — one command from clone to a running Fieldkey (Docker only; no .NET SDK needed).
+#
+#   scripts/dev-up             # build images, start Postgres, migrate, start web + worker, load the fixture
+#   scripts/dev-up --db-only   # Postgres + migrations only (for `dotnet run` / heavy tests on the host)
+#   scripts/dev-up --check     # after starting: fail unless /healthz, /readyz and the home page answer
+#   scripts/dev-up --down      # stop everything (keeps the database volume; add -v by hand to wipe it)
+#
+# Also, once per clone: points git at the tracked hooks (.githooks/) and makes this machine's dev Ed25519 signing
+# key in .dev-keys/ (git-ignored; never commit a key, dev or not).
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+DB_ONLY=false CHECK=false DOWN=false
+for arg in "$@"; do
+  case "$arg" in
+    --db-only) DB_ONLY=true ;;
+    --check) CHECK=true ;;
+    --down) DOWN=true ;;
+    -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "dev-up: unknown flag $arg" >&2; exit 2 ;;
+  esac
+done
+
+command -v docker >/dev/null || { echo "dev-up: docker is not installed (https://docs.docker.com/get-docker/)" >&2; exit 1; }
+docker info >/dev/null 2>&1 || { echo "dev-up: the Docker daemon isn't running; start Docker Desktop (or dockerd) and retry" >&2; exit 1; }
+
+if $DOWN; then
+  docker compose down
+  exit 0
+fi
+
+# Tracked pre-commit hook (format + secret scan).
+if [ -d .git ] && [ "$(git config --get core.hooksPath || true)" != ".githooks" ]; then
+  git config core.hooksPath .githooks
+  echo "dev-up: git hooks -> .githooks/"
+fi
+
+# Per-machine dev signing key for region bundles (the signer service arrives later; prod signs with AWS KMS).
+if [ ! -f .dev-keys/bundle-signing-ed25519.pem ] && command -v openssl >/dev/null; then
+  mkdir -p .dev-keys
+  openssl genpkey -algorithm ed25519 -out .dev-keys/bundle-signing-ed25519.pem 2>/dev/null \
+    && chmod 600 .dev-keys/bundle-signing-ed25519.pem \
+    && echo "dev-up: made .dev-keys/bundle-signing-ed25519.pem (dev only, git-ignored)"
+fi
+
+PORT="${FIELDKEY_WEB_PORT:-5080}"
+if $DB_ONLY; then
+  docker compose up -d --wait postgres
+  docker compose run --rm --build migrate
+else
+  docker compose up -d --build
+fi
+
+# The migrate service is one-shot; fail loudly if it didn't exit 0.
+status="$(docker compose ps -a --format '{{.Service}} {{.ExitCode}} {{.State}}' migrate | awk '{print $2}')"
+if [ -n "$status" ] && [ "$status" != "0" ]; then
+  docker compose logs migrate >&2
+  echo "dev-up: migrations failed (exit $status)" >&2
+  exit 1
+fi
+
+"$ROOT/scripts/load-fixture" synthetic-solidago
+
+if ! $DB_ONLY; then
+  for _ in $(seq 1 90); do
+    if curl -fsS "http://localhost:$PORT/healthz" >/dev/null 2>&1; then break; fi
+    sleep 1
+  done
+  curl -fsS "http://localhost:$PORT/healthz" >/dev/null || { docker compose logs app >&2; echo "dev-up: web app didn't come up" >&2; exit 1; }
+  echo "dev-up: Fieldkey is up at http://localhost:$PORT (OpenAPI: /openapi/v1.json, health: /healthz, /readyz)"
+fi
+
+if $CHECK && ! $DB_ONLY; then
+  curl -fsS "http://localhost:$PORT/readyz" | grep -q Healthy || { echo "dev-up --check: /readyz not Healthy" >&2; exit 1; }
+  curl -fsS "http://localhost:$PORT/" | grep -q '>Fieldkey</h1>' || { echo "dev-up --check: home page missing the wordmark" >&2; exit 1; }
+  echo "dev-up --check: ok"
+fi

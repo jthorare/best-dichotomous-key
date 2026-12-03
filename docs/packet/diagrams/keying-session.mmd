@@ -1,0 +1,15 @@
+flowchart TB
+  region[Pick region] --> group[Pick group]
+  photo[Photo] --> short[Shortlist, up to 5]
+  short -->|2+ valid, 1+ likely| lca[Start at LCA couplet]
+  short -->|low confidence| group
+  group --> couplet[Couplet step]
+  group -->|not machine-verified yet| fallback[National key + quiet notice]
+  fallback --> couplet
+  lca --> couplet
+  couplet --> gloss[Glossary sheet] --> couplet
+  couplet --> cant[I can't tell: taxa under each lead + traits]
+  cant --> couplet
+  couplet --> back[Jump back via path] --> couplet
+  couplet -->|lead ends at taxon| species[Species page]
+  species --> check[Confirm checklist + look-alikes]

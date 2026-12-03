@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldkey design packet</title>
+<meta name="description" content="Review hub for the Fieldkey national dichotomous key system design: pages, mockups, engineering, reviews, spec and open owner asks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Literata:opsz,wght@7..72,450;7..72,500&display=swap">
+<link rel="stylesheet" href="doc-style.css">
+<script>try{var t=localStorage.getItem("fk-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* tokens: light values come from doc-style.css (design-tokens.json color.light.*); dark from color.dark.* */
+:root{--sunken:#F1F4EC;--tint:#E1F4E5;--accent-strong:#1F4A2D;--subtle:#696E65;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141815;--surface:#1B211C;--ink:#EAECE6;--muted:#BBBFB7;--subtle:#969A92;--line:#2F3530;--accent:#9ACCA6;--accent-strong:#A4DAB1;--sunken:#0F130F;--tint:#203325;--warn:#F4E4B8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141815;--surface:#1B211C;--ink:#EAECE6;--muted:#BBBFB7;--subtle:#969A92;--line:#2F3530;--accent:#9ACCA6;--accent-strong:#A4DAB1;--sunken:#0F130F;--tint:#203325;--warn:#F4E4B8;color-scheme:dark}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body)}
+a{color:var(--accent-strong);text-underline-offset:3px}
+.page{max-width:880px;margin:0 auto;padding:40px 16px 96px}
+@media (min-width:700px){.page{padding:72px 32px 120px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:500 20px/1 var(--f-heading);color:var(--ink);text-decoration:none}
+.brand svg{width:22px;height:22px;color:var(--accent)}
+.theme{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:999px;border:0;background:none;color:var(--muted);cursor:pointer}
+.theme:hover{background:var(--sunken)} .theme svg{width:22px;height:22px}
+h1,h2{font-family:var(--f-heading);font-weight:450;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,2.75rem);line-height:1.12;margin:0 0 16px}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 6px}
+.lede{color:var(--muted);max-width:60ch;font-size:1.0625rem}
+section{display:block;margin-top:72px}
+section>.intro{color:var(--muted);margin:0 0 20px;max-width:62ch}
+ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.list>li{border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:2px}
+ul.list a.t{font-weight:600;text-decoration:none} ul.list a.t:hover{text-decoration:underline}
+ul.list .d{color:var(--muted);font-size:.9375rem;max-width:64ch}
+ul.list code,.d code{font-size:.85em;overflow-wrap:anywhere}
+.dec{list-style:none;margin:0;padding:0;columns:1;column-gap:40px}
+@media (min-width:760px){.dec{columns:2}}
+.dec li{break-inside:avoid;display:flex;gap:12px;padding:6px 0;font-size:.9375rem;color:var(--ink)}
+.dec .id{flex:none;width:40px;color:var(--subtle);font-variant-numeric:tabular-nums}
+details{margin-top:12px} summary{cursor:pointer;color:var(--accent-strong);font-weight:600;min-height:44px;display:flex;align-items:center}
+.thumbs{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:20px 14px}
+.thumbs a{display:grid;gap:8px;text-decoration:none;color:var(--muted);font-size:.8125rem;line-height:1.35}
+.thumbs img{width:100%;height:auto;aspect-ratio:393/852;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line);background:#F9FAF4}
+.diag{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.diag a{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.dthumb{flex:none;width:112px;height:72px;border-radius:8px;background:#FEFEFB;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.dthumb img{max-width:100%;max-height:100%;padding:4px}
+.diag b{display:block;font-weight:600;color:var(--accent-strong)} .diag small{color:var(--muted);font-size:.875rem}
+table.trend{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table.trend th,table.trend td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+table.trend th{font-weight:600;color:var(--muted);font-size:.8125rem}
+ol.asks{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);counter-reset:a}
+ol.asks li{counter-increment:a;border-bottom:1px solid var(--line);padding:16px 0 16px 40px;position:relative}
+ol.asks li::before{content:counter(a);position:absolute;left:0;top:16px;width:26px;height:26px;border-radius:999px;background:var(--tint);color:var(--accent-strong);display:grid;place-items:center;font-size:.8125rem;font-weight:600}
+ol.asks b{display:block} ol.asks span{color:var(--muted);font-size:.9375rem}
+.foot{margin-top:96px;color:var(--subtle);font-size:.8125rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16.5C3.5 8.5 8.5 3.5 16.5 3.5 16.5 11.5 12 16.5 4 16.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 16.5 11.5 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Fieldkey</a>
+  <button class="theme" type="button" aria-label="Switch light or dark" onclick="var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('fk-theme',r.dataset.theme)}catch(e){}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5 7 7 0 1 0 16.5 12.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+</header>
+
+<h1>One plant key for the whole US, tight for wherever you stand.</h1>
+<p class="lede">The full system-design packet for Fieldkey, the free national dichotomous key: what it looks like, how it's built, what six review passes found, and what's still waiting on you. Everything here is a relative link, so the folder works offline.</p>
+
+<section id="start">
+  <h2>Start here</h2>
+  <p class="intro">Keys are generated from a cited trait matrix, a group goes live in a region when its machine checks pass, and the iOS app ships for anyone as soon as it's built; the web is a team-only console for now, public web keying is later (D-32). Status: design approved through D-32, two owner calls open (bottom of this page).</p>
+  <ul class="list">
+    <li><a class="t" href="status.md">status.md</a><span class="d">The one running record: surfaces, counts, decisions, scope, review fixes, packet build log. Raw markdown.</span></li>
+    <li><a class="t" href="tdd-share.html">Shareable TDD</a><span class="d">The 15-minute read if you only open one thing.</span></li>
+  </ul>
+  <details><summary>Owner decisions D-1 to D-32, short form</summary>
+  <ul class="dec">
+<li><span class="id">D-1</span><span>Couplet key is the core, national not siloed</span></li>
+<li><span class="id">D-2</span><span>US split into regional volunteer teams</span></li>
+<li><span class="id">D-3</span><span>Trait filtering only as a helper on hard couplets</span></li>
+<li><span class="id">D-4</span><span>Photo ID shortlists, the key confirms</span></li>
+<li><span class="id">D-5</span><span>Native iOS + web (web part later, D-32)</span></li>
+<li><span class="id">D-6</span><span>Seed national keys from existing keys (how: D-10)</span></li>
+<li><span class="id">D-7</span><span>~12 multi-state regions</span></li>
+<li><span class="id">D-8</span><span>Nonprofit, free</span></li>
+<li><span class="id">D-9</span><span>Photo model: use an LLM (now BioCLIP, D-30)</span></li>
+<li><span class="id">D-10</span><span>Seed only from sources we can legally reuse</span></li>
+<li><span class="id">D-11</span><span>LLM shortlists at most 5; user answers every couplet</span></li>
+<li><span class="id">D-12</span><span>All regions live (superseded by D-27)</span></li>
+<li><span class="id">D-29</span><span>No keyer accounts: nothing stored about keyers, no age gate</span></li>
+<li><span class="id">D-14</span><span>Public repo, permissive license</span></li>
+<li><span class="id">D-15</span><span>&quot;I can&#x27;t tell&quot; on every couplet, quiet</span></li>
+<li><span class="id">D-16</span><span>Volunteers only, no paid authors</span></li>
+<li><span class="id">D-17</span><span>Invite-only beta (superseded by D-27)</span></li>
+<li><span class="id">D-18</span><span>Public domain only (superseded by D-24)</span></li>
+<li><span class="id">D-19</span><span>Beta per group (superseded by D-27)</span></li>
+<li><span class="id">D-20</span><span>Keys generated from a cited trait matrix, never hand-written</span></li>
+<li><span class="id">D-21</span><span>Design language: Quiet fern, #315E3E</span></li>
+<li><span class="id">D-22</span><span>Ethos: text only where an icon can&#x27;t say it or it&#x27;s about the plant</span></li>
+<li><span class="id">D-23</span><span>Stack: C# ASP.NET Core + Blazor, cheap hosting; iOS SwiftUI</span></li>
+<li><span class="id">D-24</span><span>Open-licensed regional data first, AI from PD floras second</span></li>
+<li><span class="id">D-25</span><span>Machine checks open a group; no pre-open audit</span></li>
+<li><span class="id">D-26</span><span>JEV with a Claude-only fallback</span></li>
+<li><span class="id">D-27</span><span>Ship asap: no launch date, no gate, no beta</span></li>
+<li><span class="id">D-28</span><span>Cross-region fixes ship where machine checks pass</span></li>
+<li><span class="id">D-30</span><span>Photo ID runs on the phone (BioCLIP); location used on device only</span></li>
+<li><span class="id">D-31</span><span>Key only: no sightings, no iNaturalist posting</span></li>
+<li><span class="id">D-32</span><span>iOS app only for now; team console stays web, team-only</span></li>
+  </ul></details>
+</section>
+
+<section id="design">
+  <h2>Design</h2>
+  <p class="intro">Quiet fern (#315E3E), calm paper, icons for chrome and words only for the plant.</p>
+  <ul class="list">
+    <li><a class="t" href="design-language.html">Design language</a><span class="d">Palette, type, the three greens compared, light and dark specimens.</span></li>
+    <li><a class="t" href="../../DESIGN_ETHOS.md">DESIGN_ETHOS.md</a><span class="d">The text rule and the check before shipping any screen. Wins over every other design doc.</span></li>
+    <li><a class="t" href="mockups/web/index.html">Web mockups gallery</a><span class="d">13 screens at 1280 and 390 px: team console (web) screens, and the keying screens under "Later: public web" (D-32), including the national-key notice (3b) and the genus stop (3c).</span></li>
+    <li><a class="t" href="product-design.html">Product + design page</a><span class="d">Every surface with its mockup or slot, states, acceptance criteria and open product questions.</span></li>
+  </ul>
+  <h3 style="margin:28px 0 0;font-size:1rem">iOS mockup shots</h3>
+  <p class="intro" style="margin-top:4px">SwiftUI source drawn with ImageRenderer at iPhone 16 size; Xcode isn't installed, so these aren't simulator shots yet (<a href="mockups/ios/README.md">README</a>).</p>
+  <ul class="thumbs">
+<li><a href="mockups/ios/shots/01-home.png"><img src="mockups/ios/shots/01-home.png" alt="iOS mockup: Home: nearest region in one tap" width="393" height="852"><span>Home: nearest region in one tap</span></a></li>
+<li><a href="mockups/ios/shots/02-groups.png"><img src="mockups/ios/shots/02-groups.png" alt="iOS mockup: Group chooser" width="393" height="852"><span>Group chooser</span></a></li>
+<li><a href="mockups/ios/shots/03-couplet.png"><img src="mockups/ios/shots/03-couplet.png" alt="iOS mockup: Couplet step" width="393" height="852"><span>Couplet step</span></a></li>
+<li><a href="mockups/ios/shots/03-couplet-dark.png"><img src="mockups/ios/shots/03-couplet-dark.png" alt="iOS mockup: Couplet, dark" width="393" height="852"><span>Couplet, dark</span></a></li>
+<li><a href="mockups/ios/shots/03-couplet-ax3.png"><img src="mockups/ios/shots/03-couplet-ax3.png" alt="iOS mockup: Couplet at AX3" width="393" height="852"><span>Couplet at AX3</span></a></li>
+<li><a href="mockups/ios/shots/03b-couplet-more.png"><img src="mockups/ios/shots/03b-couplet-more.png" alt="iOS mockup: More sheet" width="393" height="852"><span>More sheet</span></a></li>
+<li><a href="mockups/ios/shots/03c-couplet-undo.png"><img src="mockups/ios/shots/03c-couplet-undo.png" alt="iOS mockup: Undo toast" width="393" height="852"><span>Undo toast</span></a></li>
+<li><a href="mockups/ios/shots/03d-national-fallback.png"><img src="mockups/ios/shots/03d-national-fallback.png" alt="iOS mockup: National key notice" width="393" height="852"><span>National key notice</span></a></li>
+<li><a href="mockups/ios/shots/04-glossary.png"><img src="mockups/ios/shots/04-glossary.png" alt="iOS mockup: Glossary sheet" width="393" height="852"><span>Glossary sheet</span></a></li>
+<li><a href="mockups/ios/shots/05-cant-tell.png"><img src="mockups/ios/shots/05-cant-tell.png" alt="iOS mockup: I can&#x27;t tell" width="393" height="852"><span>I can&#x27;t tell</span></a></li>
+<li><a href="mockups/ios/shots/05b-neither-fits.png"><img src="mockups/ios/shots/05b-neither-fits.png" alt="iOS mockup: Neither fits" width="393" height="852"><span>Neither fits</span></a></li>
+<li><a href="mockups/ios/shots/06a-camera.png"><img src="mockups/ios/shots/06a-camera.png" alt="iOS mockup: Photo help camera" width="393" height="852"><span>Photo help camera</span></a></li>
+<li><a href="mockups/ios/shots/06b-shortlist.png"><img src="mockups/ios/shots/06b-shortlist.png" alt="iOS mockup: Photo shortlist" width="393" height="852"><span>Photo shortlist</span></a></li>
+<li><a href="mockups/ios/shots/07-species.png"><img src="mockups/ios/shots/07-species.png" alt="iOS mockup: Species page" width="393" height="852"><span>Species page</span></a></li>
+<li><a href="mockups/ios/shots/07b-provenance.png"><img src="mockups/ios/shots/07b-provenance.png" alt="iOS mockup: How this key was made" width="393" height="852"><span>How this key was made</span></a></li>
+<li><a href="mockups/ios/shots/08-offline.png"><img src="mockups/ios/shots/08-offline.png" alt="iOS mockup: Offline regions" width="393" height="852"><span>Offline regions</span></a></li>
+  </ul>
+</section>
+
+<section id="engineering">
+  <h2>Engineering</h2>
+  <ul class="list">
+    <li><a class="t" href="tdd.html">Engineering TDD</a><span class="d">Schema, rules and formulas, services, hosting, failure modes, 26 PR cards with deep dives.</span></li>
+    <li><a class="t" href="tdd-share.html">Shareable TDD</a><span class="d">The same design distilled for an engineer reading cold before the eng review.</span></li>
+    <li><a class="t" href="deck.html">Eng-review deck</a><span class="d">43 slides. Arrow keys to move, N for notes, P for presenter view.</span></li>
+  </ul>
+  <h3 style="margin:28px 0 0;font-size:1rem">Diagrams</h3>
+  <ul class="diag">
+<li><a href="diagrams/architecture.svg"><span class="dthumb"><img src="diagrams/architecture.svg" alt="Diagram: Hosts, services and where data lives"></span><span><b>architecture</b><small>Hosts, services and where data lives</small></span></a></li>
+<li><a href="diagrams/generation-pipeline.svg"><span class="dthumb"><img src="diagrams/generation-pipeline.svg" alt="Diagram: Import -&gt; extract -&gt; generate -&gt; check -&gt; bundle"></span><span><b>generation-pipeline</b><small>Import -&gt; extract -&gt; generate -&gt; check -&gt; bundle</small></span></a></li>
+<li><a href="diagrams/key-generation.svg"><span class="dthumb"><img src="diagrams/key-generation.svg" alt="Diagram: One generator node, deterministic"></span><span><b>key-generation</b><small>One generator node, deterministic</small></span></a></li>
+<li><a href="diagrams/regeneration.svg"><span class="dthumb"><img src="diagrams/regeneration.svg" alt="Diagram: National backbone pruned per region"></span><span><b>regeneration</b><small>National backbone pruned per region</small></span></a></li>
+<li><a href="diagrams/keying-session.svg"><span class="dthumb"><img src="diagrams/keying-session.svg" alt="Diagram: A keying session from photo to species"></span><span><b>keying-session</b><small>A keying session from photo to species</small></span></a></li>
+<li><a href="diagrams/proposal-lifecycle.svg"><span class="dthumb"><img src="diagrams/proposal-lifecycle.svg" alt="Diagram: A fix from draft to published"></span><span><b>proposal-lifecycle</b><small>A fix from draft to published</small></span></a></li>
+<li><a href="diagrams/pr-order.svg"><span class="dthumb"><img src="diagrams/pr-order.svg" alt="Diagram: 26 PRs in six milestones"></span><span><b>pr-order</b><small>26 PRs in six milestones</small></span></a></li>
+  </ul>
+</section>
+
+<section id="reviews">
+  <h2>Reviews</h2>
+  <p class="intro">Six /autoplan passes (product, architecture, design, devex, security, plus TLA+ models). Each verdict is for the plan as that pass saw it, before its fixes.</p>
+  <div class="tw"><table class="trend">
+    <thead><tr><th>Pass</th><th>Verdict</th><th>Critical</th><th>High</th><th>Medium</th><th>Low</th><th>Total</th><th>Fixed</th></tr></thead>
+    <tbody>
+      <tr><td><a href="reviews/pass-1/consolidated-review.md">1</a></td><td>Blocked</td><td>1</td><td>17</td><td>28</td><td>11</td><td>57</td><td>55</td></tr>
+      <tr><td><a href="reviews/pass-2/consolidated-review.md">2</a></td><td>Needs work</td><td>0</td><td>15</td><td>25</td><td>17</td><td>57</td><td>57</td></tr>
+      <tr><td><a href="reviews/pass-3/consolidated-review.md">3</a></td><td>Needs work</td><td>0</td><td>5</td><td>19</td><td>18</td><td>42</td><td>41</td></tr>
+      <tr><td><a href="reviews/pass-4/consolidated-review.md">4</a></td><td>Needs work</td><td>0</td><td>9</td><td>20</td><td>13</td><td>42</td><td>41</td></tr>
+      <tr><td><a href="reviews/pass-5/consolidated-review.md">5</a></td><td>Needs work</td><td>0</td><td>18</td><td>16</td><td>14</td><td>48</td><td>48</td></tr>
+      <tr><td><a href="reviews/pass-6/consolidated-review.md">6</a></td><td>Needs work</td><td>0</td><td>14</td><td>18</td><td>15</td><td>47</td><td>33</td></tr>
+    </tbody>
+  </table></div>
+  <p class="intro">High went 17 -> 15 -> 5 -> 9 -> 18 -> 14: each spike follows a big owner pivot (generated keys in pass 5, the .NET port and first running code in pass 6). Pass 6 left 14 open: 13 low plus the genus-stop screen, now drawn as web mockup 3c. Full notes: <a href="reviews/README.md">reviews/README.md</a>.</p>
+</section>
+
+<section id="spec">
+  <h2>Spec</h2>
+  <ul class="list">
+    <li><a class="t" href="spec/plan.md">plan.md</a><span class="d">The plan the reviews ran against.</span></li>
+    <li><a class="t" href="spec/product.md">product.md</a><span class="d">EARS requirements and acceptance criteria AC-1..AC-53, every one traced.</span></li>
+    <li><a class="t" href="spec/engineering.md">engineering.md</a><span class="d">Technical requirements TR-1..TR-66 and ADR-1..ADR-19.</span></li>
+    <li><a class="t" href="spec/design-brief.md">design-brief.md</a><span class="d">Screens, states, copy rules, notice priority.</span></li>
+    <li><a class="t" href="spec/TASKS.md">TASKS.md</a><span class="d">Build tasks and ship order.</span></li>
+    <li><a class="t" href="spec/interview.md">interview.md</a><span class="d">The owner interview the decisions came from.</span></li>
+  </ul>
+</section>
+
+<section id="research">
+  <h2>Research</h2>
+  <ul class="list">
+    <li><a class="t" href="research/open-key-sources.md">open-key-sources.md</a><span class="d">Public-domain and open keys we can legally seed from, by region.</span></li>
+    <li><a class="t" href="research/open-regional-data.md">open-regional-data.md</a><span class="d">SEINet / Symbiota, USDA PLANTS, FNA, PhytoKeys: what's open and under which license.</span></li>
+    <li><a class="t" href="research/data-sources.md">data-sources.md</a><span class="d">Every candidate source with coverage and terms.</span></li>
+    <li><a class="t" href="research/gobotany.md">gobotany.md</a><span class="d">How Go Botany's key works and what we replace.</span></li>
+    <li><a class="t" href="research/competitors.md">competitors.md</a><span class="d">iNaturalist, PictureThis, regional keys and where they stop.</span></li>
+    <li><a class="t" href="research/hosting.md">hosting.md</a><span class="d">VPS, storage and signing costs behind the ≈ $13 a month.</span></li>
+    <li><a class="t" href="research/factory-checklist.md">factory-checklist.md</a><span class="d">Agent-readiness checklist mapped to this repo.</span></li>
+    <li><a class="t" href="research-industry-taste.md">research-industry-taste.md</a><span class="d">The look of sites Fieldkey should sit next to.</span></li>
+  </ul>
+</section>
+
+<section id="repo">
+  <h2>Repo</h2>
+  <ul class="list">
+    <li><a class="t" href="../../AGENTS.md">AGENTS.md</a><span class="d">How agents work in this repo: rules, commands, design precedence.</span></li>
+    <li><a class="t" href="../READINESS.md">docs/READINESS.md</a><span class="d">Readiness scores and what would move them.</span></li>
+    <li><a class="t" href="../../README.md">README.md</a><span class="d">Setup and running locally.</span></li>
+  </ul>
+  <p class="intro" style="margin-top:16px">Readiness: level 3 of 5 on aw-readiness (target 3, holds) and likely 3 on Factory; level 4 waits on branch protection and the first deploys.</p>
+</section>
+
+<section id="asks">
+  <h2>Open owner asks</h2>
+  <ol class="asks">
+    <li><b>Count "sources agree" by source lineage?</b><span>Claude + JEV reading one passage = 1 source, SEINet + its sister portals = 1, a flora older than the plant's split doesn't count. More groups start on the national key or the genus stop, mostly Hawaii, central/west Texas and Alaska. My default: yes.</span></li>
+    <li><b>Hold big open-data re-imports for one staff release?</b><span>A re-import that changes more than 2 % (GUESS) of a source, or any value under a live couplet, waits for <code>fk import --release</code>. My default: hold.</span></li>
+    <li><b>Install Xcode for real simulator shots?</b><span>The iOS shots are ImageRenderer drawings; real ones need Xcode, then <code>xcodegen generate</code> and a run on iPhone 16.</span></li>
+    <li><b>501(c)(3) status?</b><span>D-8 says nonprofit and free. Is there a 501(c)(3) or a fiscal sponsor yet? It decides who holds the domain, the App Store account and the AWS / OVH bills.</span></li>
+    <li><b>Branch protection on main</b><span>Readiness criteria SEC-1, SEC-2 and TD-2 are owner-only settings in GitHub.</span></li>
+  </ol>
+</section>
+
+<p class="foot">Built 2026-11-06 from docs/packet. Pages are generated; edit the sources (product-design.src.html, share/story.json, tdd.html) and rerun the build.</p>
+</div>
+</body>
+</html>

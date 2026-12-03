@@ -1,0 +1,23 @@
+{
+  "schema": "evidence.repo/1",
+  "web": {
+    "app": {
+      "command": ["scripts/dev-up"],
+      "url": "http://localhost:5080",
+      "port": 5080,
+      "healthUrl": "http://localhost:5080/readyz",
+      "stop": ["scripts/dev-up", "--down"]
+    },
+    "fixture": {
+      "command": ["scripts/load-fixture"],
+      "up": [["synthetic-solidago"]],
+      "down": ["--down", "synthetic-solidago"]
+    },
+    "pages": [
+      { "name": "home", "path": "/" }
+    ],
+    "sizes": ["375x812", "1440x900"],
+    "colorSchemes": ["light", "dark"],
+    "timeoutSeconds": 600
+  }
+}

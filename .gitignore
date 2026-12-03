@@ -1,0 +1,64 @@
+# Build output (UseArtifactsOutput puts everything under artifacts/)
+artifacts/
+bin/
+obj/
+TestResults/
+*.binlog
+coverage/
+
+# Local environment and secrets: never commit. .env.example is the documented template.
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+# Dev Ed25519 signing key, generated per machine by scripts/dev-up
+.dev-keys/
+
+# IDE / OS
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+*.swp
+.DS_Store
+Thumbs.db
+
+# iOS (apps/ios later)
+DerivedData/
+xcuserdata/
+*.xcuserstate
+apps/ios/build/
+
+# Tool state
+.playwright-mcp/
+node_modules/
+
+# Over the 750 KB pre-commit limit: kept on the owner's Mac only, not in git
+/docs/packet/deck.html
+/docs/packet/product-design.html
+/docs/packet/shots/design-language-dark-1280.png
+/docs/packet/shots/design-language-dark-390.png
+/docs/packet/shots/design-language-desktop.png
+/docs/packet/shots/design-language-light-1280.png
+/docs/packet/shots/design-language-light-390.png
+/docs/packet/shots/design-language-phone.png
+/docs/packet/shots/green-a-1280.png
+/docs/packet/shots/green-b-1280.png
+/docs/packet/shots/green-c-1280.png
+/docs/packet/shots/hub-desktop.png
+/docs/packet/shots/hub-phone.png
+/docs/packet/shots/index-desktop.png
+/docs/packet/shots/index-phone.png
+/docs/packet/shots/product-design-desktop.png
+/docs/packet/shots/product-design-phone.png
+/docs/packet/shots/tdd-desktop.png
+/docs/packet/shots/tdd-phone.png
+/docs/packet/shots/tdd-share-desktop.png
+/docs/packet/shots/tdd-share-phone.png
+/docs/packet/tdd-share.html
+/mockups/ios/FieldkeyMockups/FieldkeyMockups/Fonts/Literata-Italic-VF.ttf
+/mockups/ios/FieldkeyMockups/FieldkeyMockups/Fonts/Literata-VF.ttf

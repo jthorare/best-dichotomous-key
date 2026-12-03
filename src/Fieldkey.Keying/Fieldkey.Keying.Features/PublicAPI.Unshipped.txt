@@ -1,0 +1,47 @@
+#nullable enable
+Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest
+Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.<Clone>$() -> Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest!
+Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.Couplet.get -> Fieldkey.Keying.Core.Ids.CoupletId
+Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.Couplet.init -> void
+Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.Deconstruct(out Fieldkey.Keying.Core.Ids.CoupletId Couplet) -> void
+Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.Equals(Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest? other) -> bool
+Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.GetCoupletRequest(Fieldkey.Keying.Core.Ids.CoupletId Couplet) -> void
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.<Clone>$() -> Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse!
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.Couplet.get -> Fieldkey.Keying.Core.Ids.CoupletId
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.Couplet.init -> void
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.Deconstruct(out Fieldkey.Keying.Core.Ids.CoupletId Couplet, out string! Title, out System.Collections.Generic.IReadOnlyList<Fieldkey.Keying.Features.GetCouplet.LeadView!>! Leads) -> void
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.Equals(Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse? other) -> bool
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.GetCoupletResponse(Fieldkey.Keying.Core.Ids.CoupletId Couplet, string! Title, System.Collections.Generic.IReadOnlyList<Fieldkey.Keying.Features.GetCouplet.LeadView!>! Leads) -> void
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.Leads.get -> System.Collections.Generic.IReadOnlyList<Fieldkey.Keying.Features.GetCouplet.LeadView!>!
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.Leads.init -> void
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.Title.get -> string!
+Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.Title.init -> void
+Fieldkey.Keying.Features.GetCouplet.LeadView
+Fieldkey.Keying.Features.GetCouplet.LeadView.<Clone>$() -> Fieldkey.Keying.Features.GetCouplet.LeadView!
+Fieldkey.Keying.Features.GetCouplet.LeadView.Deconstruct(out string! Label, out string! Text, out string! Result) -> void
+Fieldkey.Keying.Features.GetCouplet.LeadView.Equals(Fieldkey.Keying.Features.GetCouplet.LeadView? other) -> bool
+Fieldkey.Keying.Features.GetCouplet.LeadView.Label.get -> string!
+Fieldkey.Keying.Features.GetCouplet.LeadView.Label.init -> void
+Fieldkey.Keying.Features.GetCouplet.LeadView.LeadView(string! Label, string! Text, string! Result) -> void
+Fieldkey.Keying.Features.GetCouplet.LeadView.Result.get -> string!
+Fieldkey.Keying.Features.GetCouplet.LeadView.Result.init -> void
+Fieldkey.Keying.Features.GetCouplet.LeadView.Text.get -> string!
+Fieldkey.Keying.Features.GetCouplet.LeadView.Text.init -> void
+Fieldkey.Keying.Features.KeyingFeaturesServiceCollectionExtensions
+override Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.Equals(object? obj) -> bool
+override Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.GetHashCode() -> int
+override Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.ToString() -> string!
+override Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.Equals(object? obj) -> bool
+override Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.GetHashCode() -> int
+override Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.ToString() -> string!
+override Fieldkey.Keying.Features.GetCouplet.LeadView.Equals(object? obj) -> bool
+override Fieldkey.Keying.Features.GetCouplet.LeadView.GetHashCode() -> int
+override Fieldkey.Keying.Features.GetCouplet.LeadView.ToString() -> string!
+static Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.operator !=(Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest? left, Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest? right) -> bool
+static Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest.operator ==(Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest? left, Fieldkey.Keying.Features.GetCouplet.GetCoupletRequest? right) -> bool
+static Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.operator !=(Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse? left, Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse? right) -> bool
+static Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse.operator ==(Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse? left, Fieldkey.Keying.Features.GetCouplet.GetCoupletResponse? right) -> bool
+static Fieldkey.Keying.Features.GetCouplet.LeadView.operator !=(Fieldkey.Keying.Features.GetCouplet.LeadView? left, Fieldkey.Keying.Features.GetCouplet.LeadView? right) -> bool
+static Fieldkey.Keying.Features.GetCouplet.LeadView.operator ==(Fieldkey.Keying.Features.GetCouplet.LeadView? left, Fieldkey.Keying.Features.GetCouplet.LeadView? right) -> bool
+static Fieldkey.Keying.Features.KeyingFeaturesServiceCollectionExtensions.AddKeyingFeatures(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

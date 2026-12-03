@@ -1,0 +1,32 @@
+flowchart TB
+  p1["M1 · 1 Foundation (built)"] --> p26["M1 · 26 Foundation 2 (PR 1b): fk CLI, job queue, DevBoot, LLM fakes"]
+  p26 --> p2["M1 · 2 Taxonomy"]
+  p2 --> p3["M1 · 3 Regions + presence"]
+  p2 --> p4["M1 · 4 Trait matrix schema"]
+  p3 --> p5["M1 · 5 Key graph + versions"]
+  p4 --> p5
+  p4 --> p6["M1 · 6 WCVP diff"]
+  p5 --> p6
+  p4 --> p7["M2 · 7 Open-licensed import"]
+  p7 --> p8["M2 · 8 PD fallback: JEV + Claude"]
+  p5 --> p9["M2 · 9 Key generator"]
+  p8 --> p9
+  p9 --> p10["M2 · 10 Lead wording"]
+  p10 --> p11["M2 · 11 Machine checks + flags"]
+  p11 --> p12["M2 · 12 Bundle build"]
+  p12 --> p13["M2 · 13 Bundle publish + signer"]
+  p13 --> p14["M2 · 14 Presence flips"]
+  p13 --> p15["M2 · 15 API for the app: regions, manifest, reports"]
+  p15 -.-> p16["Later · 16 Web couplet (deferred)"]
+  p16 -.-> p17["Later · 17 Web helper + species (deferred)"]
+  p15 --> p21["M5 · 21 iOS bundles"]
+  p21 --> p22["M5 · 22 iOS keying: APP STORE RELEASE (first public)"]
+  p12 --> p23["M6 · 23 Taxon embeddings + held-out photo check"]
+  p23 --> p24["M6 · 24 Photo jump on iOS"]
+  p22 --> p24
+  p22 --> p25["M6 · 25 Dev bypasses + Swift client"]
+  p23 --> p25
+  p13 --> p18["M4 · 18 Team sign-in: emailed link + passkey"]
+  p18 --> p19["M4 · 19 Review queue"]
+  p19 --> p20["M4 · 20 Flag queue + cell editor"]
+  p15 --> p20

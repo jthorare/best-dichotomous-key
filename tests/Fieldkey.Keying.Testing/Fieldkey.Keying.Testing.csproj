@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test support for Keying: builders (A.cs) now; one in-memory fake per port, each with a contract-test base
+       shared with its SQL implementation, as ports arrive. Only *.Tests and *.Testing projects reference it. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Fieldkey.Keying.Testing</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Fieldkey.Keying/Fieldkey.Keying.Core/Fieldkey.Keying.Core.csproj" />
+    <ProjectReference Include="../../src/Fieldkey.Keying/Fieldkey.Keying.Features/Fieldkey.Keying.Features.csproj" />
+  </ItemGroup>
+</Project>

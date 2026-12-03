@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Keying Infrastructure: repositories over SQL, adapters, its own settings (read from the environment the
+       host passes). Only *ServiceCollectionExtensions is public. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Fieldkey.Keying.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Fieldkey.Keying.Core/Fieldkey.Keying.Core.csproj" />
+    <ProjectReference Include="../../Fieldkey.Kernel/Fieldkey.Kernel.csproj" />
+    <ProjectReference Include="../../Fieldkey.Kernel.Data/Fieldkey.Kernel.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Fieldkey.Keying.Tests" />
+    <InternalsVisibleTo Include="Fieldkey.Keying.Testing" />
+  </ItemGroup>
+</Project>

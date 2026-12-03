@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# scripts/dotnet-docker — run any dotnet command in the pinned .NET SDK container, for a machine without the
+# global.json SDK (10.0.403). The repo is mounted at /src; NuGet packages persist in the `fieldkey-nuget` volume.
+#
+#   scripts/dotnet-docker build                 # = build Fieldkey.slnx -c Release -warnaserror
+#   scripts/dotnet-docker test                  # = the CI default: every lane except heavy and db (no database)
+#   scripts/dotnet-docker test --all-lanes      # every lane, heavy and db too (needs Postgres: scripts/dev-up --db-only)
+#   scripts/dotnet-docker test --solution Fieldkey.slnx --filter-trait "Lane=unit" --ignore-exit-code 8
+#
+# `build` always gets -warnaserror (added when missing). `test` with no --filter* gets
+# --filter-not-trait Lane=heavy --filter-not-trait Lane=db; heavy runs via scripts/test-heavy, db via scripts/test-db.
+# Bare `build` / `test` (no project or solution named) use Fieldkey.slnx -c Release.
+# Extra env: DOTNET_DOCKER_ARGS (more `docker run` flags, e.g. "--network host").
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SDK="$(sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p' "$ROOT/global.json" | head -1)"
+IMAGE="mcr.microsoft.com/dotnet/sdk:${SDK}"
+
+args=("$@")
+names_target() { # true when the args already name a solution/project (positional or --solution/--project)
+  local a
+  for a in "${args[@]:1}"; do
+    case "$a" in --solution|--project|*.slnx|*.sln|*.csproj) return 0 ;; esac
+  done
+  return 1
+}
+has_arg() { local a; for a in "${args[@]:1}"; do case "$a" in $1) return 0 ;; esac; done; return 1; }
+
+case "${args[0]:-}" in
+  build)
+    if ! names_target; then args=(build Fieldkey.slnx -c Release "${args[@]:1}"); fi
+    if ! has_arg '-warnaserror*' && ! has_arg '--warnaserror*'; then args+=(-warnaserror); fi
+    ;;
+  test)
+    all=false rest=()
+    for a in "${args[@]:1}"; do
+      if [ "$a" = "--all-lanes" ]; then all=true; else rest+=("$a"); fi
+    done
+    args=(test ${rest[@]+"${rest[@]}"})
+    if ! names_target; then args=(test --solution Fieldkey.slnx -c Release ${rest[@]+"${rest[@]}"}); fi
+    if ! $all && ! has_arg '--filter*'; then
+      args+=(--filter-not-trait "Lane=heavy" --filter-not-trait "Lane=db")
+      echo "dotnet-docker test: heavy + db lanes excluded (need Postgres); run them with scripts/test-heavy / scripts/test-db, or everything with --all-lanes" >&2
+    fi
+    if ! has_arg '--ignore-exit-code'; then args+=(--ignore-exit-code 8); fi
+    ;;
+esac
+
+# shellcheck disable=SC2086
+exec docker run --rm ${DOTNET_DOCKER_ARGS:-} \
+  -v "$ROOT":/src -v fieldkey-nuget:/root/.nuget/packages -w /src \
+  -e DOTNET_CLI_TELEMETRY_OPTOUT=1 -e DOTNET_NOLOGO=1 -e CI="${CI:-}" \
+  "$IMAGE" dotnet ${args[@]+"${args[@]}"}

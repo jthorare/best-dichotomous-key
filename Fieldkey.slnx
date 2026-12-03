@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Fieldkey.Kernel/Fieldkey.Kernel.csproj" />
+    <Project Path="src/Fieldkey.Kernel.Data/Fieldkey.Kernel.Data.csproj" />
+    <Project Path="src/Fieldkey.Web.Host/Fieldkey.Web.Host.csproj" />
+    <Project Path="src/Fieldkey.Worker/Fieldkey.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/Fieldkey.Keying/">
+    <Project Path="src/Fieldkey.Keying/Fieldkey.Keying.Core/Fieldkey.Keying.Core.csproj" />
+    <Project Path="src/Fieldkey.Keying/Fieldkey.Keying.Features/Fieldkey.Keying.Features.csproj" />
+    <Project Path="src/Fieldkey.Keying/Fieldkey.Keying.Infrastructure/Fieldkey.Keying.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Fieldkey.Architecture.Tests/Fieldkey.Architecture.Tests.csproj" />
+    <Project Path="tests/Fieldkey.Kernel.Data.Tests/Fieldkey.Kernel.Data.Tests.csproj" />
+    <Project Path="tests/Fieldkey.Keying.Testing/Fieldkey.Keying.Testing.csproj" />
+    <Project Path="tests/Fieldkey.Keying.Tests/Fieldkey.Keying.Tests.csproj" />
+    <Project Path="tests/Fieldkey.Web.Tests/Fieldkey.Web.Tests.csproj" />
+    <Project Path="tests/Fieldkey.Worker.Tests/Fieldkey.Worker.Tests.csproj" />
+  </Folder>
+</Solution>

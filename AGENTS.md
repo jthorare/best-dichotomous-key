@@ -1,0 +1,81 @@
+# AGENTS.md — Fieldkey
+
+> Free, nonprofit, national US dichotomous plant key. The public product is the native SwiftUI iOS app (`apps/ios`, later; iOS only for now, D-32). This repo's C# is the backend: key generation pipeline, signed region bundles, the API the app calls, and the team-only web console (`/team`). Public web keying is Later (D-32). Product: `PRODUCT.md`. Full design: `docs/packet/`.
+
+Rules live in `.agents/rules/` (one file each; `.claude/rules` and `.cursor/rules/*.mdc` link to them; `CLAUDE.md` links here). After adding or removing a rule: `scripts/sync-rules.sh`.
+
+## Required Context
+
+| Document | Purpose |
+|---|---|
+| `DESIGN_ETHOS.md` | Wins over every other design doc: text only where no icon can carry it, or it's about the plant |
+| `planning/ARCHITECTURE.md` | Projects, layers, request flow; links into `docs/packet/tdd.html` |
+| `planning/TESTING.md` | Lanes, red-first, fakes, coverage |
+| `planning/LOCAL_DEV.md` / `planning/DEPLOYMENT.md` | Running it here / on the VPS |
+| `docs/READINESS.md` | Factory (81) + aw-readiness (34) criteria -> evidence |
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Public app | SwiftUI iOS app (`apps/ios`, later): the only public product for now (D-32); no accounts, offline bundles, on-device BioCLIP |
+| Backend | .NET 10, ASP.NET Core: minimal APIs + OpenAPI for the app (regions, manifest, keyer reports); worker for generation, bundle build and signing |
+| Team console | Blazor Web App, `InteractiveServer` pages under `/team` (team only: flag queue, editor, review); emailed link + passkey sign-in. Public web keying pages: Later (D-32) |
+| Data | Postgres 17, ADO.NET (Npgsql) + `IRowMapper<T>`, plain-SQL migrations. No EF Core/Dapper/MediatR/AutoMapper |
+| Tests | xUnit v3 (MTP), bUnit, WebApplicationFactory, ArchUnitNET, FakeTimeProvider. No mocking libraries |
+| Ops | Docker Compose + Caddy on one OVH VPS; R2 (bundles/images), B2 (backups), AWS KMS Ed25519 (signing); OpenTelemetry |
+
+## Directory Structure
+
+```
+src/Fieldkey.Web.Host/        web host: Program, Composition, Endpoints/, Components/ (Razor), wwwroot/
+src/Fieldkey.Worker/          background worker + `migrate` command
+src/Fieldkey.Keying/          package: .Core (ids, ports, errors) / .Features/<Slice>/ / .Infrastructure
+src/Fieldkey.Kernel[.Data]/   tier 0: Result/Error/IService; Npgsql factory, migration runner
+tests/                        Fieldkey.<Pkg>.Tests (by feature), .Testing (fakes, A.cs), Architecture.Tests
+db/migrations/  fixtures/     NNNN_name.sql; synthetic/PD fixtures with SOURCE.md
+deploy/  scripts/  .github/   prod compose + Caddyfile; dev-up, load-fixture, CI helpers; CI + templates
+```
+
+## Commands
+
+```bash
+scripts/dev-up [--check]                    # Docker only: Postgres + migrate + web (localhost:5080) + worker + fixture
+scripts/load-fixture [--down] synthetic-solidago
+dotnet restore Fieldkey.slnx --locked-mode  # no SDK 10.0.403? prefix any dotnet command with scripts/dotnet-docker
+dotnet build Fieldkey.slnx -c Release -warnaserror
+dotnet format Fieldkey.slnx --verify-no-changes
+scripts/dotnet-docker test                  # unit + integration (excludes Lane=heavy and Lane=db; --all-lanes for all)
+scripts/test-db                             # db lane (real Postgres; CI `db` job) / scripts/test-heavy: heavy, by hand
+scripts/public-api-sync.sh                  # record new public symbols (RS0016) in PublicAPI.Unshipped.txt
+```
+
+## Merge Gate
+
+1. `dotnet build -warnaserror` clean; `dotnet format --verify-no-changes` clean; `scripts/dotnet-verify-packages.sh` passes
+2. Unit + integration lanes pass within budget (`scripts/ci/lane-cap.py`); coverage ≥ floor (`scripts/ci/coverage-gate.py`)
+3. `scripts/sync-rules.sh --check`, `scripts/check-env-example.sh`, `scripts/ci/workflow-lint.sh`, `scripts/ci/quarantine.sh` pass
+4. `scripts/dev-up --check` passes when src/, db/, Dockerfile or compose changed; gitleaks finds nothing; page changes carry screenshots (375 + 1440 px, light + dark) and the DESIGN_ETHOS check
+
+## Slice recipe (red first)
+
+1. Failing test `tests/Fieldkey.<Pkg>.Tests/<Slice>/` + request/response records + a parameterless `…Service` stub that throws `NotSupportedException`, in `Features/<Slice>/`. Commit red (compiles, fails).
+2. Real assertion; add the Core port + its fake and contract test. 3. Implement; pure decisions on Core types.
+4. Endpoint in `Web.Host/Endpoints/`: bind, call one `IService`, map `Result`. 5. Register in `Add…()`; add types to `FieldkeyJsonContext`.
+
+## Commit Conventions
+
+`type: short description` (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`); one logical change per commit (`planning/COMMIT_STRATEGY.md`). Fixtures: synthetic or public domain only. No third-party analytics/ad SDKs. Never commit a secret or a dev key. PRs and issues go through the `gh` CLI (`gh pr create`, `gh issue list`); labels: `scripts/sync-labels.sh`.
+
+<!-- === RULES INDEX START (generated by sync-rules.sh — edit .agents/rules/, then run scripts/sync-rules.sh) === -->
+## Rules Index
+
+Domain rules live in `.agents/rules/`. Before editing a file, read every rule below whose globs match it ("always" rules apply to every task). Claude Code and Cursor load them automatically through `.claude/rules` and `.cursor/rules/` links; Codex does not — read them yourself.
+
+| Rule | Description | Applies to | Path |
+|------|-------------|------------|------|
+| `csharp-testing` | C# tests — red first, lanes and budgets, fakes not mocks, builders in A.cs, FakeTimeProvider, bUnit, architecture tests | `tests/**`, `**/*Tests.cs`, `**/*.Tests.csproj`, `**/*.Testing.csproj` | `.agents/rules/csharp-testing.md` |
+| `csharp` | C# build — package shape, dependency rules, slices, types and errors, DI, data access, JSON, telemetry, analyzers | `src/**`, `**/*.cs`, `**/*.razor`, `**/*.csproj`, `**/*.slnx`, `global.json`, `Directory.Build.props`, `Directory.Build.targets`, `Directory.Packages.props`, `nuget.config`, `BannedSymbols*.txt`, `**/.editorconfig`, `CodeMetricsConfig.txt`, `**/PublicAPI.*.txt`, `**/packages.lock.json`, `db/migrations/**` | `.agents/rules/csharp.md` |
+| `design` | Design — DESIGN_ETHOS.md wins, tokens to CSS, the text rule, Quiet fern components, mockups and checks | `DESIGN_ETHOS.md`, `DESIGN.md`, `PRODUCT.md`, `design-tokens.json`, `.impeccable.md`, `planning/DESIGN_SYSTEM.md`, `**/*.razor`, `**/*.css`, `src/Fieldkey.Web.Host/wwwroot/**`, `mockups/**` | `.agents/rules/design.md` |
+| `ios` | iOS — SwiftUI app in apps/ios (later), mockups in mockups/ios, shared contracts with the web API | `apps/ios/**`, `mockups/ios/**`, `**/*.swift` | `.agents/rules/ios.md` |
+<!-- === RULES INDEX END === -->

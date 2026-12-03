@@ -1,0 +1,25 @@
+name: Key data error
+description: A couplet, lead, species page or glossary entry is wrong.
+labels: ["type:key-data", "area:data"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Couplet or page
+      description: The couplet id or the page URL.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong
+      description: Quote the text as shown.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Why you think so
+      description: A published source (book, page) or what you observed on the plant.
+    validations:
+      required: true

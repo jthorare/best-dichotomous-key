@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- The web host: Blazor Web App (static SSR by default; InteractiveServer opt-in per page), minimal-API JSON
+       endpoints with OpenAPI, health endpoints, JSON logs + OpenTelemetry. Composition root for the web side. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Fieldkey.Web.Host</RootNamespace>
+    <AssemblyName>Fieldkey.Web.Host</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Fieldkey.Kernel/Fieldkey.Kernel.csproj" />
+    <ProjectReference Include="../Fieldkey.Kernel.Data/Fieldkey.Kernel.Data.csproj" />
+    <ProjectReference Include="../Fieldkey.Keying/Fieldkey.Keying.Core/Fieldkey.Keying.Core.csproj" />
+    <ProjectReference Include="../Fieldkey.Keying/Fieldkey.Keying.Features/Fieldkey.Keying.Features.csproj" />
+    <ProjectReference Include="../Fieldkey.Keying/Fieldkey.Keying.Infrastructure/Fieldkey.Keying.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Http" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Fieldkey.Web.Tests" />
+  </ItemGroup>
+</Project>

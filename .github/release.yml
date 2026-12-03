@@ -1,0 +1,14 @@
+# GitHub's generated release notes, grouped by the type: labels in .github/labels.yml.
+changelog:
+  exclude:
+    labels: ["type:chore"]
+    authors: ["dependabot[bot]"]
+  categories:
+    - title: Features
+      labels: ["type:feature"]
+    - title: Fixes
+      labels: ["type:bug", "type:key-data"]
+    - title: Docs
+      labels: ["type:docs"]
+    - title: Other changes
+      labels: ["*"]

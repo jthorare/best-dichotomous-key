@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# scripts/load-fixture — load or remove a fixture in the dev Postgres (docker compose service `postgres`).
+#
+#   scripts/load-fixture synthetic-solidago          # runs fixtures/synthetic-solidago/up.sql (idempotent)
+#   scripts/load-fixture --down synthetic-solidago   # runs fixtures/synthetic-solidago/down.sql
+#
+# Fixtures are synthetic or public-domain only; each has a SOURCE.md naming its license. Plain SQL, no OCR, no
+# model call, no network.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+DIRECTION=up
+if [ "${1:-}" = "--down" ]; then DIRECTION=down; shift; fi
+NAME="${1:-}"
+if [ -z "$NAME" ] || [ ! -f "fixtures/$NAME/$DIRECTION.sql" ]; then
+  echo "load-fixture: usage: load-fixture [--down] <name>; fixtures: $(ls fixtures | tr '\n' ' ')" >&2
+  exit 2
+fi
+if [ ! -f "fixtures/$NAME/SOURCE.md" ]; then
+  echo "load-fixture: fixtures/$NAME has no SOURCE.md (license); refusing to load it" >&2
+  exit 1
+fi
+
+DB_USER="${POSTGRES_USER:-fieldkey}" DB_NAME="${POSTGRES_DB:-fieldkey}"
+docker compose exec -T postgres psql -q -v ON_ERROR_STOP=1 -U "$DB_USER" -d "$DB_NAME" -f "/fixtures/$NAME/$DIRECTION.sql"
+echo "load-fixture: $NAME $DIRECTION"

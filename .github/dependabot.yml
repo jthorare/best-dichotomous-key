@@ -1,0 +1,46 @@
+# Dependency updates: grouped, monthly, with a 14-day cooldown that matches the pin policy in
+# Directory.Packages.props (every pin at least 14 days old). Security updates arrive as published regardless.
+# Never automerged; CODEOWNERS reviews .github/ and the signer/build paths.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 3
+    groups:
+      analyzers:
+        patterns: ["Microsoft.CodeAnalysis.*", "Meziantou.Analyzer", "Roslynator.*"]
+      microsoft:
+        patterns: ["Microsoft.*", "System.*"]
+      opentelemetry:
+        patterns: ["OpenTelemetry*"]
+      tests:
+        patterns: ["xunit*", "bunit", "TngTech.ArchUnitNET"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 1
+  - package-ecosystem: docker-compose
+    directories: ["/", "/deploy"]
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 1
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ["*"]
+  # swift: added with apps/ios (Package.resolved).
