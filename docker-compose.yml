@@ -11,7 +11,7 @@ x-otel-env: &otel-env
 
 services:
   postgres:
-    image: postgres:17.11-alpine
+    image: postgres:18.6-alpine
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-fieldkey}
       POSTGRES_USER: ${POSTGRES_USER:-fieldkey}
@@ -29,7 +29,7 @@ services:
 
   # One shot, before migrate: creates/updates the per-service roles and hands schema public to the migrate role.
   db-roles:
-    image: postgres:17.11-alpine
+    image: postgres:18.6-alpine
     environment:
       PGHOST: postgres
       PGDATABASE: ${POSTGRES_DB:-fieldkey}
