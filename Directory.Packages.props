@@ -35,12 +35,12 @@
     <!-- Telemetry: traces + metrics, OTLP export only when OTEL_EXPORTER_OTLP_ENDPOINT is set.
          OpenTelemetry 1.19.1 (2026-09-21, Sindri's pin), hosting/OTLP 1.19.1 (2026-09-21),
          instrumentation 1.19.0 (2026-09-18). -->
-    <PackageVersion Include="OpenTelemetry" Version="[1.19.1]" />
-    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="[1.19.1]" />
-    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="[1.19.1]" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="[1.19.0]" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="[1.19.0]" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="[1.19.0]" />
+    <PackageVersion Include="OpenTelemetry" Version="[1.21.0]" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="[1.21.0]" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="[1.21.0]" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="[1.21.0]" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="[1.21.0]" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="[1.21.0]" />
   </ItemGroup>
 
   <ItemGroup Label="Tests">
